@@ -9,7 +9,8 @@ This file holds only what is common to every project.
 - **Question or read-only research:** answer with the evidence. No task file, unless
   the result is worth keeping.
 - **Small change:** the request already says what to change, it is easy to undo and
-  it is not security-sensitive. Do it, check it and report. No task file.
+  it is not security-sensitive. Do it on a branch, check it and report. No task file.
+  The autonomy level still decides who integrates it.
 - **Anything else:** create a task file and follow the steps below. If you have to
   choose what the result should contain or look like, it is not small.
 

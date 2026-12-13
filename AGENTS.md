@@ -10,7 +10,7 @@ Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md). Read
 - **Autonomy:** guided
 - **Task files:** in `tasks/`, committed with the change.
 - **Language:** English in the repository. Reply in the user's language.
-- **Changes:** one branch and pull request per task. Commits made with an agent
+- **Changes:** one branch and pull request per task or small change. Commits made with an agent
   include its co-author line.
 - **Checks:** links resolve, documents do not contradict each other, and an agent
   with no previous context can follow any instruction that changed.

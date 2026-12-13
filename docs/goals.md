@@ -42,7 +42,7 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Topic | Today | Revisit when |
 |---|---|---|
 | Audience | Built for our own use first, usable and extensible by others | Other people start using it |
-| Shape | Open. Likely a shared core plus a thin layer in each project | We design the first version |
+| Shape | A shared core (`workflow/`) plus a thin layer in each project (`AGENTS.md`) | We set it up in a second project |
 | Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
 | Tasks | One file per task in the repository | The files get in the way, or issues fit better |
@@ -52,6 +52,7 @@ These are decisions for now, not commitments. Change them by editing the row.
 
 ## Open questions
 
-- What exactly lives in the shared core, and what lives in each project?
+- How does the shared core get into a project, especially one that commits none of its
+  files?
 - How do updates reach projects that already use the workflow?
 - How does work get started when the user is not there?
