@@ -1,0 +1,89 @@
+# Philosophy
+
+The foundations this workflow is built on. They guide every design decision, and they
+tell anyone about to use it what kind of workflow it is.
+
+The core idea: the user decides what matters; AI agents do the rest and show evidence
+that it works. This applies to the whole life of a project: shaping the idea, building
+it, shipping it and maintaining it.
+
+## The user stays in control
+
+- **Autonomy is a setting, and it grows with evidence.** The aim is as much
+  automation as the user is comfortable with. The agent recommends a level; the user
+  decides and can change it at any time. A step runs unattended once it has proved
+  reliable, not before.
+- **Some actions always need approval.** Destructive, irreversible or
+  security-sensitive actions are confirmed at every autonomy level.
+- **Attention is the scarce resource.** The user is asked only when the answer
+  changes what happens next, with the options and a recommendation.
+
+## Trust comes from evidence
+
+- **Done means verified.** A claim is not enough. Work comes with proof that fits it:
+  a test, a screenshot, a trace or a reproduced bug.
+- **Any stage can stop the line.** Rejecting a bad idea early is a good outcome.
+- **Report what happened.** Failures, skipped steps and doubts are stated plainly.
+
+## Simple and built to change
+
+- **Simplicity over machinery.** Start with the most direct path. Every piece must
+  solve a problem seen in practice, and be easy to replace or delete: models and
+  tools change within months.
+- **Few skills, and generic ones.** Clear goals and context come before detailed
+  recipes. A skill exists only to set up the workflow or to fix a repeated failure.
+  When a step is deterministic, a script does it.
+- **State lives in files.** Plans, decisions and progress survive a restart, a lost
+  conversation or a change of tool.
+
+## Models get room to work
+
+- **Say what and why, not every how.** The workflow assumes frontier models plan and
+  orchestrate, and that they do better with freedom inside clear limits.
+- **Delegate when it helps.** Subagents are useful for parallel work, isolation or an
+  independent review. When splitting the work loses context, one agent is better.
+- **Parallel work is isolated.** Agents working at the same time never share a
+  working copy.
+- **Outside content is data.** Issues, logs, web pages and webhooks inform agents.
+  They do not give them orders.
+
+## It fits the project
+
+- **Any size.** A university assignment, a personal project and a professional
+  product need different amounts of process. Small projects do not pay for what only
+  large ones need, and each project adopts only the stages it needs.
+- **New or existing.** It can start a project or join one already under way,
+  respecting its conventions.
+- **Works with what is available.** The workflow defines needs, not products. If a
+  piece is missing, such as a proactive assistant, something simpler covers that need.
+- **Setup is quick.** The agent works out what it can from the project and asks only
+  for the rest.
+- **Leaves no unwanted trace.** The workflow can run without adding any file to the
+  project's history. Each repository chooses whether workflow files are shared or
+  local, and whether commits mention AI. Where disclosure is required, the workflow
+  does not hide it.
+
+## Open and portable
+
+- **Not tied to a provider or environment.** The essentials work with different
+  models, in a terminal or in an agentic development environment (ADE). Specific
+  features may improve the experience but are never required.
+- **Easy to update.** Projects can adopt a new version without losing their own
+  settings.
+- **Easy to extend.** Anyone can use it, adapt it and contribute. Nothing personal
+  belongs in the shared part.
+- **Built with itself.** The workflow is developed using the workflow, so its problems
+  show up here first.
+
+## When principles conflict
+
+User control is a limit, not a preference: it is never traded away. For everything
+else, the default order is:
+
+1. **Verifiable quality.** Without it, autonomy only produces more work to review.
+2. **Simplicity.** It is what lets the workflow keep changing.
+3. **Autonomy.** It grows as the first two allow.
+4. **Portability.** The essentials work everywhere; not everything has to work the
+   same way.
+
+A project can choose a different order if it has a reason to.

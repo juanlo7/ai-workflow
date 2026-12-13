@@ -1,0 +1,57 @@
+# Goals
+
+What we want to achieve and where we stand. The foundations behind it are in
+[philosophy.md](philosophy.md).
+
+This document is expected to change often. The philosophy changes rarely: before
+changing a principle, write down what we learned that makes it wrong.
+
+## Goal
+
+A workflow for building software with AI agents that carries a project from idea
+to production and keeps it healthy afterwards. The user decides what matters.
+Agents do the rest and show evidence that it works.
+
+It covers the whole cycle:
+
+1. **Shape:** clarify the idea, research, specify and split the work.
+2. **Build:** implement, test and review until a change is ready to integrate.
+3. **Ship:** integrate, release and check the result.
+4. **Maintain:** react to errors, alerts and recurring work.
+
+Each stage is useful on its own. A project adopts only the ones it needs.
+
+## Not goals
+
+- Building another model, editor or agent application.
+- Supporting every tool from the first day.
+
+## How we know it works
+
+- A new or existing project is ready to use after one short setup conversation.
+- The user can step away and, on return, see quickly what was done, what proves it
+  and what needs a decision.
+- Changing the model, tool or autonomy level does not mean starting again.
+- Updating the workflow does not break the projects that use it.
+- Removing any part would be noticed. If not, it should go.
+
+## Current bets
+
+These are decisions for now, not commitments. Change them by editing the row.
+
+| Topic | Today | Revisit when |
+|---|---|---|
+| Audience | Built for our own use first, usable and extensible by others | Other people start using it |
+| Shape | Open. Likely a shared core plus a thin layer in each project | We design the first version |
+| Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
+| First environments | Claude Code in the terminal, and T3 Code | Both work well |
+| First projects | This repository, then a personal project | The first version works in both |
+| Language | English in the repository; agents reply in the user's language | Contributors need something else |
+
+## Open questions
+
+- What exactly lives in the shared core, and what lives in each project?
+- Which autonomy levels do we offer, and what does each one allow?
+- What is the smallest version worth using on this repository?
+- How do updates reach projects that already use the workflow?
+- How does work get started when the user is not there?
