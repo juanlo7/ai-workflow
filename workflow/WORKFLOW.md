@@ -6,9 +6,10 @@ This file holds only what is common to every project.
 
 ## Size the work first
 
-- **Small:** clear, easy to undo and explained in one sentence. Do it, check it and
-  report. No task file.
-- **Anything else:** create a task file and follow the stages below.
+- **Small:** the request already says what to change, and it is easy to undo. Do it,
+  check it and report. No task file.
+- **Anything else:** create a task file and follow the stages below. If you have to
+  choose what the result should contain or look like, it is not small.
 
 A task can end in a report instead of a change, for example to research or diagnose.
 Finding a solution does not authorize applying it.
@@ -16,7 +17,8 @@ Finding a solution does not authorize applying it.
 ## Stages
 
 1. **Shape.** Find out what the user wants and why. Look in the project before
-   asking. Write the intent, what done looks like and a short plan.
+   asking. Write the intent, what done looks like and a short plan. If the plan is
+   the user's decision (see Autonomy), stop here and wait for approval.
 2. **Build.** Work on a branch. Stay inside the intent; note other ideas instead of
    doing them.
 3. **Check.** Get the evidence that each point of "done" is met. For risky or large
