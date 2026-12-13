@@ -8,6 +8,7 @@ Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md). Read
 [docs/goals.md](docs/goals.md) for the current state.
 
 - **Autonomy:** guided
+- **Task files:** in `tasks/`, committed with the change.
 - **Language:** English in the repository. Reply in the user's language.
 - **Changes:** one branch and pull request per task. Commits made with an agent
   include its co-author line.

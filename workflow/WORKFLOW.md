@@ -6,15 +6,17 @@ This file holds only what is common to every project.
 
 ## Size the work first
 
-- **Small:** the request already says what to change, and it is easy to undo. Do it,
-  check it and report. No task file.
-- **Anything else:** create a task file and follow the stages below. If you have to
+- **Question or read-only research:** answer with the evidence. No task file, unless
+  the result is worth keeping.
+- **Small change:** the request already says what to change, it is easy to undo and
+  it is not security-sensitive. Do it, check it and report. No task file.
+- **Anything else:** create a task file and follow the steps below. If you have to
   choose what the result should contain or look like, it is not small.
 
 A task can end in a report instead of a change, for example to research or diagnose.
 Finding a solution does not authorize applying it.
 
-## Stages
+## Steps
 
 1. **Shape.** Find out what the user wants and why. Look in the project before
    asking. Write the intent, what done looks like and a short plan. If the plan is
@@ -26,9 +28,12 @@ Finding a solution does not authorize applying it.
 4. **Hand over.** Say what changed, what proves it, what is not verified and what
    needs a decision.
 
-Stop at any stage if the work turns out to be wrong, unnecessary or too risky, and
+Stop at any step if the work turns out to be wrong, unnecessary or too risky, and
 say why. If the same obstacle blocks you twice, stop and report it instead of
 insisting.
+
+Ask only when the answer changes what happens next. Give the options and recommend
+one.
 
 ## Autonomy
 
@@ -44,15 +49,18 @@ The level is a starting point, not a label. A project can begin guided and end u
 autonomous:
 
 - **Going up.** When several tasks in a row were approved without corrections, the
-  agent suggests the next level and points to them. Only the user raises it.
+  agent suggests the next level and points to them. There must be evidence for each
+  decision the new level hands over: good changes do not prove that releases are
+  safe. Only the user raises the level.
 - **Going down.** If something gets through that should not have, the agent says so
   and suggests a lower level until the cause is fixed.
 - **Changing it** means editing one line in the project's file. Nothing else changes.
 
 ## Task files
 
-One file per task, `tasks/NNN-short-name.md`. It must be enough for another agent to
-continue without the conversation.
+One file per task, `tasks/NNN-short-name.md`, unless the project's file gives another
+place. The project's file also says whether task files are committed or stay local. A
+task file must be enough for another agent to continue without the conversation.
 
     # Title
 
