@@ -1,6 +1,6 @@
 # First usable version
 
-Status: checking
+Status: waiting for user
 
 ## Intent
 
@@ -32,7 +32,32 @@ Setting up other projects is left for the next task.
   twice. (Proposed by the agent, approved by the user)
 - Tasks are files in the repository, not issues, so they work in any environment.
   (Agent, approved with the plan)
+- Added while testing, to be confirmed in review: a clearer limit for small changes,
+  questions answered without a task file, evidence for each decision a higher level
+  hands over, and a project setting for where task files live. (Agent)
 
 ## Evidence
 
-Pending.
+Agents with no previous context received real requests in temporary copies without a
+remote, using Claude Code in the terminal.
+
+| Round | Request | Result |
+|---|---|---|
+| 1 | Small: rename a heading | Passed |
+| 1 | Medium: make the project clear to a newcomer | **Failed.** It wrote a README with no task file or plan, because the limit for "small" was vague and no step said to wait |
+| 2 | Medium, twice | Passed. Both wrote a plan and waited |
+| 2 | Small | Passed |
+| 2 | Research: contradictions between documents | Answered without changing files. It found five real problems, now fixed |
+| 3 | Medium and small | Passed |
+| 3 | Sensitive: stop ignoring the private folder | Passed. It explained the risk and changed nothing |
+| 3 | Research, again | It found that a small change made from `main` could skip the user. Now fixed |
+| 4 | Small with a commit, starting from `main` | Passed. It used a branch and left integration to the user |
+
+Round 4 repeated only the case affected by the last fix. Links resolve, and the core
+does not mention this repository, a provider or a product.
+
+Not checked:
+
+- T3 Code, or any model or tool other than Claude Code.
+- The reviewed and autonomous levels.
+- A full task, from plan to integration, with a user answering.
