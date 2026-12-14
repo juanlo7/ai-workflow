@@ -12,7 +12,7 @@ it, shipping it and maintaining it.
 - **Autonomy is a setting, and it grows with evidence.** The aim is as much
   automation as the user is comfortable with. The agent recommends a level; the user
   decides and can change it at any time. A step runs unattended once it has proved
-  reliable, not before.
+  reliable, not before. A project can start guided and end up fully autonomous.
 - **Some actions always need approval.** Destructive, irreversible or
   security-sensitive actions are confirmed at every autonomy level.
 - **Attention is the scarce resource.** The user is asked only when the answer

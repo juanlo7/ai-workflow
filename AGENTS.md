@@ -1,0 +1,19 @@
+# AI workflow
+
+This repository contains a workflow for building software with AI agents, and is
+developed using it.
+
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md). Read
+[docs/philosophy.md](docs/philosophy.md) before design decisions and
+[docs/goals.md](docs/goals.md) for the current state.
+
+- **Autonomy:** guided
+- **Task files:** in `tasks/`, committed with the change.
+- **Language:** English in the repository. Reply in the user's language.
+- **Changes:** one branch and pull request per task or small change. Commits made with an agent
+  include its co-author line.
+- **Checks:** links resolve, documents do not contradict each other, and an agent
+  with no previous context can follow any instruction that changed.
+- **Never commit** anything from `private/` or personal data.
+- **Keep the core generic.** `workflow/` must not mention this repository, a specific
+  provider or a specific tool.
