@@ -1,7 +1,7 @@
 # Keep the workflow's files out of a project
 
 For projects where the workflow's files cannot be committed. They live in a folder on the
-user's machine, and each checkout has only a link that Git ignores. Nothing here is
+user's machine, and each checkout has at most a link that Git ignores. Nothing here is
 committed or changes a committed file.
 
 These are instructions for the agent that sets it up. The user's answers come from the
@@ -29,26 +29,38 @@ Write in `project.md`, with the full path of this folder:
   committed or pushed, such as code, commits, branches and pull requests.
 - Whether commits and pull requests can mention AI. If the project requires disclosing it,
   how to do it: keeping the files local is not a reason to hide it.
-- After creating a worktree, check that it has the link, and create it if not.
+- If there is a link (step 2), after creating a worktree check that it has it, and create
+  it if not.
 
 If the committed instructions contradict the user or the workflow, do not change them. Tell
 the user and write the answer in `project.md`.
 
-## 2. Link it from the checkout
+## 2. Make the tool read it
 
-The link has the name of the file that the user's tool reads as local instructions, next to
-the committed ones. In Claude Code it is `CLAUDE.local.md`. If the tool has none, stop and
-tell the user.
+The tool has to load `project.md` when a conversation starts. Tools differ and change:
+check in the documentation of the one that the user works with, and take the first case
+that fits. With several tools, do it for each one; all read the same `project.md`.
 
-If that file already exists, do not replace it. If it is committed, stop and tell the user.
-If it is local, propose moving its content to `project.md`.
+1. **It has a separate name for local instructions**, and the project has not committed it:
+   link that name. In Claude Code it is `CLAUDE.local.md`.
+2. **It has none, and the project has not committed the file that the tool reads**, often
+   `AGENTS.md`: link that name. If the project commits that file later, Git replaces the
+   link, so choose again.
+3. **It has none, and the project has committed that file:** do not touch it. Propose to
+   the user a line in the tool's personal settings or instructions, such as "In the
+   project X, also in its worktrees, read and follow `/full/path/to/project.md`". Change
+   them only if the user agrees. There is no link, so skip what is about it, here and in
+   step 3.
 
-1. Add `/CLAUDE.local.md` to the file that `git rev-parse --git-path info/exclude` prints.
-   Do not use `.gitignore`, which is committed. No `/` at the end: it would not match a
-   link.
-2. Add there too what the tool leaves in the checkout by itself. In Claude Code,
-   `/.claude/worktrees/` and `/.claude/settings.local.json`.
-3. Create the link, with the full path of `project.md`.
+In what follows, `<link>` is the name chosen. If that file already exists, do not replace
+it: propose moving its content to `project.md`.
+
+1. Add `/<link>` to the file that `git rev-parse --git-path info/exclude` prints. Do not
+   use `.gitignore`, which is committed. No `/` at the end: it would not match a link.
+2. Create the link in the root of the checkout, with the full path of `project.md`.
+
+Add to that same file, in every case, what the tool leaves in the checkout by itself. In
+Claude Code, `/.claude/worktrees/` and `/.claude/settings.local.json`.
 
 ## 3. Link it from new worktrees
 
@@ -59,12 +71,13 @@ Code they also load the link of the checkout that contains them.
 If `git config core.hooksPath` prints something, or the folder that
 `git rev-parse --git-path hooks` prints already has a `post-checkout`, the project or the
 user manages the hooks: do not touch them, and tell the user that the agent will create the
-link by hand. Otherwise, create `post-checkout` in that folder and make it executable:
+link by hand. Otherwise, create `post-checkout` in that folder, with one line for each
+link, and make it executable:
 
 ```sh
 #!/bin/sh
 # Link the local instructions in each new worktree.
-[ -e CLAUDE.local.md ] || ln -s "/full/path/to/project.md" CLAUDE.local.md
+[ -e "<link>" ] || ln -s "/full/path/to/project.md" "<link>"
 exit 0
 ```
 
@@ -79,10 +92,13 @@ user can allow it once by adding the folder to `permissions.additionalDirectorie
 ## 5. Check it and report
 
 - `git status` shows the same as before the setup.
-- A temporary worktree has the link. Remove that worktree and its branch afterwards.
+- If there is a link, a temporary worktree has it. Remove that worktree and its branch
+  afterwards.
 
 Show the user `project.md` and say where the folder is, that it has no copy anywhere else,
-and that the instructions load in a new conversation.
+and that the instructions load in a new conversation. If you could not check that the tool
+loads them, say it and how to check it: ask it, in a new conversation, where the task files
+go.
 
-To undo it, delete the link in each checkout, the lines in `info/exclude`, the hook and the
-folder.
+To undo it, delete what was created: the link in each checkout, the lines in
+`info/exclude`, the hook, the line in the tool's settings and the folder.
