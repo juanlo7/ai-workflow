@@ -53,6 +53,10 @@ These are decisions for now, not commitments. Change them by editing the row.
 
 ## Open questions
 
-- How does the shared core get into a project that commits none of its files?
+- How do we balance token use and quality? See [004](../tasks/004-cost-and-quality.md).
+- When is it worth having an agent that coordinates others? See
+  [005](../tasks/005-coordinator.md).
+- How does the shared core get into a project that commits none of its files? See
+  [006](../tasks/006-uncommitted-projects.md).
 - How do updates reach projects that already use the workflow?
 - How does work get started when the user is not there?
