@@ -46,6 +46,7 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Setup | A message in the [README](../README.md) that the user pastes to their agent | It falls short in a real project |
 | Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
+| Token cost | A principle in the [philosophy](philosophy.md), with no rules in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
 | Tasks | One file per task in the repository | The files get in the way, or issues fit better |
 | First environments | Claude Code in the terminal, and T3 Code. Both work with Claude | We need another tool or provider |
 | First projects | This repository, then a personal project | The first version works in both |
@@ -53,7 +54,6 @@ These are decisions for now, not commitments. Change them by editing the row.
 
 ## Open questions
 
-- How do we balance token use and quality? See [004](../tasks/004-cost-and-quality.md).
 - When is it worth having an agent that coordinates others? See
   [005](../tasks/005-coordinator.md).
 - How does the shared core get into a project that commits none of its files? See
