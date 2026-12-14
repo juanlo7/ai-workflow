@@ -46,6 +46,13 @@ one.
 | New scope or product decisions | User | User | User |
 | Destructive, irreversible or security-sensitive actions | User | User | User |
 
+Something can be rolled back only if everything returns to how it was, data included,
+without losing what was added later.
+
+Asking for a result does not approve an irreversible step on the way to it. Say what
+cannot be undone and wait for a yes, unless the request shows that the user already
+knows.
+
 The level is a starting point, not a label. A project can begin guided and end up
 autonomous:
 
