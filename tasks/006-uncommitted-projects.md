@@ -1,6 +1,6 @@
 # Use the workflow without committing its files
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -90,6 +90,7 @@ because that is what this task has to prove.
 - In the real project the trial answered as the most cautious user would: guided, nothing
   committed and its own rules unchanged. The setup stays there for the user to keep,
   change or undo. (Agent)
+- Merge it after the last checks. (User)
 
 ## Evidence
 
