@@ -1,6 +1,6 @@
 # README for newcomers
 
-Status: waiting for user
+Status: done
 
 ## Intent
 

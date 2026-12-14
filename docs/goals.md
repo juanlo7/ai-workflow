@@ -47,7 +47,7 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
 | Tasks | One file per task in the repository | The files get in the way, or issues fit better |
-| First environments | Claude Code in the terminal, and T3 Code | Both work well |
+| First environments | Claude Code in the terminal, and T3 Code. Both work with Claude | We need another tool or provider |
 | First projects | This repository, then a personal project | The first version works in both |
 | Language | English in the repository; agents reply in the user's language | Contributors need something else |
 
