@@ -24,6 +24,9 @@ it, shipping it and maintaining it.
   a test, a screenshot, a trace or a reproduced bug.
 - **Any stage can stop the line.** Rejecting a bad idea early is a good outcome.
 - **Report what happened.** Failures, skipped steps and doubts are stated plainly.
+- **Spend where it changes the result.** Use the least process, agents and model power
+  that still gives enough evidence. What is costly to get wrong deserves more; what is
+  easy to undo, less. Never save by skipping the check.
 
 ## Simple and built to change
 
@@ -80,10 +83,13 @@ it, shipping it and maintaining it.
 User control is a limit, not a preference: it is never traded away. For everything
 else, the default order is:
 
-1. **Verifiable quality.** Without it, autonomy only produces more work to review.
+1. **Verifiable quality.** Without it, autonomy only produces more work to review. It
+   means enough evidence, not all the evidence that could be bought.
 2. **Simplicity.** It is what lets the workflow keep changing.
 3. **Autonomy.** It grows as the first two allow.
 4. **Portability.** The essentials work everywhere; not everything has to work the
    same way.
+5. **Cost.** Between options that are equal in the rest, the cheaper one wins. Spending
+   tokens to save the user's attention is usually a good trade.
 
 A project can choose a different order if it has a reason to.
