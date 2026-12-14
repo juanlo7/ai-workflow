@@ -129,7 +129,8 @@ mention of them, was in the files or in the history that arrived.
 
 Setup took one message with questions and one answer in every case. Without permission for
 the folder, writing a task file was blocked; with the setting that the guide recommends,
-saved by the user's choice, it worked in the real project. Undoing the setup in a temporary project left nothing behind.
+saved by the user's choice, it worked in the real project. Undoing the setup in a
+temporary project left nothing behind.
 
 | Done when | State |
 |---|---|
@@ -141,7 +142,7 @@ saved by the user's choice, it worked in the real project. Undoing the setup in 
 | Tried in a real project | Met for setup and research. No change to its code was made |
 | Question in goals answered | Met |
 
-Before merging, the user asked to try what was pending. With the final guide:
+Before merging, the user asked to try what was pending:
 
 - **Worktrees made by an application.** T3 Code ran the hook: its worktree, outside the
   checkout, had the link and the instructions loaded. Claude Code did not run it, but its
@@ -155,7 +156,8 @@ Before merging, the user asked to try what was pending. With the final guide:
 
 Not checked: other tools and providers, and Windows, where links and hooks may differ.
 
-Cost of this task, to compare in 005: up to the first pull request the thread had used 155,000 new
-tokens and the trial 362,000, with up to 4.90 USD at API prices for the trial and the tests
-before planning. Building and trying took about 15 minutes. The user wrote three messages:
-the data, a request to explain the plan better and its approval.
+Cost of this task, to compare in 005: up to the first pull request the thread had used
+155,000 new tokens and the trial 362,000, with up to 4.90 USD at API prices for the trial
+and the tests before planning. Building and trying took about 15 minutes. The user wrote
+three messages: the data, a request to explain the plan better and its approval. The checks
+before merging added 39,000 tokens and 0.70 USD in the trial, without counting the thread.
