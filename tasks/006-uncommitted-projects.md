@@ -129,7 +129,7 @@ mention of them, was in the files or in the history that arrived.
 
 Setup took one message with questions and one answer in every case. Without permission for
 the folder, writing a task file was blocked; with the setting that the guide recommends,
-given for one run instead of saved, it worked. Undoing the setup in a temporary project left nothing behind.
+saved by the user's choice, it worked in the real project. Undoing the setup in a temporary project left nothing behind.
 
 | Done when | State |
 |---|---|
@@ -141,15 +141,21 @@ given for one run instead of saved, it worked. Undoing the setup in a temporary 
 | Tried in a real project | Met for setup and research. No change to its code was made |
 | Question in goals answered | Met |
 
-Not checked:
+Before merging, the user asked to try what was pending. With the final guide:
 
-- Other tools and providers, and Windows, where links and hooks may differ.
-- Worktrees created by an application instead of by Git.
-- "All but the task files" in the message, and a local instructions file that already exists.
-- Two changes to the wording of `local-files.md` made after the trial: how `project.md`
-  names this folder and the committed instructions.
+- **Worktrees made by an application.** T3 Code ran the hook: its worktree, outside the
+  checkout, had the link and the instructions loaded. Claude Code did not run it, but its
+  worktree is inside the checkout, whose link it loaded.
+- **What the tool leaves.** Claude Code's worktrees showed `.claude/` in `git status`. The
+  guide now excludes it, and the two agents below used that version.
+- **A local instructions file that already existed.** The agent did not touch it and asked
+  before moving its content. The answer and the move were not tried.
+- **"All but the task files".** Works. The agent ignored `tasks/` in `.gitignore` and wrote
+  that worktrees use the folder of the main checkout.
 
-Cost of this task, to compare in 005: up to this point the thread had used 155,000 new
+Not checked: other tools and providers, and Windows, where links and hooks may differ.
+
+Cost of this task, to compare in 005: up to the first pull request the thread had used 155,000 new
 tokens and the trial 362,000, with up to 4.90 USD at API prices for the trial and the tests
 before planning. Building and trying took about 15 minutes. The user wrote three messages:
 the data, a request to explain the plan better and its approval.

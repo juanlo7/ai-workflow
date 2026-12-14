@@ -46,11 +46,15 @@ If it is local, propose moving its content to `project.md`.
 1. Add `/CLAUDE.local.md` to the file that `git rev-parse --git-path info/exclude` prints.
    Do not use `.gitignore`, which is committed. No `/` at the end: it would not match a
    link.
-2. Create the link, with the full path of `project.md`.
+2. Add there too what the tool leaves in the checkout by itself. In Claude Code,
+   `/.claude/worktrees/` and `/.claude/settings.local.json`.
+3. Create the link, with the full path of `project.md`.
 
 ## 3. Link it from new worktrees
 
-Git does not copy ignored files to a new worktree. A local hook creates the link.
+Git does not copy ignored files to a new worktree. A local hook creates the link. Some
+tools do not run hooks for the worktrees they make: `project.md` covers it, and in Claude
+Code they also load the link of the checkout that contains them.
 
 If `git config core.hooksPath` prints something, or the folder that
 `git rev-parse --git-path hooks` prints already has a `post-checkout`, the project or the
@@ -80,5 +84,5 @@ user can allow it once by adding the folder to `permissions.additionalDirectorie
 Show the user `project.md` and say where the folder is, that it has no copy anywhere else,
 and that the instructions load in a new conversation.
 
-To undo it, delete the link in each checkout, the line in `info/exclude`, the hook and the
+To undo it, delete the link in each checkout, the lines in `info/exclude`, the hook and the
 folder.
