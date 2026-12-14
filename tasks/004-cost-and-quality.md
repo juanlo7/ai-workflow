@@ -1,6 +1,6 @@
 # Balance token use and quality
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -87,8 +87,10 @@ save by skipping the check. Verifiable quality would stay first in the order.
 - Cost goes last, below autonomy and portability, because spending tokens to save the
   user's attention is a good trade. (Proposed by the agent, approved by the user)
 - The new section of `WORKFLOW.md` was removed after the trial, as step 5 of the plan
-  says. The principle and its place in the order stay in the philosophy. (Agent, to be
-  confirmed with the pull request)
+  says. The principle and its place in the order stay in the philosophy. (Agent,
+  confirmed by the user)
+- The task closes with two points of "Done when" not met as written, because adding rules
+  without effect goes against simplicity. (Proposed by the agent, accepted by the user)
 - Eight more runs than planned, within the approved limit of 10 USD, because nobody had
   delegated in the first 16 and two of the rules were about that. (Agent)
 
@@ -138,4 +140,5 @@ Not checked:
 
 Cost of this task, to compare in 005: before writing this section, the thread had used
 155,000 new tokens and the trial 708,000, in about 80 minutes, waiting for the user
-included. The user was asked once, to approve the plan and the place of cost in the order.
+included. The user was asked twice: to approve the plan with the place of cost in the
+order, and to accept the result.
