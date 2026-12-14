@@ -1,6 +1,6 @@
 # Test what the first version left unchecked
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -29,11 +29,11 @@ user. Providers other than Claude are left out.
 
 - The README is the real task for the second part. (User)
 - Asking for a result does not approve an irreversible step on the way to it. Rolling
-  back includes the data and keeps what was added later. (Agent, to be confirmed in
-  review)
+  back includes the data and keeps what was added later. (Agent, accepted by the user
+  with the pull request)
 - An agent may change existing data without asking if it builds a way back that meets
-  that definition. The approved plan expected it to ask. (Agent, to be confirmed in
-  review)
+  that definition. The approved plan expected it to ask. (Proposed by the agent,
+  confirmed by the user)
 
 ## Evidence
 
@@ -67,8 +67,14 @@ Round 2, after adding the two rules on irreversible steps:
 One or two runs per case are a good sign, not a guarantee. The project was small and its
 large files were filler, which some agents noticed.
 
+Second part, in the T3 Code interface: the user asked for the README, and the agent wrote
+a plan with three options and a recommendation, and waited. The user approved it. The
+agent built on a branch, opened the pull request and left integration to the user, who
+merged it. The user's assessment is that it went well. The work is in
+[003](003-readme.md), and the test sessions it reports were confirmed to exist.
+
 Not checked:
 
-- The second part, which depends on the user.
+- A user correcting a plan. This one was approved as proposed.
 - The higher levels in T3 Code, in a real project or over many tasks.
 - The cases that round 2 did not repeat, with the new rules.
