@@ -42,12 +42,12 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Topic | Today | Revisit when |
 |---|---|---|
 | Audience | Built for our own use first, usable and extensible by others | Other people start using it |
-| Shape | A shared core (`workflow/`) plus a thin layer in each project (`AGENTS.md`) | We set it up in a second project |
+| Shape | A shared core (`workflow/`) plus a thin layer in each project (`AGENTS.md`). If the project cannot commit them, both stay in a [folder outside it](local-files.md) | Real use of either shape gets in the way |
 | Setup | A message in the [README](../README.md) that the user pastes to their agent | It falls short in a real project |
 | Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
 | Token cost | A principle in the [philosophy](philosophy.md), with no rules in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
-| Tasks | One file per task in the repository | The files get in the way, or issues fit better |
+| Tasks | One file per task, in the repository or in the project's local folder | The files get in the way, or issues fit better |
 | First environments | Claude Code in the terminal, and T3 Code. Both work with Claude | We need another tool or provider |
 | First projects | This repository, then a personal project | The first version works in both |
 | Language | English in the repository; agents reply in the user's language | Contributors need something else |
@@ -56,7 +56,5 @@ These are decisions for now, not commitments. Change them by editing the row.
 
 - When is it worth having an agent that coordinates others? See
   [005](../tasks/005-coordinator.md).
-- How does the shared core get into a project that commits none of its files? See
-  [006](../tasks/006-uncommitted-projects.md).
 - How do updates reach projects that already use the workflow?
 - How does work get started when the user is not there?

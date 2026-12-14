@@ -33,23 +33,32 @@ Paste this to your agent, in a new or existing Git project:
 ```text
 Set up this project to use the workflow from https://github.com/juanlo7/ai-workflow
 
-1. Download this file to workflow/WORKFLOW.md without changing it, and read it:
+1. Download this file and read it. Do not save it in the project yet:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md
 2. Find out what the project is, how to check a change and its conventions.
-3. Recommend an autonomy level and say why. Ask me to confirm it, whether task files
-   are committed, and anything else you could not find out. Wait for my answer.
-4. Write that in AGENTS.md, and tell agents there to follow workflow/WORKFLOW.md. If
-   the file exists, keep what it says and tell me about any contradiction.
-5. If your tool does not read AGENTS.md, make the file it does read point to it.
-6. Show me the result. Do not commit it.
+3. Recommend an autonomy level and say why. Ask me in one message to confirm it, which
+   files of the workflow can be committed (all, all but the task files, or none), whether
+   commits can mention AI or must disclose it, and anything else you could not find out.
+   Wait for my answer.
+4. If none can be committed, follow this instead of steps 5 and 6:
+   https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
+5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
+   found out and my answers in AGENTS.md, and tell agents there to follow that file. If
+   AGENTS.md exists, keep what it says and tell me about any contradiction.
+6. If your tool does not read AGENTS.md, make the file it does read point to it.
+7. Show me the result. Do not commit it.
 ```
 
-Commit the result if you like it, then ask for your first change.
+Commit the result if you like it and the project allows it, then ask for your first change.
+
+If the project cannot have files related to AI, they stay in a folder on your machine and
+Git does not see them. [Local files](docs/local-files.md) explains how.
 
 ## Current state
 
-An early version, tried only with Claude, in Claude Code and T3 Code, on this repository
-and small test projects. Projects that use it have no automatic updates yet.
+An early version, tried only with Claude, in Claude Code and T3 Code, on this repository,
+a personal project and small test projects. Projects that use it have no automatic
+updates yet.
 
 ## Read more
 
