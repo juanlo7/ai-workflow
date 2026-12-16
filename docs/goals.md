@@ -49,8 +49,8 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Token cost | A principle in the [philosophy](philosophy.md), with no rules in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
 | Tasks | One file per task, in the repository or in the project's local folder | The files get in the way, or issues fit better |
 | Coordinator | An option for several independent tasks at once, in [WORKFLOW.md](../workflow/WORKFLOW.md). In [our trial](../tasks/005-coordinator.md) it cost almost twice as much; what helped most was the brief it gave each agent | Real use shows it saves the user's attention, or that it never gets used |
-| Agent arrangement | Optional lines in the project's file: who builds, who reviews and when, whether a coordinator is used, and with which models. Setup recommends them; with nothing written the agent chooses | Real use shows they are always the same, or nobody writes them |
-| First environments | Claude Code in the terminal, and T3 Code. Both work with Claude | We need another tool or provider |
+| Agent arrangement | Optional lines in the project's file: who builds, who reviews and when, whether a coordinator is used, with which models, on which provider or account and which one takes over. Accounts are personal, so a shared file leaves them out. Setup recommends them; with nothing written the agent chooses. Balanced by role, not by measuring use ([008](../tasks/008-accounts.md)) | Real use shows they are always the same, nobody writes them, or a split by role still runs an account out |
+| First environments | Claude Code in the terminal, and T3 Code. Both work with Claude, with one or several accounts. The text covers other providers, but none has been tried | We need another tool or provider |
 | First projects | This repository, then a personal project | The first version works in both |
 | Language | English in the repository; agents reply in the user's language | Contributors need something else |
 

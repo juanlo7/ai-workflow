@@ -23,7 +23,8 @@ it in `AGENTS.md` at any time:
 - **Autonomous:** the agent also merges, and releases what can be rolled back.
 
 You can also write there how agents are arranged, such as which model builds and which
-one reviews, so that a request does not have to say it.
+one reviews, and on which account or provider if you have several, so that a request does
+not have to say it.
 
 At every level, it must ask before anything destructive, irreversible or
 security-sensitive. These are instructions, not a technical lock, so keep your usual
@@ -40,14 +41,16 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md
 2. Find out what the project is, how to check a change and its conventions.
 3. Recommend an autonomy level and, if you can start other agents, how they should be
-   arranged, as that file describes. Say why. Ask me in one message to confirm both, which
-   files of the workflow can be committed (all, all but the task files, or none), whether
-   commits can mention AI or must disclose it, and anything else you could not find out.
-   Wait for my answer.
+   arranged, on which accounts or providers if there are several, as that file describes.
+   Say why. Ask me in one message to confirm both, whether others share this project's
+   AGENTS.md, which files of the workflow can be committed (all, all but the task files, or
+   none), whether commits can mention AI or must disclose it, and anything else you could
+   not find out. Wait for my answer.
 4. If none can be committed, follow this instead of steps 5 and 6:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
    found out and my answers in AGENTS.md, and tell agents there to follow that file. If
+   others share AGENTS.md, write my accounts where only my agents read them instead. If
    AGENTS.md exists, keep what it says and tell me about any contradiction.
 6. If your tool does not read AGENTS.md, make the file it does read point to it.
 7. Show me the result. Do not commit it.

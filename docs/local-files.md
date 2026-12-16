@@ -20,7 +20,8 @@ checkout. If it already belongs to another project, choose another name. It hold
 Write in `project.md`, with the full path of this folder:
 
 - What the project is, how to check a change, its conventions, the autonomy level and,
-  if the user chose one, how its agents are arranged.
+  if the user chose one, how its agents are arranged, accounts included: this file is
+  only the user's.
 - Follow `WORKFLOW.md` in this folder. Task files go in `tasks/` in this folder and are
   never committed.
 - Read also the instructions that the project has committed, naming each file by its path
