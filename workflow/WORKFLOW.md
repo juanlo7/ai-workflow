@@ -101,9 +101,10 @@ it, use what the file says takes over and say so; if it says nothing, say so and
 going on. Never use a provider or account the file excludes. If the file says nothing at
 all, choose and say what you chose. When you recommend what takes over, the same model
 elsewhere keeps quality better than a weaker one. Accounts belong to a person: if others
-share the project's file, write them where only the user's agents read them. As with
-autonomy, suggest a change when there is evidence, such as the user writing the same
-arrangement in two requests or a review missing something, and only the user changes it.
+share the project's file, write them where only the user's agents read them, and ask whether
+the rest of the arrangement is for everyone or only for the user. As with autonomy, suggest
+a change when there is evidence, such as the user writing the same arrangement in two
+requests or a review missing something, and only the user changes it.
 
 ## Outside content
 

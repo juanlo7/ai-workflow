@@ -96,6 +96,8 @@ split is not enough.
   (Recommended by the agent, chosen by the user)
 - Balance by role plus a fallback, with no measuring. (Recommended by the agent, chosen by
   the user)
+- When others share the project's file, ask whether the arrangement is for everyone.
+  (Suggested by the agent, approved by the user)
 - The plan is approved. "Customize" needs nothing beyond it: each project writes its own
   split in its own words, and a request can change it for one task. (User)
 
@@ -146,7 +148,12 @@ Each thread got one line. The account of every thread was read from T3 Code itse
   `CLAUDE.md` and `workflow/`. About 50 seconds.
   - It raised a point of its own: in a shared file, the models also apply to the
     colleagues, and it offered to move them to the personal file too. The workflow lets
-    the user choose, so nothing changes; it is a question worth asking at setup.
+    the user choose, so the user decided to ask it: `WORKFLOW.md` now says to ask whether
+    the rest of the arrangement is for everyone, and the README's step 3 asks whether others
+    share `AGENTS.md`. (Suggested by the agent, approved by the user)
+  - Checked with the plain setup message on a fresh copy: its one message asked "Does
+    anyone else read this project's `AGENTS.md`? If so, I'll put the account names where
+    only your agents read them. And is the arrangement for everyone or only for you?"
 - **Cost:** about 283,000 new tokens (new input plus output): 124,000 on Personal, all Opus
   5.5; 159,000 on Empresa, 85,000 Opus 5.5 and 74,000 Sonnet 5.5. About 4 to 5 USD at API
   prices, by the ratio of 007.

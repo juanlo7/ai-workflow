@@ -42,9 +42,10 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 2. Find out what the project is, how to check a change and its conventions.
 3. Recommend an autonomy level and, if you can start other agents, how they should be
    arranged, on which accounts or providers if there are several, as that file describes.
-   Say why. Ask me in one message to confirm both, which files of the workflow can be
-   committed (all, all but the task files, or none), whether commits can mention AI or
-   must disclose it, and anything else you could not find out. Wait for my answer.
+   Say why. Ask me in one message to confirm both, whether others share this project's
+   AGENTS.md, which files of the workflow can be committed (all, all but the task files, or
+   none), whether commits can mention AI or must disclose it, and anything else you could
+   not find out. Wait for my answer.
 4. If none can be committed, follow this instead of steps 5 and 6:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
