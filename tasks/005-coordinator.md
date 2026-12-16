@@ -1,6 +1,6 @@
 # Decide when a coordinator is worth it
 
-Status: building
+Status: waiting for user
 
 ## Intent
 
@@ -170,3 +170,58 @@ Result, checked again by this thread on the committed branches, not taken from t
   and nothing blocking.
 
 Not checked in round 1: Lighthouse, printing in other browsers, real devices.
+
+**Round 2, directly, 2026-12-16.** The same two tasks, reset to their first version, in two
+threads the user started with one line each. The user was present throughout.
+
+| Thread | Model | New tokens | USD |
+|---|---|---|---|
+| Task A, build | Opus 5.5 | 194,400 | 3.01 |
+| Task A, review | Sonnet 5.5 | 93,900 | 0.42 |
+| Task B, build | Opus 5.5 | 172,900 | 2.56 |
+| Task B, review | Sonnet 5.5 | 74,400 | 0.37 |
+| Total | | 535,700 | 6.35 |
+
+- Time: A took 16 minutes and B 19, from the first message to the report, at the same time.
+- Attention: two messages and one click so far. A asked for its plan to be approved; B did
+  not. Each thread still asks the user to choose between its version and round 1's.
+- Result, checked again by this thread: both meet "Done when". A chose the option that
+  round 1 advised against: short works side by side in pairs. B prints with no Type 3 font,
+  identical text, the same screen downloads, and the design detector is clean on the source
+  and on the built pages.
+
+What went wrong on this side:
+
+- **Both threads opened in the main checkout,** not in a worktree of their own, and edited
+  it at the same time. A saw B's changes, switched branches in that checkout, which carried
+  B's work along, then moved itself to a new worktree. Nothing was lost, but B's change is
+  now uncommitted on the main branch of the checkout, with an empty branch beside it. The
+  project's default for new threads was not set to a worktree: a gap in this trial's setup.
+- **B did not stop for the plan,** although the project is guided. It also decided by
+  itself something round 1 asked the user about: the shortcut to print now waits up to
+  3 seconds for the fonts before the dialog opens.
+- B did not try a real print in a browser window, as round 1 did. It claims that round 1's
+  version would print Type 3 on a slow first visit; round 1 tested that case in a real
+  browser and got no Type 3. Not settled.
+
+Why the two sides behaved differently: the coordinator did not pass on the user's line. It
+wrote each thread a full brief: its own worktree and port, "stop after the plan, the level
+is guided", the task file, the project's rules and a note of the user's design taste. The
+direct threads got one line. Most of what the coordinator added came from that brief, which
+the user, or the workflow, could give without a coordinator.
+
+**Comparison**
+
+| | Coordinator | Directly |
+|---|---|---|
+| New tokens | 1,003,600 | 535,700 |
+| USD | 12.12 | 6.35 |
+| Agent time to both ready | 8 + 32 min | 19 min |
+| User inputs to get there | 6, in one place | 3, in two threads, decisions still open |
+| Plans approved by the user | Both | One of two |
+| Isolation | Each in its own worktree | Shared checkout, collision |
+| Wrong claims that got through | One (detector) | None found |
+
+The coordinator itself was only 19 % of its side. Most of the difference came from the
+threads: a stop for the plan, a resume two days later with the cache gone, and a real
+browser check in B. The trial cost 18.47 USD in total, within the approved limit.
