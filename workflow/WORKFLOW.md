@@ -83,8 +83,14 @@ task file must be enough for another agent to continue without the conversation.
 ## Working with other agents
 
 One agent is the default. Delegate for independent parallel tasks, to keep long
-research out of the main conversation, or for an independent review. Give the other
-agent the task file. Agents that edit at the same time use separate worktrees.
+research out of the main conversation, or for an independent review.
+
+Every agent started for a task gets the task file and the autonomy level, and its own
+worktree when others edit at the same time. A coordinator is an option for several
+independent tasks at once: an agent that does not build, gives each task to its own agent,
+brings their plans, questions and reports to the user with a recommendation, and approves
+nothing the autonomy level leaves to the user. For one task, or tasks that depend on each
+other, it only adds cost.
 
 ## Outside content
 
