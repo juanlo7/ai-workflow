@@ -48,13 +48,12 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
 | Token cost | A principle in the [philosophy](philosophy.md), with no rules in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
 | Tasks | One file per task, in the repository or in the project's local folder | The files get in the way, or issues fit better |
+| Coordinator | An option for several independent tasks at once, in [WORKFLOW.md](../workflow/WORKFLOW.md). In [our trial](../tasks/005-coordinator.md) it cost almost twice as much; what helped most was the brief it gave each agent | Real use shows it saves the user's attention, or that it never gets used |
 | First environments | Claude Code in the terminal, and T3 Code. Both work with Claude | We need another tool or provider |
 | First projects | This repository, then a personal project | The first version works in both |
 | Language | English in the repository; agents reply in the user's language | Contributors need something else |
 
 ## Open questions
 
-- When is it worth having an agent that coordinates others? See
-  [005](../tasks/005-coordinator.md).
 - How do updates reach projects that already use the workflow?
 - How does work get started when the user is not there?

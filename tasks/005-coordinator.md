@@ -1,6 +1,6 @@
 # Decide when a coordinator is worth it
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -95,7 +95,14 @@ the things to measure.
   technical one that a command can check. (Proposed by the agent, chosen by the user)
 - The approved plan alternated the order per task, but a coordinator must handle both tasks
   at once to be tried at all. The coordinator side goes first instead, as the cautious
-  choice. (Agent, to confirm with the user)
+  choice. (Agent, confirmed by the user)
+- A coordinator is an option, not the default: worth it for several independent tasks at
+  once, not for one task or tasks that depend on each other. What helped most was the
+  brief it gave each agent, so `WORKFLOW.md` asks for that brief whoever starts the agent.
+  (Proposed by the agent, approved by the user)
+- In the project, round 1's version of both tasks is kept and round 2's is discarded. Before
+  merging, round 1's detector ignore also covers the built pages, and its pull request says
+  so. (User)
 
 ## Evidence
 
@@ -225,3 +232,39 @@ the user, or the workflow, could give without a coordinator.
 The coordinator itself was only 19 % of its side. Most of the difference came from the
 threads: a stop for the plan, a resume two days later with the cache gone, and a real
 browser check in B. The trial cost 18.47 USD in total, within the approved limit.
+
+The user estimated the same active time for both rounds, without a number. Round 2 still
+had its open decisions when they said so: which version to keep, and the cleanup.
+
+**Closing, 2026-12-16.**
+
+- In the project: round 2's changes, its worktree and four empty branches were removed,
+  after saving its diffs outside the project. Round 1's task files are back, and the task
+  file that round 1 created for a new problem too. Round 1's detector ignore now also covers
+  the built pages: the detector returns nothing on the source and on the three built pages.
+- In this repository: a paragraph in "Working with other agents" of `WORKFLOW.md`, which
+  also replaces two sentences it repeated, and a row in the current bets of `goals.md`
+  instead of the open question.
+
+State of "Done when":
+
+| Point | State |
+|---|---|
+| An answer based on a real trial | Met: in Decisions, from the two rounds above |
+| Compared on result, tokens, time and attention | Met, with attention measured by messages, not minutes: the user's estimate has no number |
+| The workflow says when and what, without naming a tool | Met: `WORKFLOW.md`, "Working with other agents" |
+| The autonomy level still decides; no approval on the user's behalf | Met in the trial: the coordinator approved nothing. The new paragraph says so |
+
+Not checked:
+
+- An agent with no previous context following the new paragraph. The closest evidence is
+  round 1, where the coordinator worked from a brief of the same content.
+- Other providers, a voice assistant in front of the coordinator, and more than two tasks.
+- Whether a full brief alone, without a coordinator, removes round 2's problems. It is the
+  likely cause, but it was not tried.
+
+Cost of this task: the trial cost 18.47 USD. This thread, which planned it, checked both
+rounds and wrote the result, used 452,600 new tokens, about 6.70 USD. In total about 25 USD,
+the limit the plan set for the trial alone. The user was asked six times: to approve the
+plan, to choose the tasks, to confirm the order, to run each round, and to choose the
+result.
