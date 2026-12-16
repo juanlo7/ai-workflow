@@ -22,6 +22,9 @@ it in `AGENTS.md` at any time:
 - **Reviewed:** the agent plans and builds; you merge and release.
 - **Autonomous:** the agent also merges, and releases what can be rolled back.
 
+You can also write there how agents are arranged, such as which model builds and which
+one reviews, so that a request does not have to say it.
+
 At every level, it must ask before anything destructive, irreversible or
 security-sensitive. These are instructions, not a technical lock, so keep your usual
 permissions.
@@ -36,7 +39,8 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 1. Download this file and read it. Do not save it in the project yet:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md
 2. Find out what the project is, how to check a change and its conventions.
-3. Recommend an autonomy level and say why. Ask me in one message to confirm it, which
+3. Recommend an autonomy level and, if you can start other agents, how they should be
+   arranged, as that file describes. Say why. Ask me in one message to confirm both, which
    files of the workflow can be committed (all, all but the task files, or none), whether
    commits can mention AI or must disclose it, and anything else you could not find out.
    Wait for my answer.
