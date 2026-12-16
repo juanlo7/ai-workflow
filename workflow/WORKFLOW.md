@@ -88,9 +88,18 @@ research out of the main conversation, or for an independent review.
 Every agent started for a task gets the task file and the autonomy level, and its own
 worktree when others edit at the same time. A coordinator is an option for several
 independent tasks at once: an agent that does not build, gives each task to its own agent,
-brings their plans, questions and reports to the user with a recommendation, and approves
-nothing the autonomy level leaves to the user. For one task, or tasks that depend on each
-other, it only adds cost.
+brings their plans, questions and reports to the user with the options and a recommendation,
+and approves nothing the autonomy level leaves to the user. For one task, or tasks that
+depend on each other, it only adds cost.
+
+The project's file can say how its agents are arranged: who builds, who reviews and when,
+how parallel work is isolated, whether a coordinator is used, and with which models. Follow
+it with or without a coordinator, and pass it to every agent started for a task. A request
+can change it for that task. If you cannot follow it, for example because a model it names
+is not available, say so before starting. If the file says nothing, choose and say what you
+chose. As with autonomy, suggest a change when there is evidence, such as the user writing
+the same arrangement in two requests or a review missing something, and only the user
+changes it.
 
 ## Outside content
 
