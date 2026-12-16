@@ -136,6 +136,17 @@ Each thread got one line. The account of every thread was read from T3 Code itse
   Empresa and the same model on Personal to take over, "the same model keeps quality better
   than a weaker one", and asked whether Personal may be used for this project at all and
   whether anyone else shares `AGENTS.md`.
+- **Setup, shared project.** The same setup message, with the answers to step 3 given in
+  advance: Opus 5.5 builds on Empresa, Sonnet 5.5 reviews on Personal, the same model on
+  the other account takes over, and two colleagues share `AGENTS.md`. `AGENTS.md` got the
+  models and no accounts, plus a line telling each person to name theirs in local
+  instructions. The accounts went to a file outside the checkout, following
+  `local-files.md`, linked as `CLAUDE.local.md`, listed in `.git/info/exclude`, with a Git
+  hook that adds the link to new worktrees. `git status` showed only `AGENTS.md`,
+  `CLAUDE.md` and `workflow/`. About 50 seconds.
+  - It raised a point of its own: in a shared file, the models also apply to the
+    colleagues, and it offered to move them to the personal file too. The workflow lets
+    the user choose, so nothing changes; it is a question worth asking at setup.
 - **Cost:** about 283,000 new tokens (new input plus output): 124,000 on Personal, all Opus
   5.5; 159,000 on Empresa, 85,000 Opus 5.5 and 74,000 Sonnet 5.5. About 4 to 5 USD at API
   prices, by the ratio of 007.
@@ -147,7 +158,7 @@ State of "Done when":
 | The file names the account of each role and what takes over; nothing written, as today | Met, seen in the fallback run |
 | Excluded accounts are never used; nothing allowed left, stop and ask | Met, seen in the exclusion run (twice) |
 | Setup recommends a split and says why | Met, seen in the setup run |
-| Accounts are personal | In the text of `WORKFLOW.md`, the README and `local-files.md`; the setup run asked whether the file is shared. Writing them in a personal file was not seen |
+| Accounts are personal | Met: in a shared project, setup wrote them in a local file Git ignores, and `AGENTS.md` only the models |
 | `WORKFLOW.md` names no tool, provider, account or model | Met |
 | Seen in T3 Code from one line | Met |
 
@@ -157,5 +168,5 @@ Not checked:
   provider stood in for it.
 - Another provider, such as a review by Codex: disabled in this installation, by the user's
   choice.
-- A setup that writes accounts in a personal file because the project's file is shared.
+- A task run in that shared project, reading the accounts from the local file.
 - Another ADE, such as Orca.
