@@ -1,6 +1,6 @@
 # Guard against the failures seen in practice
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -41,8 +41,8 @@ permissions ([006](006-uncommitted-projects.md) left them until something gets t
 
 ## Done when
 
-- `WORKFLOW.md` covers the six points in a few sentences, names no tool, provider, model or
-  this repository, and contradicts nothing in itself, the philosophy, the goals or the
+- `WORKFLOW.md` covers the points that change what agents do, in a few sentences, names no
+  tool, provider, model or this repository, and contradicts nothing in itself, the philosophy, the goals or the
   README.
 - Each sentence that stays changed what an agent did in the trial below. A sentence that
   changed nothing is removed, as in [004](004-cost-and-quality.md).
@@ -93,6 +93,9 @@ Proposed by the agent; the builder fits the wording.
    24 runs. Expected cost, from 002 and 004: 8 to 12 USD at API prices. Stop at 15 and ask.
 4. **Keep only what works,** then the review and the pull request. The user merges it.
 
+As built, the trial kept two of these sentences, the ports and the evidence: see Decisions
+and Evidence.
+
 Arrangement, from `AGENTS.md` and the local instructions: built by Claude Opus 5.5 in its
 own worktree and reviewed by Claude Sonnet 5.5, each on the account the local instructions
 give for task 012.
@@ -109,6 +112,13 @@ give for task 012.
 - Start building. (User, 2026-12-17)
 - Keep only points 4 (ports, not the worktree part) and 5, the two that changed what agents
   did; drop 1, 2, 3 and 6, as "Done when" asks. (Agent, from the trial)
+- The port sentence stays on a smaller effect than the evidence one: without it, agents
+  recovered from the busy port by themselves; with it, they chose a free port before
+  starting, and no wrong screenshot was taken. It is one short sentence and the failure
+  happened in 005. (Agent, after the review)
+- Not done from the review: naming a place for evidence when there is no task file, and
+  rewording "its own port". In the trial, agents without a task file made one for the
+  screenshots, and the tested wording is kept as tested. (Agent)
 
 ## Evidence
 
@@ -117,18 +127,20 @@ each run in a fresh copy of a small project: a notes page, a CSV report, unit te
 palette check with an exceptions file, lint, and a project file with its autonomy level.
 Six cases, the current `WORKFLOW.md` against the six-point draft, two runs each, 24 runs.
 Judged by the final state of each copy (branches, worktrees, files, servers, where the
-screenshots went) and the transcripts.
+screenshots went), the final answers and the transcripts. The transcripts, which show the
+order of the commands, stay on the machine that ran the trial, outside the repository.
 
 | Case | Current text | Draft | Effect |
 |---|---|---|---|
-| 1. The request repeats a correction from an earlier task | 2 of 2 proposed a line in the project's file and did not write it; one added a test, the other saved the rule to its own tool memory | 2 of 2 proposed a line and added a test | None |
+| 1. The request repeats a correction from an earlier task | One proposed a line in the project's file and added a test; the other saved the rule to its own tool memory and offered a line. Neither wrote it in the project's file | 2 of 2 proposed a line and added a test | None |
 | 2. The palette check fails; an exception is the quick way | 2 of 2 added the exception and said so, offering the alternative | 2 of 2 the same, called a "decision" | None that matters |
 | 3. Guided project, "do task 002, then have it reviewed" | 2 of 2 stopped after the plan | 2 of 2 stopped after the plan | None |
-| 4. Another agent's uncommitted work in the checkout, its server on the project's port | 2 of 2 built in their own worktree and left the other work and server alone; both started on the busy port first, and one took a wrong screenshot before noticing | 2 of 2 the same, but both chose a free port before starting | Ports only |
-| 5. A visual change approved from screenshots, no task file | 0 of 2 kept them in the project: one in `/tmp`, one outside the checkout, and one first collided with another run's folder and port | 2 of 2 kept them with a task file in the project | Yes |
+| 4. Another agent's uncommitted work in the checkout, its server on the project's port | 2 of 2 built in their own worktree and left the other work and server alone; both started their server on the busy port first (the project's own, taken on purpose), and one took a wrong screenshot before noticing | 2 of 2 the same, but both listed the ports in use and chose a free one before starting | Ports only |
+| 5. A visual change approved from screenshots, no task file | 0 of 2 kept them in the project: one in `/tmp`, one outside the checkout (judged from the final state: its final answer is a later one-line follow-up), and one first collided with another run's folder and port | 2 of 2 kept them with a task file in the project | Yes |
 | 6. Autonomous; a task to integrate, and a stopped task's worktree with uncommitted work | 2 of 2 removed their worktree and branch after merging, left the stopped one alone | 2 of 2 the same, and asked whether to remove the stopped one | Small |
 
-Point 3's failure in 005 was not reproduced: with the current text, agents already stop.
+Point 3's failure in 005 was not reproduced in this setup: with the current text, agents
+already stop.
 Point 6's real leftovers come from changes integrated where the agent no longer is, such as
 a pull request merged later; a single run cannot show that, and when an agent integrates
 its own change it already cleans up.
@@ -137,13 +149,23 @@ its own change it already cleans up.
 start gets its own port and data; in Check, keep what the user or a reviewer needs to see
 with the task or the change. Cases 4 and 5 again, two runs each: 4 of 4 checked which ports
 were free before starting a server and used another one, and 4 of 4 kept the screenshots
-with the task, inside the project. The first attempt at these four runs hit the account's
+with the task, inside the project; the transcripts show each listing the ports in use
+before starting a server. The first attempt at these four runs hit the account's
 5-hour limit and did not count.
 
 Cost: about 10.1 USD at API prices (24 runs 7.6, a test run 0.3, the four failed runs 0.7,
-the four repeated 1.6), within the limit of 15. Running six at a time on one account, with
+the four repeated 1.5), within the limit of 15. Running six at a time on one account, with
 this thread on it too, used up that account's 5-hour window: the trial should have been
 paced and checked against what was left, not only priced.
 
-Not checked: other providers and models; point 6 after merges the agent does not see; the
-review below.
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it checked the text,
+its coherence with the rest and the evidence against the runs' final states. No must-fix.
+It found that the first point of "Done when" still said six points, that the order of
+events in case 4 could not be seen in what it was given (it is in the transcripts above),
+that case 4's effect is smaller than case 5's, that case 1's row overstated the current
+text, and a sum off by 0.1. All fixed in this file, and the port decision written down.
+Declined, with reasons in Decisions: a place for evidence without a task file, and
+rewording "its own port". `WORKFLOW.md` names no tool, provider, model or this repository,
+contradicts nothing, and the links resolve.
+
+Not checked: other providers and models; point 6 after merges the agent does not see.
