@@ -23,8 +23,8 @@ Finding a solution does not authorize applying it.
    asking. Write the intent, what done looks like and a short plan. If the plan is
    the user's decision (see Autonomy), stop here and wait for approval.
 2. **Build.** Work on a branch. Anything you start, such as a server, gets its own port
-   and data: another agent may be working at the same time. Stay inside the intent; note
-   other ideas instead of doing them.
+   and data: another agent may be working at the same time. Stay inside the intent: write
+   other ideas as task files with the status `proposed` instead of doing them.
 3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
    reviewer needs to see, such as screenshots, with the task or the change, not only in
    a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
@@ -32,7 +32,7 @@ Finding a solution does not authorize applying it.
    project's file allows it. For risky or large changes, ask an agent that did not build
    it to review it.
 4. **Hand over.** Say what changed, what proves it, what is not verified and what
-   needs a decision.
+   needs a decision. If the user was away, start with every task and its status.
 
 Stop at any step if the work turns out to be wrong, unnecessary or too risky, and
 say why. If the same obstacle blocks you twice, stop and report it instead of
@@ -84,7 +84,7 @@ task file must be enough for another agent to continue without the conversation.
 
     # Title
 
-    Status: shaping | building | checking | waiting for user | done | stopped
+    Status: proposed | shaping | building | checking | waiting for user | done | stopped
 
     ## Intent        What the user asked for, and why. Only the user widens it.
     ## Done when     Points that can be checked.
@@ -95,8 +95,9 @@ task file must be enough for another agent to continue without the conversation.
 The status describes the work, not its integration. Set it to `done` when you hand over a
 report that ends the task, or a change that only needs integrating; if task files are
 committed, in the change itself, so that it needs no later edit. `waiting for user` is for
-a decision or an answer the work needs. If the user asks for changes, the task goes back to
-`building`; if they drop it, to `stopped`.
+a decision or an answer the work needs. A `proposed` task is an idea an agent noted: only
+the user turns it into work, by setting it to `shaping`. If the user asks for changes, the
+task goes back to `building`; if they drop it, to `stopped`.
 
 ## Working with other agents
 

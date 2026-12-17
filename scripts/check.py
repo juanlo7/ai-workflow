@@ -35,7 +35,7 @@ from urllib.parse import unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES_FILE = os.path.join(HERE, "workflow-names.txt")
-STATUSES = ["shaping", "building", "checking", "waiting for user", "done", "stopped"]
+STATUSES = ["proposed", "shaping", "building", "checking", "waiting for user", "done", "stopped"]
 SECTIONS = ["Intent", "Done when", "Plan", "Decisions", "Evidence"]
 TASK_NAME = re.compile(r"^\d{3}-[a-z0-9-]+\.md$")
 
