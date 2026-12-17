@@ -22,10 +22,13 @@ Finding a solution does not authorize applying it.
 1. **Shape.** Find out what the user wants and why. Look in the project before
    asking. Write the intent, what done looks like and a short plan. If the plan is
    the user's decision (see Autonomy), stop here and wait for approval.
-2. **Build.** Work on a branch. Stay inside the intent; note other ideas instead of
-   doing them.
-3. **Check.** Get the evidence that each point of "done" is met. For risky or large
-   changes, ask an agent that did not build it to review it.
+2. **Build.** Work on a branch. Anything you start, such as a server, gets its own port
+   and data: another agent may be working at the same time. Stay inside the intent; note
+   other ideas instead of doing them.
+3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
+   reviewer needs to see, such as screenshots, with the task or the change, not only in
+   a temporary folder. For risky or large changes, ask an agent that did not build it to
+   review it.
 4. **Hand over.** Say what changed, what proves it, what is not verified and what
    needs a decision.
 
