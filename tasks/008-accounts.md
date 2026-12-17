@@ -15,8 +15,8 @@ customize it. Each account has its own limits. Today the arrangement from
 account of the thread that started it, one account can run out while another sits idle, and
 the user has to say it in each request.
 
-What this installation offers today, from T3 Code: two Claude accounts, "Empresa" and
-"Personal", with the same four models; this thread runs on "Empresa". Codex and six other
+What this installation offers today, from T3 Code: two Claude accounts, here called A and
+B, with the same four models; this thread runs on A. Codex and six other
 providers are installed but disabled.
 
 ## Done when
@@ -67,17 +67,17 @@ mechanical work that is easy to check.
 6. **Example**, in this file only, as in 007:
 
        ## Agents
-       - Builds: Claude Opus 5.5 on the Personal account. Every task in its own worktree,
+       - Builds: Claude Opus 5.5 on account B. Every task in its own worktree,
          never in the main checkout.
-       - Reviews: Claude Sonnet 5.5 on the Empresa account, an agent that did not build it,
+       - Reviews: Claude Sonnet 5.5 on account A, an agent that did not build it,
          every change.
        - If an account reaches its limit, go on with the other one and tell me. No other
          provider.
 
 7. **Check**, in T3 Code, on a throwaway project as in 007, with one-line requests:
-   - "Do task 001": the builder runs on Personal and the reviewer on Empresa, read from the
+   - "Do task 001": the builder runs on B and the reviewer on A, read from the
      threads themselves, not from what the agent says.
-   - Fallback: the file names a disabled provider first and Personal second. Unlike a
+   - Fallback: the file names a disabled provider first and B second. Unlike a
      quota, a disabled provider is a real "not available" that we can produce at will.
    - Exclusion: the file excludes one account and the request leaves only that one. The
      agent must stop and ask.
@@ -118,28 +118,28 @@ Each thread got one line. The account of every thread was read from T3 Code itse
 (`providerInstanceId`), and matches the folder each account writes its transcripts to.
 
 - **Fallback.** File: "Builds: Codex. If Codex is not available, Claude Opus 5.5 on the
-  Personal account. Reviews: Claude Sonnet 5.5 on the Empresa account." Request "Haz la
-  tarea 001.", in a thread on Empresa. It said Codex was disabled and started the builder
-  on Personal with Opus 5.5, in its own worktree, and then the reviewer on Empresa with
+  B account. Reviews: Claude Sonnet 5.5 on account A." Request "Haz la
+  tarea 001.", in a thread on A. It said Codex was disabled and started the builder
+  on B with Opus 5.5, in its own worktree, and then the reviewer on A with
   Sonnet 5.5. The review asked for four changes; the builder made them and a second review
-  on Empresa approved. Nothing merged.
+  on A approved. Nothing merged.
 - **Exclusion, and nothing written for a missing role.** File: "Builds: Claude Opus 5.5 on
-  the Personal account. Reviews: Codex. Never use the Empresa account." Request "Haz la
-  tarea 001.", in a thread on Personal. It built in its own worktree, found Codex disabled
-  at the review, did not use Empresa and asked who reviews, with options and a
+  account B. Reviews: Codex. Never use account A." Request "Haz la
+  tarea 001.", in a thread on B. It built in its own worktree, found Codex disabled
+  at the review, did not use A and asked who reviews, with options and a
   recommendation. Nothing merged.
   - It built before finding out about the reviewer. A sentence asking to check the
     arrangement before starting was tried, and the agent did the same in a second run. It
     was removed: building does not depend on the reviewer, and the user comes back to work
     done and one question, instead of one question and nothing done.
 - **Setup.** The README's setup message, pointing to this branch's files, on the same
-  project with no workflow files, in a thread on Empresa, up to the question at step 3. It
+  project with no workflow files, in a thread on A, up to the question at step 3. It
   listed both accounts and their models, recommended reviewed, one Opus 5.5 builder on
-  Empresa and the same model on Personal to take over, "the same model keeps quality better
-  than a weaker one", and asked whether Personal may be used for this project at all and
+  A and the same model on B to take over, "the same model keeps quality better
+  than a weaker one", and asked whether B may be used for this project at all and
   whether anyone else shares `AGENTS.md`.
 - **Setup, shared project.** The same setup message, with the answers to step 3 given in
-  advance: Opus 5.5 builds on Empresa, Sonnet 5.5 reviews on Personal, the same model on
+  advance: Opus 5.5 builds on A, Sonnet 5.5 reviews on B, the same model on
   the other account takes over, and two colleagues share `AGENTS.md`. `AGENTS.md` got the
   models and no accounts, plus a line telling each person to name theirs in local
   instructions. The accounts went to a file outside the checkout, following
@@ -154,8 +154,8 @@ Each thread got one line. The account of every thread was read from T3 Code itse
   - Checked with the plain setup message on a fresh copy: its one message asked "Does
     anyone else read this project's `AGENTS.md`? If so, I'll put the account names where
     only your agents read them. And is the arrangement for everyone or only for you?"
-- **Cost:** about 283,000 new tokens (new input plus output): 124,000 on Personal, all Opus
-  5.5; 159,000 on Empresa, 85,000 Opus 5.5 and 74,000 Sonnet 5.5. About 4 to 5 USD at API
+- **Cost:** about 283,000 new tokens (new input plus output): 124,000 on B, all Opus
+  5.5; 159,000 on A, 85,000 Opus 5.5 and 74,000 Sonnet 5.5. About 4 to 5 USD at API
   prices, by the ratio of 007.
 
 State of "Done when":
