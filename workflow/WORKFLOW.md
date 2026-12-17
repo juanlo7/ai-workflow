@@ -25,8 +25,8 @@ Finding a solution does not authorize applying it.
    the user's decision (see Autonomy), stop here and wait for approval.
 2. **Build.** Work on a branch. Anything you start, such as a server, gets its own port
    and data: another agent may be working at the same time. Stay inside the intent: write
-   other ideas as task files with the status `proposed` instead of doing them; if the
-   project keeps no task files, say them in the hand-over.
+   other ideas as task files with the status `proposed` instead of doing them; if you cannot
+   write one, say them in the hand-over.
 3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
    reviewer needs to see, such as screenshots, with the task or the change, not only in
    a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
