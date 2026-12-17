@@ -23,6 +23,11 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
 
 - **Done means verified.** A claim is not enough. Work comes with proof that fits it:
   a test, a screenshot, a trace or a reproduced bug.
+- **Guarantees before instructions.** A written rule is the weakest guarantee: nothing
+  fails when an agent skips it. A rule that matters is enforced by the project, through
+  its design, a check or a test; written instructions are for judgment. The workflow is
+  mostly text; it is meant to help projects build these guarantees, and it may ship small
+  scripts for what is deterministic.
 - **Any stage can stop the line.** Rejecting a bad idea early is a good outcome.
 - **Report what happened.** Failures, skipped steps and doubts are stated plainly.
 - **Spend where it changes the result.** Use the least process, agents and model power
@@ -36,7 +41,6 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
   tools change within months.
 - **Few skills, and generic ones.** Clear goals and context come before detailed
   recipes. A skill exists only to set up the workflow or to fix a repeated failure.
-  When a step is deterministic, a script does it.
 - **State lives in files.** Plans, decisions and progress survive a restart, a lost
   conversation or a change of tool.
 
@@ -59,8 +63,10 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
   autonomy level and how its agents are arranged.
 - **New or existing.** It can start a project or join one already under way,
   respecting its conventions.
-- **Works with what is available.** The workflow defines needs, not products. Its core
-  names no tool beyond Git, and a project uses the others it has.
+- **Needs, not products.** The workflow is meant to name the capabilities each autonomy
+  level needs, such as checks that run without an agent, and no product beyond Git. A
+  project meets them with what it has. If one is missing, setup recommends a way and adds
+  it only with the user's yes. Tried products are options, never requirements.
 - **Setup is quick.** The agent works out what it can from the project and asks only
   for the rest.
 - **Leaves no unwanted trace.** The workflow can run without adding any file to the
