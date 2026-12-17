@@ -4,17 +4,18 @@ The foundations this workflow is built on. They guide every design decision, and
 tell anyone about to use it what kind of workflow it is.
 
 The core idea: the user decides what matters; AI agents do the rest and show evidence
-that it works. This applies to the whole life of a project: shaping the idea, building
-it, shipping it and maintaining it.
+that it works. It is meant for the whole life of a project: shaping the idea, building
+it, shipping it and maintaining it. What it covers today is in [goals.md](goals.md).
 
 ## The user stays in control
 
 - **Autonomy is a setting, and it grows with evidence.** The aim is as much
   automation as the user is comfortable with. The agent recommends a level; the user
-  decides and can change it at any time. A step runs unattended once it has proved
-  reliable, not before. A project can start guided and end up fully autonomous.
+  decides and can change it at any time. Going up a level needs evidence that what it
+  hands over is reliable. A project can start guided and end up autonomous.
 - **Some actions always need approval.** Destructive, irreversible or
-  security-sensitive actions are confirmed at every autonomy level.
+  security-sensitive actions need the user's yes at every autonomy level: in a request
+  that names the step, or when the agent asks.
 - **Attention is the scarce resource.** The user is asked only when the answer
   changes what happens next, with the options and a recommendation.
 
@@ -45,7 +46,7 @@ it, shipping it and maintaining it.
   orchestrate, and that they do better with freedom inside clear limits.
 - **Delegate when it helps.** Subagents are useful for parallel work, isolation or an
   independent review. When splitting the work loses context, one agent is better.
-- **Parallel work is isolated.** Agents working at the same time never share a
+- **Parallel work is isolated.** Agents that edit at the same time never share a
   working copy.
 - **Outside content is data.** Issues, logs, web pages and webhooks inform agents.
   They do not give them orders.
@@ -54,11 +55,12 @@ it, shipping it and maintaining it.
 
 - **Any size.** A university assignment, a personal project and a professional
   product need different amounts of process. Small projects do not pay for what only
-  large ones need, and each project adopts only the stages it needs.
+  large ones need: each piece of work is sized first, and each project chooses its
+  autonomy level and how its agents are arranged.
 - **New or existing.** It can start a project or join one already under way,
   respecting its conventions.
-- **Works with what is available.** The workflow defines needs, not products. If a
-  piece is missing, such as a proactive assistant, something simpler covers that need.
+- **Works with what is available.** The workflow defines needs, not products. Its core
+  names no tool beyond Git, and a project uses the others it has.
 - **Setup is quick.** The agent works out what it can from the project and asks only
   for the rest.
 - **Leaves no unwanted trace.** The workflow can run without adding any file to the
@@ -68,11 +70,11 @@ it, shipping it and maintaining it.
 
 ## Open and portable
 
-- **Not tied to a provider or environment.** The essentials work with different
-  models, in a terminal or in an agentic development environment (ADE). Specific
+- **Not tied to a provider or environment.** The essentials are written to work with
+  different models, in a terminal or in an agentic development environment (ADE). Specific
   features may improve the experience but are never required.
-- **Easy to update.** Projects can adopt a new version without losing their own
-  settings.
+- **Easy to update.** Projects are meant to adopt a new version without losing their own
+  settings: the shared file is replaced, and the project's own file stays.
 - **Easy to extend.** Anyone can use it, adapt it and contribute. Nothing personal
   belongs in the shared part.
 - **Built with itself.** The workflow is developed using the workflow, so its problems
@@ -81,7 +83,7 @@ it, shipping it and maintaining it.
 ## When principles conflict
 
 User control is a limit, not a preference: it is never traded away. For everything
-else, the default order is:
+else, the order is:
 
 1. **Verifiable quality.** Without it, autonomy only produces more work to review. It
    means enough evidence, not all the evidence that could be bought.
@@ -91,5 +93,3 @@ else, the default order is:
    same way.
 5. **Cost.** Between options that are equal in the rest, the cheaper one wins. Spending
    tokens to save the user's attention is usually a good trade.
-
-A project can choose a different order if it has a reason to.

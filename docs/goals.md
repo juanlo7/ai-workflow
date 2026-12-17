@@ -8,18 +8,19 @@ changing a principle, write down what we learned that makes it wrong.
 
 ## Goal
 
-A workflow for building software with AI agents that carries a project from idea
-to production and keeps it healthy afterwards. The user decides what matters.
+A workflow for building software with AI agents that is meant to carry a project from
+idea to production and to keep it healthy afterwards. The user decides what matters.
 Agents do the rest and show evidence that it works.
 
-It covers the whole cycle:
+It is meant to cover the whole cycle:
 
 1. **Shape:** clarify the idea, research, specify and split the work.
 2. **Build:** implement, test and review until a change is ready to integrate.
 3. **Ship:** integrate, release and check the result.
 4. **Maintain:** react to errors, alerts and recurring work.
 
-Each stage is useful on its own. A project adopts only the ones it needs.
+Today it covers shaping and building changes, alone or several at once, and who
+integrates and releases them. Shipping and maintaining are not covered yet.
 
 ## Not goals
 
@@ -46,7 +47,9 @@ These are decisions for now, not commitments. Change them by editing the row.
 | Setup | A message in the [README](../README.md) that the user pastes to their agent | It falls short in a real project |
 | Default autonomy | None. Setup recommends a level and the user confirms it | Real use shows a level that suits most projects |
 | Autonomy levels | Guided, reviewed and autonomous, defined in [WORKFLOW.md](../workflow/WORKFLOW.md) | A project needs something between two levels |
-| Token cost | A principle in the [philosophy](philosophy.md), with no rules in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
+| Stages | Shape and Build, in [WORKFLOW.md](../workflow/WORKFLOW.md). Ship only as who integrates and releases; Maintain not at all | A real project needs to ship or maintain with the workflow |
+| Order of principles | One order, in the [philosophy](philosophy.md), used to design the workflow. A project has no setting for it: it copies only `WORKFLOW.md`, which does not carry the order | A real project needs a different order |
+| Token cost | A principle in the [philosophy](philosophy.md), with no rules of its own in `WORKFLOW.md`: in [our trial](../tasks/004-cost-and-quality.md) they changed nothing | Agents waste tokens or skip checks in real use, or we use a less capable model |
 | Tasks | One file per task, in the repository or in the project's local folder | The files get in the way, or issues fit better |
 | Coordinator | An option for several independent tasks at once, in [WORKFLOW.md](../workflow/WORKFLOW.md). In [our trial](../tasks/005-coordinator.md) it cost almost twice as much; what helped most was the brief it gave each agent | Real use shows it saves the user's attention, or that it never gets used |
 | Agent arrangement | Optional lines in the project's file: who builds, who reviews and when, whether a coordinator is used, with which models, on which provider or account and which one takes over. Accounts are personal, so a shared file leaves them out. Setup recommends them; with nothing written the agent chooses. Balanced by role, not by measuring use ([008](../tasks/008-accounts.md)) | Real use shows they are always the same, nobody writes them, or a split by role still runs an account out |
@@ -56,5 +59,5 @@ These are decisions for now, not commitments. Change them by editing the row.
 
 ## Open questions
 
-- How do updates reach projects that already use the workflow?
+- How do updates reach projects that already use the workflow, without the user asking?
 - How does work get started when the user is not there?

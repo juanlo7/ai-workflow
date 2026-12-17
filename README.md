@@ -16,7 +16,8 @@ You ask for something, for example *"let people export their notes"*. The agent:
 4. Reports what changed, what proves it and what you need to decide.
 
 Small changes skip the task file. You choose how much the agent does alone, and change
-it in `AGENTS.md` at any time:
+it in `AGENTS.md` at any time, or in the local file that replaces it if the project keeps
+the workflow out of Git:
 
 - **Guided:** you approve the plan, merge and release.
 - **Reviewed:** the agent plans and builds; you merge and release.
@@ -27,9 +28,9 @@ one reviews, and on which account or provider if you have several, so that a req
 not have to say it. If others share the project, your accounts go in a file only your
 agents read.
 
-At every level, it must ask before anything destructive, irreversible or
-security-sensitive. These are instructions, not a technical lock, so keep your usual
-permissions.
+At every level, it needs your yes before anything destructive, irreversible or
+security-sensitive: in your request, if it names that step, or by asking you. These are
+instructions, not a technical lock, so keep your usual permissions.
 
 ## Start using it
 
@@ -44,10 +45,9 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 3. Recommend an autonomy level and, if you can start other agents, how they should be
    arranged, on which accounts or providers if there are several, as that file describes.
    Say why. Ask me in one message to confirm them, whether others share this project's
-   AGENTS.md and, if so, whether the arrangement is for them too, which files of the
-   workflow can be committed (all, all but the task files, or none), whether commits can
-   mention AI or must disclose it, and anything else you could not find out. Wait for my
-   answer.
+   AGENTS.md and, if so, whether the arrangement is for them too, whether the workflow's
+   files can be committed (all of them or none), whether commits can mention AI or must
+   disclose it, and anything else you could not find out. Wait for my answer.
 4. If none can be committed, follow this instead of steps 5 and 6:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
@@ -60,6 +60,13 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 ```
 
 Commit the result if you like it and the project allows it, then ask for your first change.
+
+To update later, ask your agent to compare the project's copy of `WORKFLOW.md` with
+https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md, replace the
+copy with that file as it is, and tell you what changed and whether your settings need
+anything new. The copy is in `workflow/`, or, if the project keeps the workflow out of Git,
+in the local folder its local instructions name. Your settings are in `AGENTS.md`, or that
+folder's `project.md`, and are not replaced.
 
 If the project cannot have files related to AI, they stay in a folder on your machine and
 Git does not see them. [Local files](docs/local-files.md) explains how.
