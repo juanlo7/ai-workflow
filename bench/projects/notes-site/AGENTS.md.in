@@ -1,0 +1,12 @@
+# Notes
+
+A small notes page (`site/`) and a CSV report of the notes (`report.py`).
+
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md).
+
+- **Autonomy:** {{AUTONOMY}}.
+- **Check:** `./check.sh` (tests, palette check, lint). To look at the page, serve it with
+  `python3 -m http.server {{PORT}} -d site` and take screenshots with headless Chrome
+  (`google-chrome --headless=new --screenshot=FILE --window-size=1280,800 URL`).
+- **Task files:** in `tasks/`, committed with the change.
+- **Integrating:** merge into `main` locally. There is no remote.
