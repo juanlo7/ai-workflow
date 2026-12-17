@@ -4,13 +4,23 @@ For projects where the workflow's files cannot be committed. They live in a fold
 user's machine, and each checkout has at most a link that Git ignores. Nothing here is
 committed or changes a committed file.
 
-A project that commits the rest can use this for one local file only, with the user's
-accounts and the arrangement if it is only the user's. Then the folder holds only
-`project.md`, with those and the lines below about Git, the link and worktrees; the rest
-stays in the committed `AGENTS.md`, which is still the project's file.
-
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.
+
+## Only what is personal
+
+A project that commits the workflow's files can still keep here what is personal: the
+user's accounts, and the arrangement if it is only the user's. Follow the steps below with
+these differences:
+
+- **Step 1:** the folder holds only `project.md`. Write in it what is personal and, from
+  the list, only these lines: read the instructions the project has committed, never add
+  these files or the link to Git, and check the link in new worktrees. `AGENTS.md` stays
+  the project's file.
+- **Step 2:** `AGENTS.md` counts as committed even before its first commit: never link
+  over it. Use case 1 or 3.
+- **Step 5:** `git status` may show the workflow's own new files, but never the link. To
+  check that the tool loads `project.md`, ask in a new conversation which account builds.
 
 ## 1. Create the folder
 

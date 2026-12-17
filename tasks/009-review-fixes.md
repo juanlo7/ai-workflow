@@ -81,5 +81,32 @@ the arrangement is only the user's, all of it goes where only the user's agents 
 README: "How it works" says accounts go in a file only the user's agents read when others
 share the project; step 3 says "confirm them" and asks whether the arrangement is for the
 others too; step 5 writes the accounts, and the arrangement if it is only the user's, as
-`local-files.md` describes. `local-files.md`: a project that commits the rest can use it for
-one local file only. Task 008: status "done".
+`local-files.md` describes. `local-files.md`: a section "Only what is personal", for a
+project that commits the workflow's files but keeps the accounts local. Task 008: status
+"done".
+
+**Cold check, 2026-12-17.** A Claude Opus 5.5 agent with no previous context read only the
+changed `WORKFLOW.md` section, the README's setup message and `local-files.md`, and said what
+it would do in six cases. All six as intended, quoting the deciding sentence: shared
+arrangement in `AGENTS.md` and accounts local; all of it local if only the user's; an
+excluded account only with the user's yes; a role the file leaves out, choose and say so; an
+unavailable provider with nothing named, ask; another agent cannot change the arrangement.
+It found `local-files.md` contradicting itself in the accounts-only case (which file is the
+project's, which lines go in `project.md`, a final check that would fail), and that a
+request naming an excluded account should not need a second question.
+
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it: the eight fixes are
+in and within the plan, nothing must be fixed. It found the same weak spots in
+`local-files.md` (a setup could link over an uncommitted `AGENTS.md`; the check after setup
+would fail), "what it says" used twice in one sentence, and that a role or exclusion written
+in the personal file might not count as the project's.
+
+**Fixed after both.** `local-files.md` replaces the paragraph with a section "Only what is
+personal" that says how steps 1, 2 and 5 differ. `WORKFLOW.md`: "use the replacement it
+names"; an exclusion is lifted by the user "in the request or when you ask"; the personal
+file "counts as part of the project's file". README step 5 reads more directly.
+
+Not changed, and why: how an agent tells a request the coordinator passes on from the
+coordinator's own idea (the brief already carries the user's request, and no run has shown
+a problem); where a "what takes over" rule goes when it names accounts (with the accounts,
+as the rest of the text implies); the order of README steps 4 and 5 (it can be followed).

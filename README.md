@@ -52,9 +52,9 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
    found out and my answers in AGENTS.md, and tell agents there to follow that file. If
-   others share AGENTS.md, write my accounts, and the arrangement if it is only mine, where
-   only my agents read them instead, as the file in step 4 describes. If AGENTS.md exists,
-   keep what it says and tell me about any contradiction.
+   others share AGENTS.md, write my accounts (and the arrangement, if it is only mine) not
+   there but where only my agents read them, as the file in step 4 describes. If AGENTS.md
+   exists, keep what it says and tell me about any contradiction.
 6. If your tool does not read AGENTS.md, make the file it does read point to it.
 7. Show me the result. Do not commit it.
 ```

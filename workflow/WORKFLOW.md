@@ -98,16 +98,17 @@ there are several, on which provider or account, and which one takes over when a
 not available or reaches its limit. Follow it with or without a coordinator, and pass it to
 every agent started for a task. The user's request can change it for that task. If the file
 says nothing about a role, choose and say what you chose. If you cannot follow what it says,
-use what it says takes over and say so; if nothing does, ask before going on. Never use a
-provider or account the file excludes, unless you asked and the user allows it for that
-task. When you recommend what takes over, the same model elsewhere keeps quality better than
-a weaker one.
+use the replacement it names and say so; if it names none, ask before going on. Never use a
+provider or account it excludes, unless the user allows it for that task, in the request or
+when you ask. When you recommend what takes over, the same model elsewhere keeps quality
+better than a weaker one.
 
 Accounts belong to a person: if others share the project's file, write them where only the
-user's agents read them, and ask whether the rest of the arrangement is for everyone or only
-for the user. If it is only for the user, all of it goes there. As with autonomy, suggest a
-change when there is evidence, such as the user writing the same arrangement in two
-requests or a review missing something, and only the user changes it.
+user's agents read them, which counts as part of the project's file, and ask whether the
+rest of the arrangement is for everyone or only for the user. If it is only for the user,
+all of it goes there. As with autonomy, suggest a change when there is evidence, such as the
+user writing the same arrangement in two requests or a review missing something, and only
+the user changes it.
 
 ## Outside content
 
