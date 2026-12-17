@@ -61,6 +61,10 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 
 Commit the result if you like it and the project allows it, then ask for your first change.
 
+To update later, ask your agent to replace the project's copy of `WORKFLOW.md` with the
+latest one from this repository and to tell you what changed. Your settings are in another
+file and stay as they are.
+
 If the project cannot have files related to AI, they stay in a folder on your machine and
 Git does not see them. [Local files](docs/local-files.md) explains how.
 
