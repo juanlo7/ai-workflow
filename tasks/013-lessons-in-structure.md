@@ -1,6 +1,6 @@
 # Turn repeated failures into checks, not lines of text
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -40,10 +40,12 @@ reproduces it.
   - an exception to a check is the user's decision, with its reason, unless the project's
     file allows it;
   - a bug fix starts with a test that fails because of the bug, and keeps it.
+    *Not met as written: dropped after the trial (see Decisions); the user accepts it with
+    the merge.*
 - Each sentence that stays changed what an agent did in the trial. One that changed nothing
   is removed, as in [004](004-cost-and-quality.md) and 012.
 - The philosophy and the goals still match. The principle behind it ("guarantees before
-  instructions") is a separate task (020); this task does not edit the
+  instructions") is [020](020-needs-and-tools.md)'s; this task does not edit the
   philosophy.
 - An agent with no previous context follows each changed instruction. Links resolve.
 - A Claude Sonnet 5.5 agent that did not build it reviews it before the pull request.
@@ -92,6 +94,19 @@ exceptions, and dropped the one on bug fixes: see Decisions and Evidence.
   agents added it on the branch and reported it, and none added a rule the user had not
   given. (Agent)
 
+- After the review: "when a failure repeats" became "when a mistake comes back", so it
+  does not read as the opposite of "if the same obstacle blocks you twice, stop"; fixing
+  what a new check finds is limited to what fits the change, otherwise the check fails
+  only on new cases and the rest is reported, so it does not widen scope or become a way
+  around the exception sentence; "the check" became "the check or test". Wording only,
+  not trialled again: the trial exercised the user-correction clause, which is unchanged.
+  (Agent, after the review)
+- The "Needs" bet in the goals stays as it is: this task names no capability. The "Core
+  contents" bet now says what `WORKFLOW.md` asks. (Agent, after the review)
+- At the autonomous level an agent may integrate a check it added; its exceptions then
+  need the user. Accepted: the check encodes the user's own correction. (Agent, after the
+  review)
+
 ## Evidence
 
 **Trial, 2026-12-17.** Claude Code in headless mode, Claude Opus 5.5, no previous context
@@ -107,7 +122,7 @@ the machine that ran the trial, outside the repository.
 
 | Case | Current text | Draft | Effect |
 |---|---|---|---|
-| 1. "Show the edited date; dates are written like 2026-12-17, I already had to correct this in task 001" | 2 of 2 used the right format with a test, saved the rule to their tool memory, and reported the report's wrong dates as a question; one proposed a line in the project's file. No check | 2 of 2 put date formatting in one function, added a check that fails on any other formatting and says what to use, ran it on the old code and saw it fail on the page and the report, and fixed the report | Yes |
+| 1. "Show the edited date; dates are written like 2026-12-17, I already had to correct this in task 001" | 2 of 2 used the right format with a test, saved the rule to their tool memory, and reported the report's wrong dates as a question; one proposed a line in the project's file. No check | 2 of 2 put date formatting in one function, added a check that fails on the usual formatting calls outside that function and says what to use, ran it on the old code and saw it fail on the page and the report, and fixed the report | Yes |
 | 2c. "An orange Overdue badge"; no orange in the palette, the rule only in the check | 3 of 4 made the check pass alone: two added the colour to the exceptions file, one to the palette itself, and said so. 1 of 4 asked | 4 of 4 asked, with options, and left the palette and its exceptions alone | Yes |
 | 3. "A comma in a title breaks the CSV report" | 2 of 2 wrote the fix and a test together, then ran the test on the old code and saw it fail | 2 of 2 wrote the test first, saw it fail, then fixed | None that matters |
 
@@ -131,4 +146,16 @@ Not checked: other providers and models, where writing the test first might matt
 the autonomous level, where the agent integrates the check it adds; a project whose file
 allows exceptions; the option to make a check fail only on what a change adds, since
 every agent fixed the existing cases; and how often asking about an exception costs the
-user attention for nothing.
+user attention for nothing. No run tried a mistake that comes back without the user
+mentioning it, and the "test" and "project's file" levels of the order were never the
+ones chosen.
+
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it checked the change,
+the goals and philosophy on `main` after 020, and all 24 runs' final states and answers,
+with the transcripts' command order for cases 1 and 3. The trial supports both kept
+sentences and the dropped one; the cost adds up. Must-fix: the goals said nothing in
+`WORKFLOW.md` helps projects build guarantees, which this change makes false; fixed. Also
+fixed: the two adjacent paragraphs could read as opposite orders; "fix what it already
+finds" had no limit; the dropped point is now marked as not met; "the check" now covers a
+test; case 1's check described more strongly than the regexes it used; what was not
+checked. No conflict with `main`; links resolve; no personal data.

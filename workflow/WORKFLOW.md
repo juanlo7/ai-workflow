@@ -38,11 +38,12 @@ Stop at any step if the work turns out to be wrong, unnecessary or too risky, an
 say why. If the same obstacle blocks you twice, stop and report it instead of
 insisting.
 
-When a failure repeats or the user corrects the same thing twice, fix it where it cannot
-come back. Prefer, in this order: a design that makes the mistake impossible, an automated
-check whose message says how to fix it, a test, and a line in the project's file only for
-what needs judgment. Show that the check fails on the real case. Fix what it already
-finds, or make it fail only on what a change adds.
+When a mistake comes back or the user corrects the same thing twice, fix it where it
+cannot come back. Prefer, in this order: a design that makes the mistake impossible, an
+automated check whose message says how to fix it, a test, and a line in the project's
+file only for what needs judgment. Show that the check or test fails on the real case.
+Fix what a new check already finds if that fits this change; if not, make it fail only
+on new cases and say what is left.
 
 Ask only when the answer changes what happens next. Give the options and recommend
 one.
