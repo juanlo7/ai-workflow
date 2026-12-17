@@ -244,7 +244,7 @@ def read_pids(path):
         words = open(path).read().split()
     except OSError:
         return []
-    return [int(w) for w in words if w.isdigit() and int(w) > 1]
+    return [int(w) for w in words if re.fullmatch(r"[0-9]{1,7}", w) and int(w) > 1]
 
 
 def stop(pids, run_dir):
@@ -253,7 +253,7 @@ def stop(pids, run_dir):
         if pid > 1 and alive(pid) and cwd_in(pid, run_dir):
             try:
                 os.kill(pid, signal.SIGTERM)
-            except OSError:
+            except (OSError, OverflowError):
                 pass
 
 
@@ -261,7 +261,7 @@ def alive(pid):
     try:
         os.kill(pid, 0)
         return True
-    except OSError:
+    except (OSError, OverflowError):
         return False
 
 
@@ -449,7 +449,7 @@ def run_batch(pool, args, case, agent, batch_dir, results):
             spent += info.get("cost_usd") or 0
             stop = stop or stopping_reason(info)
             print("%s: exit %s, %ss, %s USD%s" % (
-                info["name"], info.get("exit"), info.get("seconds"), usd(info.get("cost_usd")),
+                info["name"], info.get("exit"), info.get("seconds") or 0, usd(info.get("cost_usd")),
                 ", left running %s" % info["left_running"] if info.get("left_running") else ""),
                 flush=True)
         if spent >= args.max_cost and n < args.n and not stop:

@@ -1,6 +1,6 @@
 # A bench to trial changes to the workflow
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -74,6 +74,8 @@ does that for the trials, in this repository only: nothing here reaches projects
   default. (Agent, from 012's spent 5-hour window)
 - Not done: a judge script. The runner collects; a person or agent judges, as "Done when"
   asks. (Agent)
+- Integrate it: the user let the agent open and merge pull requests, this one included.
+  (User, 2026-12-17)
 
 ## Evidence
 
@@ -125,5 +127,12 @@ clear messages for a missing `--workflow` or `--agent` file and an empty `--out`
 instruction files that refuse `--out` can be listed in the agent setting. The fake-agent
 run and all six setups still work. The review's other notes are in this file's figures.
 
+A second review of the fixes found them working, with one must-fix: a pid in
+`services.pid` such as `²` or one too large for the system made cleanup fail and left the
+setup's service running. Pids are now up to seven plain digits, and an overflow counts as
+not running; with that junk in the file, only the real pid is read. The progress line no
+longer prints `None` for a run with no agent.
+
 Not checked: cases 1, 2, 3 and 6 with an agent (their setups only); another agent
-command or provider; `--jobs` above 1 with a real agent; a second review of the fixes.
+command or provider; `--jobs` above 1 with a real agent; leftover processes get SIGTERM
+only, never SIGKILL.
