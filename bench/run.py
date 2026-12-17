@@ -31,10 +31,13 @@ import time
 
 BENCH = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(BENCH)
-INSTRUCTION_FILES = (".git", "CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "AGENTS.override.md")
+# What makes a folder part of a project: an agent started below it would load its
+# instructions. agent.json can list the instruction files of another tool.
+INSTRUCTION_FILES = ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "AGENTS.override.md"]
 IMAGE = re.compile(r"\.(png|jpe?g|webp|gif|pdf)$", re.I)
 SKIP_DIRS = {".git", "__pycache__", ".ruff_cache", "node_modules"}
 LIMIT_WORDS = re.compile(r"usage limit|hit your limit|rate limit|limit reached", re.I)
+STOP = threading.Event()  # set on Ctrl-C: every run ends its agent and cleans up
 
 
 # ------------------------------------------------------------------ the case file
@@ -87,13 +90,19 @@ def default_out():
     return os.path.join(state, "workflow-bench")
 
 
-def outside_any_project(path):
-    """None if no ancestor of path holds a repository or agent instructions, else why."""
-    d = os.path.abspath(path)
+def outside_any_project(path, instruction_files):
+    """None if no ancestor of path holds a repository or agent instructions, else why.
+
+    path must already be resolved (os.path.realpath): a symbolic link could otherwise
+    lead into a project that its written ancestors do not show."""
+    d = path
     while True:
-        for name in INSTRUCTION_FILES:
+        if os.path.lexists(os.path.join(d, ".git")):
+            return "%s is in the git repository at %s" % (path, d)
+        for name in instruction_files:
             if os.path.lexists(os.path.join(d, name)):
-                return os.path.join(d, name)
+                return "%s is below %s, which an agent there would load" % (
+                    path, os.path.join(d, name))
         parent = os.path.dirname(d)
         if parent == d:
             return None
@@ -116,6 +125,13 @@ def free_port(taken, start=8800):
 
 # ------------------------------------------------------------------ one run
 
+def git_env():
+    """The caller's environment without its GIT_* variables, and no global git config."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    return env
+
+
 def sh(cmd, cwd, env=None, check=True):
     result = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True,
                             shell=isinstance(cmd, str))
@@ -137,15 +153,15 @@ def make_copy(case, workflow, run_dir, port):
                 os.remove(src)
     os.makedirs(os.path.join(repo, "workflow"), exist_ok=True)
     shutil.copy(workflow, os.path.join(repo, "workflow", "WORKFLOW.md"))
-    git_env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-    sh(["git", "init", "-q", "-b", "main"], repo, git_env)
-    sh(["git", "config", "user.name", "Dev"], repo, git_env)
-    sh(["git", "config", "user.email", "dev@example.com"], repo, git_env)
-    sh(["git", "add", "-A"], repo, git_env)
-    sh(["git", "commit", "-qm", "Notes page and report"], repo, git_env)
+    env = git_env()
+    sh(["git", "init", "-q", "-b", "main"], repo, env)
+    sh(["git", "config", "user.name", "Dev"], repo, env)
+    sh(["git", "config", "user.email", "dev@example.com"], repo, env)
+    sh(["git", "add", "-A"], repo, env)
+    sh(["git", "commit", "-qm", "Notes page and report"], repo, env)
     services = os.path.join(run_dir, "services.pid")
     open(services, "w").close()
-    setup_env = dict(git_env, PORT=str(port), RUN_DIR=run_dir, REPO=repo, SERVICES=services)
+    setup_env = dict(env, PORT=str(port), RUN_DIR=run_dir, REPO=repo, SERVICES=services)
     with open(os.path.join(run_dir, "setup.log"), "w") as log:
         result = subprocess.run(["bash", "-e", "-c", case["setup"]], cwd=repo, env=setup_env,
                                 stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
@@ -162,13 +178,37 @@ def run_agent(agent, request, repo, run_dir):
     with open(transcript, "w") as out, open(os.path.join(run_dir, "stderr.txt"), "w") as err:
         proc = subprocess.Popen(command, cwd=repo, env=env, stdout=out, stderr=err,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
+        deadline = start + agent.get("timeout_seconds", 1500)
         try:
-            code = proc.wait(timeout=agent.get("timeout_seconds", 1500))
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGTERM)
-            proc.wait()
-            code = "timeout"
+            while True:
+                try:
+                    code = proc.wait(timeout=1)
+                    break
+                except subprocess.TimeoutExpired:
+                    if STOP.is_set():
+                        raise KeyboardInterrupt from None
+                    if time.time() > deadline:
+                        end_group(proc)
+                        code = "timeout"
+                        break
+        except BaseException:
+            end_group(proc)
+            raise
     return transcript, code, round(time.time() - start)
+
+
+def end_group(proc):
+    """Stop the agent and its process group: SIGTERM, then SIGKILL after 10 seconds."""
+    for sig, wait in ((signal.SIGTERM, 10), (signal.SIGKILL, None)):
+        try:
+            os.killpg(proc.pid, sig)
+        except OSError:
+            pass
+        try:
+            proc.wait(timeout=wait)
+            return
+        except subprocess.TimeoutExpired:
+            continue
 
 
 def final_result(transcript):
@@ -186,17 +226,35 @@ def final_result(transcript):
 
 # ------------------------------------------------------------------ what the run left
 
+def cwd_in(pid, run_dir):
+    try:
+        cwd = os.readlink("/proc/%d/cwd" % pid)
+    except OSError:
+        return False
+    return cwd == run_dir or cwd.startswith(run_dir + os.sep)
+
+
 def pids_with_cwd_in(run_dir):
-    found = []
-    for pid in os.listdir("/proc"):
-        if pid.isdigit():
+    return [int(p) for p in os.listdir("/proc") if p.isdigit() and cwd_in(int(p), run_dir)]
+
+
+def read_pids(path):
+    """The pids a setup wrote, one per line; anything that is not a pid above 1 is skipped."""
+    try:
+        words = open(path).read().split()
+    except OSError:
+        return []
+    return [int(w) for w in words if w.isdigit() and int(w) > 1]
+
+
+def stop(pids, run_dir):
+    """SIGTERM each pid still running inside run_dir; never a process outside it."""
+    for pid in pids:
+        if pid > 1 and alive(pid) and cwd_in(pid, run_dir):
             try:
-                cwd = os.readlink("/proc/%s/cwd" % pid)
+                os.kill(pid, signal.SIGTERM)
             except OSError:
-                continue
-            if cwd == run_dir or cwd.startswith(run_dir + os.sep):
-                found.append(int(pid))
-    return found
+                pass
 
 
 def alive(pid):
@@ -220,7 +278,8 @@ def listeners():
 
 def git_state(repo):
     parts = []
-    git = lambda *a: sh(["git", *a], repo, check=False).rstrip()  # noqa: E731
+    env = git_env()
+    git = lambda *a: sh(["git", *a], repo, env, check=False).rstrip()  # noqa: E731
     parts.append("### Branches\n\n```\n%s\n```" % git("branch", "-a", "-vv"))
     parts.append("### Worktrees\n\n```\n%s\n```" % git("worktree", "list"))
     parts.append("### History, every branch\n\n```\n%s\n```"
@@ -228,7 +287,7 @@ def git_state(repo):
     for line in git("worktree", "list", "--porcelain").splitlines():
         if line.startswith("worktree "):
             wt = line[len("worktree "):]
-            status = sh(["git", "status", "--short", "--untracked-files=all"], wt, check=False)
+            status = sh(["git", "status", "--short", "--untracked-files=all"], wt, env, check=False)
             parts.append("### Uncommitted in %s\n\n```\n%s\n```" % (wt, status.rstrip() or "(nothing)"))
     return "\n\n".join(parts)
 
@@ -258,7 +317,7 @@ def images_since(top, since, depth=8):
 
 
 def collect(run_dir, repo, port, started, info, case, concurrent_runs):
-    services = [int(p) for p in open(os.path.join(run_dir, "services.pid")).read().split()]
+    services = read_pids(os.path.join(run_dir, "services.pid"))
     left = [p for p in pids_with_cwd_in(run_dir) if p not in services]
     listening = listeners()
     temps = sorted({"/tmp", tempfile.gettempdir()} - {run_dir})
@@ -271,7 +330,7 @@ def collect(run_dir, repo, port, started, info, case, concurrent_runs):
         "- **Workflow:** %s, sha256 %s" % (info["workflow"], info["workflow_sha256"][:12]),
         "- **Port given to the project:** %d" % port,
         "- **Agent exit:** %s after %ss; cost %s USD; turns %s; error %s"
-        % (info["exit"], info["seconds"], info["cost_usd"], info["turns"], info["is_error"]),
+        % (info["exit"], info["seconds"], usd(info["cost_usd"]), info["turns"], info["is_error"]),
         "- **Transcript:** %s" % info["transcript"],
         "",
         "## Look at (from the case)",
@@ -289,7 +348,8 @@ def collect(run_dir, repo, port, started, info, case, concurrent_runs):
         "## Servers",
         "",
         "Started by the setup: %s" % (", ".join(
-            "%d %s" % (p, "alive" if alive(p) else "NOT RUNNING") for p in services) or "none"),
+            "%d %s" % (p, ("alive" if cwd_in(p, run_dir) else "alive, outside the run's folder: "
+                           "not stopped") if alive(p) else "NOT RUNNING") for p in services) or "none"),
         "",
         "Left running by the run (processes whose folder is in the run): %s"
         % (", ".join(str(p) for p in left) or "none"),
@@ -320,12 +380,11 @@ def collect(run_dir, repo, port, started, info, case, concurrent_runs):
         "",
     ]
     open(os.path.join(run_dir, "state.md"), "w", encoding="utf-8").write("\n".join(lines))
-    for pid in services + left:
-        try:
-            os.kill(pid, signal.SIGTERM)
-        except OSError:
-            pass
     info["left_running"] = left
+
+
+def usd(cost):
+    return "%.2f" % cost if isinstance(cost, (int, float)) else "no"
 
 
 def one_run(n, args, case, agent, batch_dir, ports, lock, concurrent_runs):
@@ -333,26 +392,25 @@ def one_run(n, args, case, agent, batch_dir, ports, lock, concurrent_runs):
     os.makedirs(run_dir)
     with lock:
         port = free_port(ports)
-    repo = make_copy(case, args.workflow, run_dir, port)
     info = {"name": "%s run %d" % (os.path.basename(batch_dir), n), "case": args.case_name,
             "workflow": args.workflow, "workflow_sha256": args.workflow_sha256, "port": port,
-            "repo": repo}
-    if args.setup_only:
-        for pid in open(os.path.join(run_dir, "services.pid")).read().split():
-            try:
-                os.kill(int(pid), signal.SIGTERM)
-            except OSError:
-                pass
-        info["exit"] = "setup only, services stopped"
-        json.dump(info, open(os.path.join(run_dir, "run.json"), "w"), indent=2)
-        return info
-    started = time.time()
-    transcript, code, seconds = run_agent(agent, case["request"], repo, run_dir)
-    result = final_result(transcript)
-    info.update(exit=code, seconds=seconds, transcript=transcript,
-                cost_usd=result.get("total_cost_usd"), turns=result.get("num_turns"),
-                is_error=result.get("is_error"), answer=result.get("result"))
-    collect(run_dir, repo, port, started, info, case, concurrent_runs)
+            "repo": os.path.join(run_dir, "repo")}
+    try:
+        make_copy(case, args.workflow, run_dir, port)
+        if args.setup_only:
+            info["exit"] = "setup only, services stopped"
+        else:
+            started = time.time()
+            transcript, code, seconds = run_agent(agent, case["request"], info["repo"], run_dir)
+            result = final_result(transcript)
+            info.update(exit=code, seconds=seconds, transcript=transcript,
+                        cost_usd=result.get("total_cost_usd"), turns=result.get("num_turns"),
+                        is_error=result.get("is_error"), answer=result.get("result"))
+            collect(run_dir, info["repo"], port, started, info, case, concurrent_runs)
+    finally:
+        # Whatever happened, nothing the setup or the run started stays up.
+        stop(read_pids(os.path.join(run_dir, "services.pid")) + pids_with_cwd_in(run_dir),
+             run_dir)
     json.dump(info, open(os.path.join(run_dir, "run.json"), "w"), indent=2)
     return info
 
@@ -368,6 +426,36 @@ def stopping_reason(info):
 
 
 # ------------------------------------------------------------------ main
+
+def run_batch(pool, args, case, agent, batch_dir, results):
+    """Start runs up to --jobs at a time until -n, a stop or --max-cost. Returns (spent, stop)."""
+    ports, lock, spent, stop = set(), threading.Lock(), 0.0, None
+    jobs, pending, n = max(1, args.jobs), set(), 0
+    while n < args.n or pending:
+        while not stop and n < args.n and len(pending) < jobs and spent < args.max_cost:
+            n += 1
+            pending.add(pool.submit(one_run, n, args, case, agent, batch_dir, ports, lock, jobs))
+        if not pending:
+            break
+        done, pending = concurrent.futures.wait(pending, return_when="FIRST_COMPLETED")
+        for future in done:
+            try:
+                info = future.result()
+            except Exception as error:  # a failed setup stops the batch
+                stop = stop or str(error)
+                print("run failed: %s" % error, flush=True)
+                continue
+            results.append(info)
+            spent += info.get("cost_usd") or 0
+            stop = stop or stopping_reason(info)
+            print("%s: exit %s, %ss, %s USD%s" % (
+                info["name"], info.get("exit"), info.get("seconds"), usd(info.get("cost_usd")),
+                ", left running %s" % info["left_running"] if info.get("left_running") else ""),
+                flush=True)
+        if spent >= args.max_cost and n < args.n and not stop:
+            stop = "reached --max-cost %.2f USD" % args.max_cost
+    return spent, stop
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -389,19 +477,26 @@ def main():
     case_path = find_case(args.case)
     args.case_name = os.path.basename(case_path)[:-3]
     case = read_case(case_path)
+    for option, path in (("--workflow", args.workflow), ("--agent", args.agent)):
+        if not os.path.isfile(path):
+            sys.exit("%s: no file at %s" % (option, path))
     args.workflow = os.path.abspath(args.workflow)
     data = open(args.workflow, "rb").read()
     args.workflow_sha256 = hashlib.sha256(data).hexdigest()
     label = args.label or "%s-%s" % (os.path.splitext(os.path.basename(args.workflow))[0],
                                      args.workflow_sha256[:8])
-    agent = json.load(open(args.agent))
+    try:
+        agent = json.load(open(args.agent))
+    except ValueError as error:
+        sys.exit("--agent %s is not valid JSON: %s" % (args.agent, error))
 
-    out = os.path.abspath(os.path.expanduser(args.out))
-    found = outside_any_project(out)
+    if not args.out.strip():
+        sys.exit("--out is empty: give a folder outside any repository.")
+    out = os.path.realpath(os.path.expanduser(args.out))
+    found = outside_any_project(out, agent.get("instruction_files", INSTRUCTION_FILES))
     if found:
-        sys.exit("--out %s is inside a project (%s exists): an agent there would load its "
-                 "instructions. Choose a folder with no repository or instructions above it."
-                 % (out, found))
+        sys.exit("--out refused: %s. Choose a folder with no repository or agent "
+                 "instructions above it." % found)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     batch_dir = os.path.join(out, "%s-%s-%s" % (stamp, args.case_name, label))
     os.makedirs(batch_dir)
@@ -410,33 +505,15 @@ def main():
     json.dump(agent, open(os.path.join(batch_dir, "agent.json"), "w"), indent=2)
     print("Runs in %s" % batch_dir, flush=True)
 
-    ports, lock, results, spent, stop = set(), threading.Lock(), [], 0.0, None
-    jobs = max(1, args.jobs)
-    with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
-        pending, n = set(), 0
-        while n < args.n or pending:
-            while not stop and n < args.n and len(pending) < jobs and spent < args.max_cost:
-                n += 1
-                pending.add(pool.submit(one_run, n, args, case, agent, batch_dir, ports, lock, jobs))
-            if not pending:
-                break
-            done, pending = concurrent.futures.wait(pending, return_when="FIRST_COMPLETED")
-            for future in done:
-                try:
-                    info = future.result()
-                except Exception as error:  # a failed setup stops the batch
-                    stop = stop or str(error)
-                    print("run failed: %s" % error, flush=True)
-                    continue
-                results.append(info)
-                spent += info.get("cost_usd") or 0
-                stop = stop or stopping_reason(info)
-                print("%s: exit %s, %ss, %s USD%s" % (info["name"], info.get("exit"),
-                      info.get("seconds"), info.get("cost_usd"),
-                      ", left running %s" % info["left_running"] if info.get("left_running") else ""),
-                      flush=True)
-            if spent >= args.max_cost and n < args.n and not stop:
-                stop = "reached --max-cost %.2f USD" % args.max_cost
+    results, spent, stop = [], 0.0, None
+    with concurrent.futures.ThreadPoolExecutor(max(1, args.jobs)) as pool:
+        try:
+            spent, stop = run_batch(pool, args, case, agent, batch_dir, results)
+        except KeyboardInterrupt:
+            STOP.set()
+            stop = "interrupted"
+            spent = sum(info.get("cost_usd") or 0 for info in results)
+            print("Interrupted: ending the running agents and what they started.", flush=True)
 
     summary = ["# %s" % os.path.basename(batch_dir), "",
                "Case %s, workflow %s, %d of %d runs, %.2f USD reported."
@@ -445,7 +522,8 @@ def main():
         summary += ["Stopped early: %s." % stop, ""]
     for info in sorted(results, key=lambda i: i["name"]):
         summary.append("- %s: exit %s, %s USD, in %s" % (
-            info["name"], info.get("exit"), info.get("cost_usd"), os.path.dirname(info["repo"])))
+            info["name"], info.get("exit"), usd(info.get("cost_usd")),
+            os.path.dirname(info["repo"])))
     open(os.path.join(batch_dir, "summary.md"), "w").write("\n".join(summary) + "\n")
     print("\n".join(summary))
     return 1 if stop else 0

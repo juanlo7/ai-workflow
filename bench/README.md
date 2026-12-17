@@ -30,7 +30,8 @@ Each run gets a copy of the case's project, with the given file as
 `workflow/WORKFLOW.md`, a first commit, the case's setup and a port of its own. Then the
 agent gets the case's request in the copy. When the agent ends, the runner writes down what
 it left, then stops the setup's services and any process still running inside the run's
-folder, such as a server the agent forgot.
+folder, such as a server the agent forgot. It never stops a process outside the run's
+folder. Ctrl-C ends the running agents and does the same.
 
 Before running several, think of the account's limits, not only the price: in
 [012](../tasks/012-seen-failures.md) six runs at a time used up an account's 5-hour window.
@@ -83,9 +84,13 @@ go in the copy: put it outside the run's folder and only its command on the agen
 
 `agent.json` holds `command`, a list where `{request}` is replaced by the request;
 `env`, the only environment variables passed to the agent (so nothing from the session
-that starts the bench leaks into the run); and `timeout_seconds`. The default runs Claude
-Code headless with only the copy's own settings, no MCP servers, permissions skipped and a
-budget per run. To try another tool or provider, write another file and pass `--agent`.
+that starts the bench leaks into the run); `timeout_seconds`, after which the agent gets
+SIGTERM and, 10 seconds later, SIGKILL; and optionally `instruction_files`, the file names
+that make a folder a project for that agent, used to refuse `--out`. The default runs Claude
+Code headless with the copy's project and local settings, no MCP servers, permissions
+skipped and a budget per run. It does not run in a clean home: through `HOME`, Claude
+Code still loads the user's own instructions and its memory, as in the user's own
+sessions. To try another tool or provider, write another file and pass `--agent`.
 The cost is read from the last JSON line of the output with a `total_cost_usd`; another
 tool may report none, and then `--max-cost` cannot stop the batch.
 

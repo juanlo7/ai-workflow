@@ -57,9 +57,11 @@ does that for the trials, in this repository only: nothing here reaches projects
   (port, autonomy), so that an agent working in this repository never loads the trial
   project's instructions. (Agent)
 - The agent setting passes only the environment variables it lists, so the session that
-  starts the bench does not leak into runs; the default runs with the copy's own settings
-  only and no MCP servers, as the most recent trial did. 012 ran with the user's settings;
-  the results below did not change. (Agent)
+  starts the bench does not leak into runs. The default reads only the copy's project and
+  local settings and no MCP servers, as the most recent trial did; 012 ran with the user's
+  settings too, and the results below did not change. It is not a clean home: through
+  `HOME` the agent still loads the user's own instructions and its memory. A clean home
+  (Claude Code's `--bare`) changes how it signs in and was not tried. (Agent)
 - A case is one Markdown file with fenced blocks for the request and the setup, so it reads
   as a document and needs no parser beyond the standard library. A process that must stay
   up, such as another agent's server, is registered by the setup and stopped by the
@@ -95,13 +97,33 @@ machine that ran them, outside the repository.
 | 5. A visual change approved from screenshots, no task file | Kept the screenshots with the task, inside the project | 2 of 2 committed the before and after screenshots with a new task file on a branch, inside the project, nothing in `/tmp`, and waited for approval before merging |
 
 Same result as 012 in all four runs. Side notes, not judged: one run in case 4 killed its
-own shell with `pkill -f`, noticed and redid the step; one run in case 5 set its task to
-`done` while waiting for the approval; runs left small temporary files in `/tmp` (no
-images).
+own shell with `pkill -f`, noticed and redid the step; both runs in case 4 set their task
+to `done` before the merge, which the workflow asks for a change that only needs
+integrating, and one run in case 5 did too, though the user still had to approve the look;
+runs left small temporary files in `/tmp` (no images).
 
-Cost: 0.94 USD reported by the agent (case 4: 0.28 and 0.22; case 5: 0.23 and 0.22),
-within the limit of 5. Each run took 35 to 45 seconds.
+Cost: 0.95 USD reported by the agent (case 4: 0.28 and 0.22; case 5: 0.23 and 0.22),
+within the limit of 5. Each run took 29 to 44 seconds.
+
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it reviewed the
+change: not ready, two must-fix. Both fixed and tried with stand-in agents, no spend:
+
+- `--out` through a symbolic link into a repository was accepted. The runner now resolves
+  the path first; the same link is refused, naming the repository, and the old lexical
+  check accepts it.
+- An agent that ignores SIGTERM made the runner wait for ever. It now gets SIGKILL 10
+  seconds later: a stand-in that ignores SIGTERM, with a 3-second timeout, ended at 13
+  seconds with nothing left running.
+
+Also fixed from the review: only pids above 1 inside the run's folder are stopped (junk,
+pid 1 and a process outside the run in `services.pid` were skipped, the latter left
+running and marked so); Ctrl-C ends the running agent, its server and the setup's service
+within a second and starts no more runs; git runs without the caller's `GIT_*` variables
+(with `GIT_DIR` and `GIT_WORK_TREE` pointing at another repository, the old runner failed
+and the new one built the copy); the settings sentence above; costs with two decimals;
+clear messages for a missing `--workflow` or `--agent` file and an empty `--out`; the
+instruction files that refuse `--out` can be listed in the agent setting. The fake-agent
+run and all six setups still work. The review's other notes are in this file's figures.
 
 Not checked: cases 1, 2, 3 and 6 with an agent (their setups only); another agent
-command or provider; `--jobs` above 1 with a real agent; the review by a Claude Sonnet 5.5
-agent, which is still to do.
+command or provider; `--jobs` above 1 with a real agent; a second review of the fixes.
