@@ -1,6 +1,6 @@
 # Guarantees before instructions, and needs before products
 
-Status: building
+Status: checking
 
 ## Intent
 
@@ -80,12 +80,82 @@ the needs and letting setup fill them, with the user's yes.
    3 USD and ask.
 4. Review; pull request; the user approves.
 
+## The change
+
+In [philosophy.md](../docs/philosophy.md):
+
+- **Guarantees before instructions,** new, in "Trust comes from evidence", after "Done
+  means verified": it is about where proof comes from. It takes in the old "when a step is
+  deterministic, a script does it", which leaves "Few skills, and generic ones".
+- **Needs are required, products are options** replaces "Works with what is available". It
+  keeps "no product beyond Git" and drops "a project uses the others it has".
+
+In [goals.md](../docs/goals.md), two new bets, "Core contents" and "Needs", which say that
+neither `WORKFLOW.md` nor setup does this yet; and "First environments" now says those are
+options that were tried, never required.
+
+The README is unchanged: "a short set of instructions, not an application" still holds with
+small scripts that may come, and it already lists the tried environments only under
+"Current state".
+
+## What later tasks will need
+
+Nothing here changes what agents in projects read. For that:
+
+- **013, `WORKFLOW.md`:** the lasting fix at the highest level that works (design, then a
+  check, then a test, and a line of text only for judgment) is this principle applied in a
+  project. It needs no other change to the philosophy.
+- **014, setup message and `WORKFLOW.md`:** setup finds out which needs the project meets,
+  writes down how to check a change and how to run and look at the application, and
+  recommends a way for what is missing, sized to the project and to the autonomy level it
+  recommends. It adds nothing to the project beyond the workflow's own files without the
+  user's yes. The setup message names needs, never products.
+- **Integrating alone (015, or whichever task changes the Autonomy section):** say that the
+  autonomous level integrates once checks that run without depending on the building agent
+  pass, as a need, naming no product.
+- **Unattended work (017):** something that starts agents when the user is not there is a
+  need; how is the project's choice.
+- **If the core ever ships a script:** the setup message (step 1 downloads one file, step 5
+  saves it), the README's update paragraph and [local files](../docs/local-files.md) copy
+  only `WORKFLOW.md`, and would have to copy what is in `workflow/`. The script must run
+  wherever the project does. Update the "Core contents" bet then.
+- **Each of these** updates the "Needs" bet in the goals when it lands.
+
 ## Decisions
 
 - Prepared from the user's question on whether tools are necessary. (Agent, 2026-12-17)
 - The user agrees with the direction of this task. (User, 2026-12-17)
 - Start building. (User, 2026-12-17)
+- Two principles changed, no more: a new one and a reworded one, with one sentence moved.
+  (Agent)
+- "May ship small scripts", not "a script does it": the core ships none today, and setup
+  and updates copy one file. (Agent)
+- The philosophy names one example of a need, checks that run without an agent, because it
+  is the one the autonomous level already depends on. The candidates go in the goals, which
+  change often. (Agent)
+- The philosophy states the principle in the present tense, as the others do; the goals
+  say where we stand. (Agent)
 
 ## Evidence
 
-Not started.
+**Checks, 2026-12-17.**
+
+- What we learned was written and committed before the change, and each claim was checked
+  against its source: 004's result ("changed nothing that can be told apart from chance"),
+  012's kept and dropped points and case 2 (2 of 2 with each text added the exception), the
+  README's "not a technical lock", and `.gitignore` as the repository's only enforced rule
+  on `main`.
+- The new lines name no product, provider, model or this repository. Git is named, as
+  before.
+- Against [WORKFLOW.md](../workflow/WORKFLOW.md) on `main`: nothing in it says otherwise.
+  It names no capability yet, which the "Needs" bet says, so the philosophy states the aim
+  and the goals the gap, as the goals do for shipping and maintaining.
+- Against the rest of the philosophy: "Any size" (needs are per autonomy level, so a
+  project that stays guided needs less), "Leaves no unwanted trace" and "Some actions always
+  need approval" (nothing added without a yes), "Simplicity over machinery" and "Not tied
+  to a provider or environment" (needs, not products).
+- Links in the changed files resolve.
+- No trial, as planned. Cost: this thread only, well under the 3 USD limit.
+
+Not checked yet: the review by a Claude Sonnet 5.5 agent that did not build it, and the
+user's approval of the philosophy change.
