@@ -53,7 +53,7 @@ one.
 | Who decides | Guided | Reviewed | Autonomous |
 |---|---|---|---|
 | The plan | User | Agent | Agent |
-| Integrating the change | User | User | Agent, once checks pass |
+| Integrating the change | User | User | Agent, once checks that run without an agent pass |
 | Releasing | User | User | Agent, if it can be rolled back |
 | New scope or product decisions | User | User | User |
 | Destructive, irreversible or security-sensitive actions | User | User | User |
