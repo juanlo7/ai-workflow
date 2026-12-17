@@ -117,10 +117,12 @@ task file must be enough for another agent to continue without the conversation.
 The status describes the work, not its integration. Set it to `done` when you hand over a
 report that ends the task, or a change that only needs integrating; if task files are
 committed, in the change itself, so that it needs no later edit. `waiting for user` is for
-a decision or an answer the work needs. A `proposed` task is an idea an agent noted while
-doing other work, written as the intent a user would approve. Only the user turns it into
-work, by asking for it; the task then goes to `shaping`. If the user asks for changes, the
-task goes back to `building`; if they drop it, to `stopped`.
+a decision or an answer the work needs. If the user asks for changes, the task goes back to
+`building`; if they drop it, to `stopped`.
+
+A `proposed` task is an idea an agent noted while doing other work, written as the intent a
+user would approve. Only the user turns it into work, by asking for it; the task then goes
+to `shaping`.
 
 ## Working with other agents
 
