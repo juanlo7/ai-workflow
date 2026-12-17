@@ -41,20 +41,25 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 
 1. Download this file and read it. Do not save it in the project yet:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md
-2. Find out what the project is, how to check a change and its conventions.
+2. Find out what the project is, its conventions and which of the needs that file lists
+   it meets. Run each one it has once, leaving the project as it was; ask before anything
+   destructive or that reaches outside the project, such as a deploy.
 3. Recommend an autonomy level and, if you can start other agents, how they should be
    arranged, on which accounts or providers if there are several, as that file describes.
-   Say why. Ask me in one message to confirm them, whether others share this project's
-   AGENTS.md and, if so, whether the arrangement is for them too, whether the workflow's
-   files can be committed (all of them or none), whether commits can mention AI or must
-   disclose it, and anything else you could not find out. Wait for my answer.
+   Say why, and propose as a first task what the project lacks for that level, or for the
+   autonomous one if I want it later, to start after the setup if I say yes. Ask me in
+   one message to confirm them, whether others share this project's AGENTS.md and, if so,
+   whether the arrangement is for them too, whether the workflow's files can be committed
+   (all of them or none), whether commits can mention AI or must disclose it, and anything
+   else you could not find out. Wait for my answer.
 4. If none can be committed, follow this instead of steps 5 and 6:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
-   found out and my answers in AGENTS.md, and tell agents there to follow that file. If
-   others share AGENTS.md, write my accounts (and the arrangement, if it is only mine) not
-   there but where only my agents read them, as the file in step 4 describes. If AGENTS.md
-   exists, keep what it says and tell me about any contradiction.
+   found out, with the commands as you ran them, and my answers in AGENTS.md, and tell
+   agents there to follow that file. If others share AGENTS.md, write my accounts (and the
+   arrangement, if it is only mine) not there but where only my agents read them, as the
+   file in step 4 describes. If AGENTS.md exists, keep what it says and tell me about any
+   contradiction.
 6. If your tool does not read AGENTS.md, make the file it does read point to it.
 7. Show me the result. Do not commit it.
 ```

@@ -21,6 +21,8 @@ applies once merged, not while it is being built. Read
   requests and as a pre-commit hook (`scripts/pre-commit` says how to install it). By
   judgment: documents do not contradict each other, and an agent with no previous context
   can follow any instruction that changed.
+- **Trials:** the projects, cases and runner for trying a change to `workflow/` are in
+  [bench/](bench/README.md).
 - **Never commit** anything from `private/` or personal data.
 - **Keep the core generic.** `workflow/` must not mention this repository, a specific
   provider or a specific tool.
