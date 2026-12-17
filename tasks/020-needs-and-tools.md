@@ -1,6 +1,6 @@
 # Guarantees before instructions, and needs before products
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -133,6 +133,8 @@ Nothing here changes what agents in projects read. For that:
 - "Needs are required" became "Needs, not products": nothing made a need required. (Agent,
   after the review)
 
+- Approve the philosophy change and merge it. (User, 2026-12-17)
+
 ## Evidence
 
 **Checks, 2026-12-17.**
@@ -163,4 +165,4 @@ helps projects build guarantees yet, nor that approvals stay text; the bets did 
 this task or the open question; later tasks named as if they existed; "The change" repeated
 the diff; two lines could be shorter. Kept: the links to the two public sources.
 
-Not checked: the user's approval of the philosophy change.
+The user approved the philosophy change.
