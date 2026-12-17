@@ -22,7 +22,8 @@ What a project gets is [WORKFLOW.md](../workflow/WORKFLOW.md) and the setup mess
 - Each claim found in the audit below is either backed by what a project gets or reworded
   as an aim.
 - The README says how to update a project to a new version.
-- `WORKFLOW.md` and the setup message do not change.
+- `WORKFLOW.md` does not change. The setup message changes only to drop the option of
+  committing all but the task files.
 - An agent with no previous context, repeating the audit on the new text, finds no claim
   that a project does not get. Links resolve.
 - A Claude Sonnet 5.5 agent that did not build it reviews the change before the pull
@@ -58,6 +59,8 @@ give for task 010.
   agent, approved by the user)
 - `WORKFLOW.md` does not change: every gap was a promise elsewhere, not a missing rule.
   (Agent, in the approved plan)
+- Drop "all but the task files" from the setup message instead of adding a case to
+  `local-files.md`. (Proposed by the agent, chosen by the user)
 
 ## Evidence
 
@@ -65,6 +68,39 @@ Changes: `docs/philosophy.md` (introduction, "Any size", "Works with what is ava
 "Not tied to a provider or environment", the end of "When principles conflict");
 `docs/goals.md` ("Goal", two rows in "Current bets"); `README.md` (how to update, after the
 setup message).
+
+**Cold audit, 2026-12-17.** A Claude Opus 5.5 agent with no previous context repeated the
+audit on the changed text. All links resolve. Besides the plan's six, it found claims that a
+project does not get: steps run unattended only once proved reliable (setup can recommend
+autonomous on day one); destructive actions are always asked (`WORKFLOW.md` takes a yes in
+the request); "one change at a time", written by this task, against parallel work and the
+coordinator; "names no tool" while Git is needed; "easy to update" with nothing on new
+settings; parallel agents never share a copy (only those that edit); "fully autonomous";
+the token-cost row's "no rules"; and the README naming only `AGENTS.md`. It also found that
+setup offers to commit "all but the task files" while nothing says where those go.
+
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it: the six fixes are
+in, `WORKFLOW.md` and the setup message are unchanged, links resolve, nothing must be fixed.
+Should fix: the update line gave no source or place for the copy and promised the settings
+need nothing; the "Stages" row said one request at a time. Nits: "the default order" still
+suggests it can change; "a project cannot set its own"; "who decides a release" leaves out
+integrating; "names no tool" is not true of `local-files.md`; the goal's first sentence and
+the open question on updates read as present facts.
+
+**Fixed after both,** as wording in the same three files: going up a level needs evidence;
+destructive actions need a yes, in the request or when asked; the goal is "meant to carry";
+today it covers shaping and building, alone or several at once, and who integrates and
+releases; the core names no tool beyond Git; agents that edit never share a copy; "the
+order"; updates are "meant to" keep settings; the token-cost row has no rules "of its own";
+the open question asks about updates without the user asking; the README names the local
+file, and its update line gives the source, where the copy and settings are, and asks
+whether the settings need anything new.
+
+**Setup message.** Step 3 now asks whether the workflow's files can be committed, all of
+them or none. The option "all but the task files" is gone: nothing said where those files
+go, and untracked task files show in `git status` and do not reach new worktrees. A project
+that wants them out of Git takes "none". `WORKFLOW.md` still says the project's file tells
+whether task files are committed, which `local-files.md` answers for that case.
 
 Not checked, and left as they are: going up or down a level of autonomy has never been
 tried, and no project has been updated to a new version yet.
