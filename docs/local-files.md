@@ -14,11 +14,13 @@ user's accounts, and the arrangement if it is only the user's. Follow the steps 
 these differences:
 
 - **Step 1:** the folder holds only `project.md`. Write in it what is personal and, from
-  the list, only these lines: read the instructions the project has committed, never add
-  these files or the link to Git, and check the link in new worktrees. `AGENTS.md` stays
-  the project's file.
-- **Step 2:** `AGENTS.md` counts as committed even before its first commit: never link
-  over it. Use case 1 or 3.
+  what step 1 says to write in `project.md`, only these lines: read the instructions the
+  project has committed; never add these files or the link to Git, or mention them or the
+  accounts in anything committed or pushed; and check the link in new worktrees.
+  `AGENTS.md` stays the project's file.
+- **Step 2:** `AGENTS.md`, and any file that points to it, counts as committed even before
+  its first commit: never link over it. Use the tool's separate name for local
+  instructions if it has one, or its personal settings as in case 3.
 - **Step 5:** `git status` may show the workflow's own new files, but never the link. To
   check that the tool loads `project.md`, ask in a new conversation which account builds.
 

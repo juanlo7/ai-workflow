@@ -1,6 +1,6 @@
 # Fix what the review of 007 and 008 found
 
-Status: checking
+Status: waiting for user
 
 ## Intent
 
@@ -110,3 +110,10 @@ Not changed, and why: how an agent tells a request the coordinator passes on fro
 coordinator's own idea (the brief already carries the user's request, and no run has shown
 a problem); where a "what takes over" rule goes when it names accounts (with the accounts,
 as the rest of the text implies); the order of README steps 4 and 5 (it can be followed).
+
+**Re-review of those fixes, 2026-12-17.** Claude Sonnet 5.5, another agent that did not
+build it: each fix resolves its finding, and a cold setup agent could follow "Only what is
+personal". Nothing must be fixed. One should-fix and three wording nits, all applied: the
+accounts must not be mentioned in anything committed or pushed; a file pointing to
+`AGENTS.md` also counts as committed; which list "the list" is; and the sentence on the
+personal file split in two. Not run: a real setup with the new section.
