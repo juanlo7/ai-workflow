@@ -7,6 +7,23 @@ committed or changes a committed file.
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.
 
+## Only what is personal
+
+A project that commits the workflow's files can still keep here what is personal: the
+user's accounts, and the arrangement if it is only the user's. Follow the steps below with
+these differences:
+
+- **Step 1:** the folder holds only `project.md`. Write in it what is personal and, from
+  what step 1 says to write in `project.md`, only these lines: read the instructions the
+  project has committed; never add these files or the link to Git, or mention them or the
+  accounts in anything committed or pushed; and check the link in new worktrees.
+  `AGENTS.md` stays the project's file.
+- **Step 2:** `AGENTS.md`, and any file that points to it, counts as committed even before
+  its first commit: never link over it. Use the tool's separate name for local
+  instructions if it has one, or its personal settings as in case 3.
+- **Step 5:** `git status` may show the workflow's own new files, but never the link. To
+  check that the tool loads `project.md`, ask in a new conversation which account builds.
+
 ## 1. Create the folder
 
 Use `~/ai-workflow/<project>/`, unless the user prefers another place outside every
