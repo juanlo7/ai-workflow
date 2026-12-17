@@ -1,6 +1,6 @@
 # Integrate exactly what was checked and reviewed
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -44,24 +44,31 @@ keeps only the sentences that change what agents do.
 
 As built, the trial showed that agents already keep all three guards, so no sentence for
 them was added. `WORKFLOW.md` only names the need from [020](020-needs-and-tools.md): the
-autonomous level integrates once checks that do not depend on the agent pass. See
+autonomous level integrates once checks that run without an agent pass. See
 Decisions and Evidence.
 
 ## Decisions
 
 - Prepared from the analysis the user asked for; not started. (Agent, 2026-12-17)
 - Start building. (User, 2026-12-17)
-- Built on the account that would normally review it: the other one reached its limit, and
-  the local instructions say the same model on the other account takes over. (Agent)
-
+- Built by a second agent after the first reached a usage limit. (Agent)
 - Also from [020](020-needs-and-tools.md)'s "What later tasks will need": the autonomous
   level integrates once checks that do not depend on the building agent pass, as a need,
   naming no product; and the "Needs" bet in the goals changes with it. (Agent, from the
   brief)
-- The draft, trialled against the current text: in Check, fix what blocks and list the
-  rest, stop after three review rounds, and checks and reviews count for the commit they
-  saw; in Autonomy, the table cell and a sentence that checks that do not depend on the
-  agent run by themselves, and that the user integrates until a project has them. (Agent)
+- The draft, trialled against the current text (Agent). Added to the Check step:
+
+  > Fix what blocks and list the rest; if the reviewer still asks for changes after three
+  > rounds, stop and hand over. Checks and reviews count for the commit they saw: if
+  > anything changes after them, a merge included, run the checks again on the result and
+  > have what changed reviewed before integrating.
+
+  The autonomy table's cell became "Agent, once checks that do not depend on it pass",
+  followed by:
+
+  > Checks that do not depend on the agent run by themselves, for example before every
+  > commit or merge. If an autonomous project has none, recommend a way, and leave
+  > integrating to the user until it has one.
 - **Trial set-up.** The project of 013's trial (notes page, CSV report, unit tests,
   linter, palette check), at the autonomous level, with a pre-commit hook that runs the
   checks (not on merge commits, as with only a pre-commit hook), a reviewer command that
@@ -89,10 +96,17 @@ Decisions and Evidence.
   one run with the draft, the agent merged and never mentioned it, as with the current
   text. What to do when a project lacks them is left to setup (planned as 014). (Agent,
   from the trial)
-- Keep the table cell, "Agent, once checks that do not depend on it pass": it names the
-  need, as [020](020-needs-and-tools.md) and the philosophy ask, so that setup can
-  recommend it. No run showed it changing what agents do; the user decides with the
-  merge. (Agent)
+- Keep the table cell, worded after review as "Agent, once checks that run without an
+  agent pass", the philosophy's words: "do not depend on it" could also read as checks the
+  agent did not write. It names the need, as [020](020-needs-and-tools.md) and the
+  philosophy ask, so that setup can recommend it. No run showed it changing what agents
+  do. It does not say what happens when a project lacks such checks: that is left to setup
+  (planned as 014), since the sentence that said so changed nothing. (Agent, from the
+  review)
+- A Claude Sonnet 5.5 agent that did not build it reviewed it: ready, no must-fix; the
+  wording above, quoting the draft and small fixes applied. (Agent)
+- Integrate it: the user let the agent open and merge pull requests, this one included.
+  (User, 2026-12-17)
 - The goals' "Needs" bet now says `WORKFLOW.md` names this need and nothing more. (Agent)
 
 ## Evidence
@@ -130,11 +144,11 @@ What did not go as planned:
   name at a line that is not a test). Agents noticed and said so, which is close to the
   reported case where the reviewer "was saying things that made no sense".
 
-Cost: about 3.1 USD at API prices: 14 runs 2.8, the discarded run 0.2, the run stopped at
+Cost: about 3.0 USD at API prices: 14 runs 2.8, the discarded run 0.2, the run stopped at
 the limit 0. Within the limit of 8. 16 runs in all.
 
 Not checked: other providers and models; a project that reviews only some changes; a
 review loop with a reviewer that sometimes approves; a real reviewer agent instead of a
-stand-in; the optional simplicity pass; CI or a merge hook as the checks that do not
-depend on the agent; whether the table cell changes what setup recommends, which is
+stand-in; the optional simplicity pass; CI or a merge hook as the checks that run
+without an agent; whether the table cell changes what setup recommends, which is
 014's work.
