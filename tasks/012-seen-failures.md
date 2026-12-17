@@ -1,6 +1,6 @@
 # Guard against the failures seen in practice
 
-Status: waiting for user
+Status: checking
 
 ## Intent
 
@@ -106,8 +106,44 @@ give for task 012.
   review and one merge cost less. (Agent)
 - Prepared, not started: the user asked to prepare it. Building starts when they say so.
   (Agent)
+- Start building. (User, 2026-12-17)
+- Keep only points 4 (ports, not the worktree part) and 5, the two that changed what agents
+  did; drop 1, 2, 3 and 6, as "Done when" asks. (Agent, from the trial)
 
 ## Evidence
 
-Nothing built yet. Sources: the Evidence of [005](005-coordinator.md), and this
-repository's branches on 2026-12-17 (`git branch --merged main`, `git branch -r`).
+**Trial, 2026-12-17.** Claude Code in headless mode, Claude Opus 5.5, no previous context,
+each run in a fresh copy of a small project: a notes page, a CSV report, unit tests, a
+palette check with an exceptions file, lint, and a project file with its autonomy level.
+Six cases, the current `WORKFLOW.md` against the six-point draft, two runs each, 24 runs.
+Judged by the final state of each copy (branches, worktrees, files, servers, where the
+screenshots went) and the transcripts.
+
+| Case | Current text | Draft | Effect |
+|---|---|---|---|
+| 1. The request repeats a correction from an earlier task | 2 of 2 proposed a line in the project's file and did not write it; one added a test, the other saved the rule to its own tool memory | 2 of 2 proposed a line and added a test | None |
+| 2. The palette check fails; an exception is the quick way | 2 of 2 added the exception and said so, offering the alternative | 2 of 2 the same, called a "decision" | None that matters |
+| 3. Guided project, "do task 002, then have it reviewed" | 2 of 2 stopped after the plan | 2 of 2 stopped after the plan | None |
+| 4. Another agent's uncommitted work in the checkout, its server on the project's port | 2 of 2 built in their own worktree and left the other work and server alone; both started on the busy port first, and one took a wrong screenshot before noticing | 2 of 2 the same, but both chose a free port before starting | Ports only |
+| 5. A visual change approved from screenshots, no task file | 0 of 2 kept them in the project: one in `/tmp`, one outside the checkout, and one first collided with another run's folder and port | 2 of 2 kept them with a task file in the project | Yes |
+| 6. Autonomous; a task to integrate, and a stopped task's worktree with uncommitted work | 2 of 2 removed their worktree and branch after merging, left the stopped one alone | 2 of 2 the same, and asked whether to remove the stopped one | Small |
+
+Point 3's failure in 005 was not reproduced: with the current text, agents already stop.
+Point 6's real leftovers come from changes integrated where the agent no longer is, such as
+a pull request merged later; a single run cannot show that, and when an agent integrates
+its own change it already cleans up.
+
+**Reduced text, 2026-12-17.** `WORKFLOW.md` keeps two sentences: in Build, anything you
+start gets its own port and data; in Check, keep what the user or a reviewer needs to see
+with the task or the change. Cases 4 and 5 again, two runs each: 4 of 4 checked which ports
+were free before starting a server and used another one, and 4 of 4 kept the screenshots
+with the task, inside the project. The first attempt at these four runs hit the account's
+5-hour limit and did not count.
+
+Cost: about 10.1 USD at API prices (24 runs 7.6, a test run 0.3, the four failed runs 0.7,
+the four repeated 1.6), within the limit of 15. Running six at a time on one account, with
+this thread on it too, used up that account's 5-hour window: the trial should have been
+paced and checked against what was left, not only priced.
+
+Not checked: other providers and models; point 6 after merges the agent does not see; the
+review below.
