@@ -80,6 +80,12 @@ task file must be enough for another agent to continue without the conversation.
     ## Decisions     What was decided, by whom and why.
     ## Evidence      What was checked and the result. What was not checked.
 
+The status describes the work, not its integration. Set it to `done` when you hand over a
+report that ends the task, or a change that only needs integrating; if task files are
+committed, in the change itself, so that it needs no later edit. `waiting for user` is for
+a decision or an answer the work needs. If the user asks for changes, the task goes back to
+`building`; if they drop it, to `stopped`.
+
 ## Working with other agents
 
 One agent is the default. Delegate for independent parallel tasks, to keep long
