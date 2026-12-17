@@ -21,7 +21,8 @@ the workflow out of Git:
 
 - **Guided:** you approve the plan, merge and release.
 - **Reviewed:** the agent plans and builds; you merge and release.
-- **Autonomous:** the agent also merges, and releases what can be rolled back.
+- **Autonomous:** the agent also merges once checks that run without an agent pass, and
+  releases what can be rolled back.
 
 You can also write there how agents are arranged, such as which model builds and which
 one reviews, and on which account or provider if you have several, so that a request does
@@ -69,7 +70,8 @@ Commit the result if you like it and the project allows it, then ask for your fi
 To update later, ask your agent to compare the project's copy of `WORKFLOW.md` with
 https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md, replace the
 copy with that file as it is, and tell you what changed and whether your settings need
-anything new. The copy is in `workflow/`, or, if the project keeps the workflow out of Git,
+anything new, such as the checks and the way to see it working that "What a project needs"
+asks for. The copy is in `workflow/`, or, if the project keeps the workflow out of Git,
 in the local folder its local instructions name. Your settings are in `AGENTS.md`, or that
 folder's `project.md`, and are not replaced.
 
