@@ -30,7 +30,10 @@ Finding a solution does not authorize applying it.
    a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
    a test or loosening a limit, is the user's decision: ask, with the reason, unless the
    project's file allows it. For risky or large changes, ask an agent that did not build
-   it to review it.
+   it to review it. Fix what blocks and list the rest; if the reviewer still asks for
+   changes after three rounds, stop and hand over. Checks and reviews count for the commit
+   they saw: if anything changes after them, a merge included, run the checks again on the
+   result and have what changed reviewed before integrating.
 4. **Hand over.** Say what changed, what proves it, what is not verified and what
    needs a decision.
 
@@ -53,10 +56,14 @@ one.
 | Who decides | Guided | Reviewed | Autonomous |
 |---|---|---|---|
 | The plan | User | Agent | Agent |
-| Integrating the change | User | User | Agent, once checks pass |
+| Integrating the change | User | User | Agent, once checks that do not depend on it pass |
 | Releasing | User | User | Agent, if it can be rolled back |
 | New scope or product decisions | User | User | User |
 | Destructive, irreversible or security-sensitive actions | User | User | User |
+
+Checks that do not depend on the agent run by themselves, for example before every commit
+or merge. If an autonomous project has none, recommend a way, and leave integrating to the
+user until it has one.
 
 Something can be rolled back only if everything returns to how it was, data included,
 without losing what was added later.
