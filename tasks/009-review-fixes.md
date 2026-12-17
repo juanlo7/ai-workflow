@@ -58,6 +58,12 @@ instructions give for task 009.
 ## Decisions
 
 - The plan is approved, with the fixes as listed. (User)
+- Step 5 of the README also points to `local-files.md` and moves the arrangement when it is
+  only the user's, or it would contradict fixes 1 and 2. (Builder)
+- An exclusion and a request: "never use it, unless you asked and the user allows it for
+  that task", in one sentence, so the two no longer read as a contradiction. `local-files.md`
+  says which of its lines an accounts-only `project.md` keeps. Both left open by the
+  builder, within the approved fixes 1 and 3. (Agent that shaped the task)
 
 ## Evidence
 

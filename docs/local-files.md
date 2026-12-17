@@ -6,7 +6,8 @@ committed or changes a committed file.
 
 A project that commits the rest can use this for one local file only, with the user's
 accounts and the arrangement if it is only the user's. Then the folder holds only
-`project.md`, and the committed `AGENTS.md` stays the project's file.
+`project.md`, with those and the lines below about Git, the link and worktrees; the rest
+stays in the committed `AGENTS.md`, which is still the project's file.
 
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.
