@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs scripts/check.py before each commit, in every checkout and worktree of the clone.
+# Install it once per clone, from any checkout. It does not replace a hook already there:
+#
+#   h="$(git rev-parse --git-common-dir)/hooks/pre-commit"; [ -e "$h" ] && echo "already exists: $h" || cp scripts/pre-commit "$h"
+#
+# Git runs hooks from the root of the worktree that commits, so each one runs its own
+# copy of the check. Branches from before the check have none, and commit as before.
+[ -f scripts/check.py ] || exit 0
+exec python3 scripts/check.py

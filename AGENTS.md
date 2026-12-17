@@ -15,8 +15,12 @@ applies once merged, not while it is being built. Read
 - **Language:** English in the repository. Reply in the user's language.
 - **Changes:** one branch and pull request per task or small change. Commits made with an agent
   include its co-author line.
-- **Checks:** links resolve, documents do not contradict each other, and an agent
-  with no previous context can follow any instruction that changed.
+- **Checks:** `python3 scripts/check.py` must pass before a commit: links and anchors
+  resolve, task files have a valid status and their sections, `workflow/` names nothing
+  from `scripts/workflow-names.txt`, and nothing private is added. It runs on pull
+  requests and as a pre-commit hook (`scripts/pre-commit` says how to install it). By
+  judgment: documents do not contradict each other, and an agent with no previous context
+  can follow any instruction that changed.
 - **Never commit** anything from `private/` or personal data.
 - **Keep the core generic.** `workflow/` must not mention this repository, a specific
   provider or a specific tool.
