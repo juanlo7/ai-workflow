@@ -1,8 +1,9 @@
 # Workflow
 
 How an agent takes a request to a finished change. The project's own file
-(`AGENTS.md`) says what the project is, how to check it and its autonomy level.
-This file holds only what is common to every project.
+(`AGENTS.md`) says what the project is, how an agent checks its work there (see
+[What a project needs](#what-a-project-needs)) and its autonomy level. This file holds
+only what is common to every project.
 
 ## Size the work first
 
@@ -48,12 +49,32 @@ on new cases and say what is left.
 Ask only when the answer changes what happens next. Give the options and recommend
 one.
 
+## What a project needs
+
+So that each agent does not improvise how to check its work, the project's file says how.
+Run each command once before writing it down:
+
+- **Checks:** one command that runs all of them, such as tests, lint and types, and shows
+  whether they passed.
+- **Seeing it work,** if there is something to run: how to start it on a free port picked
+  each time and on its own copy of the data, know it is ready, use it as a user would, keep
+  the evidence and stop it.
+
+The autonomous level also needs the checks to run without an agent, for example before
+every commit or merge, since it integrates once they pass.
+
+If one is missing or does not work, say so and propose adding it as a task, sized to the
+project and to its level: a small project may need only a few tests and one command. It
+changes the project, so it needs the user's yes. Recommend the autonomous level only when
+the project has what it needs, and point to the command, the way to see it working and
+the checks that run without an agent as part of the evidence.
+
 ## Autonomy
 
 | Who decides | Guided | Reviewed | Autonomous |
 |---|---|---|---|
 | The plan | User | Agent | Agent |
-| Integrating the change | User | User | Agent, once checks pass |
+| Integrating the change | User | User | Agent, once checks that run without an agent pass |
 | Releasing | User | User | Agent, if it can be rolled back |
 | New scope or product decisions | User | User | User |
 | Destructive, irreversible or security-sensitive actions | User | User | User |
