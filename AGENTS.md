@@ -3,11 +3,14 @@
 This repository contains a workflow for building software with AI agents, and is
 developed using it.
 
-Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md). Read
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md) as it is on `main`: a change to it
+applies once merged, not while it is being built. Read
 [docs/philosophy.md](docs/philosophy.md) before design decisions and
 [docs/goals.md](docs/goals.md) for the current state.
 
-- **Autonomy:** guided
+- **Autonomy:** autonomous. Merging a change to `workflow/`, `docs/local-files.md` or the
+  README's setup message publishes it to every project that sets up or updates, and a
+  revert does not reach the copies already made: it waits for the user.
 - **Task files:** in `tasks/`, committed with the change.
 - **Language:** English in the repository. Reply in the user's language.
 - **Changes:** one branch and pull request per task or small change. Commits made with an agent
