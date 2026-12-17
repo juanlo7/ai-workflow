@@ -24,8 +24,9 @@ Finding a solution does not authorize applying it.
    asking. Write the intent, what done looks like and a short plan. If the plan is
    the user's decision (see Autonomy), stop here and wait for approval.
 2. **Build.** Work on a branch. Anything you start, such as a server, gets its own port
-   and data: another agent may be working at the same time. Stay inside the intent; note
-   other ideas instead of doing them.
+   and data: another agent may be working at the same time. Stay inside the intent: write
+   other ideas as task files with the status `proposed` instead of doing them; if the
+   project keeps no task files, say them in the hand-over.
 3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
    reviewer needs to see, such as screenshots, with the task or the change, not only in
    a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
@@ -105,7 +106,7 @@ task file must be enough for another agent to continue without the conversation.
 
     # Title
 
-    Status: shaping | building | checking | waiting for user | done | stopped
+    Status: proposed | shaping | building | checking | waiting for user | done | stopped
 
     ## Intent        What the user asked for, and why. Only the user widens it.
     ## Done when     Points that can be checked.
@@ -116,8 +117,10 @@ task file must be enough for another agent to continue without the conversation.
 The status describes the work, not its integration. Set it to `done` when you hand over a
 report that ends the task, or a change that only needs integrating; if task files are
 committed, in the change itself, so that it needs no later edit. `waiting for user` is for
-a decision or an answer the work needs. If the user asks for changes, the task goes back to
-`building`; if they drop it, to `stopped`.
+a decision or an answer the work needs. A `proposed` task is an idea an agent noted while
+doing other work, written as the intent a user would approve. Only the user turns it into
+work, by asking for it; the task then goes to `shaping`. If the user asks for changes, the
+task goes back to `building`; if they drop it, to `stopped`.
 
 ## Working with other agents
 
