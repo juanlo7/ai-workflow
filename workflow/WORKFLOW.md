@@ -27,14 +27,22 @@ Finding a solution does not authorize applying it.
    other ideas instead of doing them.
 3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
    reviewer needs to see, such as screenshots, with the task or the change, not only in
-   a temporary folder. For risky or large changes, ask an agent that did not build it to
-   review it.
+   a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
+   a test or loosening a limit, is the user's decision: ask, with the reason, unless the
+   project's file allows it. For risky or large changes, ask an agent that did not build
+   it to review it.
 4. **Hand over.** Say what changed, what proves it, what is not verified and what
    needs a decision.
 
 Stop at any step if the work turns out to be wrong, unnecessary or too risky, and
 say why. If the same obstacle blocks you twice, stop and report it instead of
 insisting.
+
+When a failure repeats or the user corrects the same thing twice, fix it where it cannot
+come back. Prefer, in this order: a design that makes the mistake impossible, an automated
+check whose message says how to fix it, a test, and a line in the project's file only for
+what needs judgment. Show that the check fails on the real case. Fix what it already
+finds, or make it fail only on what a change adds.
 
 Ask only when the answer changes what happens next. Give the options and recommend
 one.
