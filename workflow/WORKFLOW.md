@@ -80,6 +80,10 @@ task file must be enough for another agent to continue without the conversation.
     ## Decisions     What was decided, by whom and why.
     ## Evidence      What was checked and the result. What was not checked.
 
+The status describes the work, not its integration. When only integrating is left, set it
+to `done` in the change itself, so that it needs no later edit. If the change is not
+integrated, the task goes back to `building`.
+
 ## Working with other agents
 
 One agent is the default. Delegate for independent parallel tasks, to keep long
