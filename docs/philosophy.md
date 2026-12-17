@@ -14,8 +14,8 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
   decides and can change it at any time. Going up a level needs evidence that what it
   hands over is reliable. A project can start guided and end up autonomous.
 - **Some actions always need approval.** Destructive, irreversible or
-  security-sensitive actions need the user's yes at every autonomy level, in the
-  request or when the agent asks.
+  security-sensitive actions need the user's yes at every autonomy level: in a request
+  that names the step, or when the agent asks.
 - **Attention is the scarce resource.** The user is asked only when the answer
   changes what happens next, with the options and a recommendation.
 

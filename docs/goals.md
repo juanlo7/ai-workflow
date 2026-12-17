@@ -9,7 +9,7 @@ changing a principle, write down what we learned that makes it wrong.
 ## Goal
 
 A workflow for building software with AI agents that is meant to carry a project from
-idea to production and keeps it healthy afterwards. The user decides what matters.
+idea to production and to keep it healthy afterwards. The user decides what matters.
 Agents do the rest and show evidence that it works.
 
 It is meant to cover the whole cycle:

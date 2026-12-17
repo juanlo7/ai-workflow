@@ -29,8 +29,8 @@ not have to say it. If others share the project, your accounts go in a file only
 agents read.
 
 At every level, it needs your yes before anything destructive, irreversible or
-security-sensitive: in your request, or it asks. These are instructions, not a technical lock, so keep your usual
-permissions.
+security-sensitive: in your request, if it names that step, or by asking you. These are
+instructions, not a technical lock, so keep your usual permissions.
 
 ## Start using it
 
@@ -47,8 +47,7 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    Say why. Ask me in one message to confirm them, whether others share this project's
    AGENTS.md and, if so, whether the arrangement is for them too, whether the workflow's
    files can be committed (all of them or none), whether commits can mention AI or must
-   disclose it, and anything else you could not find out. Wait for my
-   answer.
+   disclose it, and anything else you could not find out. Wait for my answer.
 4. If none can be committed, follow this instead of steps 5 and 6:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/docs/local-files.md
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
@@ -63,10 +62,11 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 Commit the result if you like it and the project allows it, then ask for your first change.
 
 To update later, ask your agent to compare the project's copy of `WORKFLOW.md` with
-https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md, replace it
-unchanged, and tell you what changed and whether your settings need anything new. The copy
-is in `workflow/`, or in the local folder if the project keeps the workflow out of Git. Your
-settings are in `AGENTS.md`, or that folder's `project.md`, and are not replaced.
+https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md, replace the
+copy with that file as it is, and tell you what changed and whether your settings need
+anything new. The copy is in `workflow/`, or, if the project keeps the workflow out of Git,
+in the local folder its local instructions name. Your settings are in `AGENTS.md`, or that
+folder's `project.md`, and are not replaced.
 
 If the project cannot have files related to AI, they stay in a folder on your machine and
 Git does not see them. [Local files](docs/local-files.md) explains how.

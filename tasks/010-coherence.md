@@ -1,6 +1,6 @@
 # Promise only what the workflow does
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -67,7 +67,7 @@ give for task 010.
 Changes: `docs/philosophy.md` (introduction, "Any size", "Works with what is available",
 "Not tied to a provider or environment", the end of "When principles conflict");
 `docs/goals.md` ("Goal", two rows in "Current bets"); `README.md` (how to update, after the
-setup message).
+setup message, and step 3 of the setup message).
 
 **Cold audit, 2026-12-17.** A Claude Opus 5.5 agent with no previous context repeated the
 audit on the changed text. All links resolve. Besides the plan's six, it found claims that a
@@ -101,6 +101,16 @@ them or none. The option "all but the task files" is gone: nothing said where th
 go, and untracked task files show in `git status` and do not reach new worktrees. A project
 that wants them out of Git takes "none". `WORKFLOW.md` still says the project's file tells
 whether task files are committed, which `local-files.md` answers for that case.
+
+**Re-review, 2026-12-17.** Claude Sonnet 5.5, another agent that did not build it, over the
+fixes and the setup message: each finding is resolved, no reference to the removed option is
+left, `WORKFLOW.md` is unchanged and still coherent, links resolve. Nothing must be fixed. Its
+should-fix ("replace it unchanged" could read as "only if unchanged") and its nits were
+applied: the update line says where the local folder is named; a yes in the request counts
+if it names the step; "to keep it healthy"; line wraps; this list of changes. Left as is: the
+setup message does not say to write "task files are committed" in `AGENTS.md`, since step 5
+already writes the user's answers; and "no tool beyond Git" while `WORKFLOW.md` names
+`AGENTS.md`, which is a file, not a tool.
 
 Not checked, and left as they are: going up or down a level of autonomy has never been
 tried, and no project has been updated to a new version yet.
