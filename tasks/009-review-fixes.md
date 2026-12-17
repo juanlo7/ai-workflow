@@ -1,6 +1,6 @@
 # Fix what the review of 007 and 008 found
 
-Status: building
+Status: checking
 
 ## Intent
 
@@ -66,3 +66,14 @@ The review that found these points: a Claude Sonnet 5.5 agent with no previous c
 checked and found fine: no provider, model or tool named in `workflow/`, links resolve,
 the two rows of `goals.md` match the evidence, nothing conflicts with the philosophy, and
 every rule traces to evidence in 007 or 008.
+
+**Changes.** `WORKFLOW.md`, "Working with other agents": the arrangement paragraph is split
+in two, what the file can say and how to follow it, then accounts, sharing and suggesting
+changes; only the user's request changes it for a task, and not an exclusion without asking;
+a role the file says nothing about comes before what to do when it cannot be followed; if
+the arrangement is only the user's, all of it goes where only the user's agents read it.
+README: "How it works" says accounts go in a file only the user's agents read when others
+share the project; step 3 says "confirm them" and asks whether the arrangement is for the
+others too; step 5 writes the accounts, and the arrangement if it is only the user's, as
+`local-files.md` describes. `local-files.md`: a project that commits the rest can use it for
+one local file only. Task 008: status "done".

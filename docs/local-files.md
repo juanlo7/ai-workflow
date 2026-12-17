@@ -4,6 +4,10 @@ For projects where the workflow's files cannot be committed. They live in a fold
 user's machine, and each checkout has at most a link that Git ignores. Nothing here is
 committed or changes a committed file.
 
+A project that commits the rest can use this for one local file only, with the user's
+accounts and the arrangement if it is only the user's. Then the folder holds only
+`project.md`, and the committed `AGENTS.md` stays the project's file.
+
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.
 

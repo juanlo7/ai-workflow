@@ -1,6 +1,6 @@
 # Spread agents across accounts and providers
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
