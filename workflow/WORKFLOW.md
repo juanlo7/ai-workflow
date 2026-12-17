@@ -67,7 +67,7 @@ If one is missing or does not work, say so and propose adding it as a task, size
 project and to its level: a small project may need only a few tests and one command. It
 changes the project, so it needs the user's yes. Recommend the autonomous level only when
 the project has what it needs, and point to the command, the way to see it working and
-those checks as part of the evidence.
+the checks that run without an agent as part of the evidence.
 
 ## Autonomy
 
