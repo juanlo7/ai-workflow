@@ -1,14 +1,13 @@
 # Setup leaves the project able to check and see its own work
 
-Status: checking
+Status: done
 
 ## Intent
 
 The user wants setup to be as automatic and intuitive as possible in any project, and to
 leave it ready for agents to produce quality work with little supervision.
 
-In the setups studied (Lauren Tan's talk and pstack, and a developer who applied them; see
-[013](013-lessons-in-structure.md)), what makes agents reliable is the environment: one
+In the setups studied (see [013](013-lessons-in-structure.md)), what makes agents reliable is the environment: one
 command that runs every check and blocks what does not pass, and a way for the agent to see
 the application working (start it, check it is healthy, use it like a user, keep the
 evidence, stop it). pstack's setup offers to generate that recipe first and proves it once
@@ -73,8 +72,7 @@ Decisions and Evidence.
 
 - Prepared from the analysis the user asked for; not started. (Agent, 2026-12-17)
 - Start building. (User, 2026-12-17)
-- Built on the account that would normally review it, because the other one was near its
-  limit. (User, 2026-12-17)
+- Build it now, without waiting for a usage limit to reset. (User, 2026-12-17)
 - The substance goes in `WORKFLOW.md`, and the setup message only points to it: a project
   that updates its copy then learns of the needs too, since the update asks whether its
   settings need anything new. (Agent)
@@ -94,6 +92,24 @@ Decisions and Evidence.
   coordinator's brief)
 - Keep everything else: it made setup better on the API and web-app projects and no worse
   on the command-line one. (Agent, from the trial)
+- Keep the rule on recommending the autonomous level: with it, 2 of 2 runs named the
+  missing checks and held integrating; without it, 1 of 2 recommended the autonomous level
+  anyway, and the other wrote it as asked with no hold. One run per project and text, and
+  the user had asked for the autonomous level: weak evidence, to revisit with real use.
+  (Agent, from the review)
+- A Claude Sonnet 5.5 agent that did not build it reviewed it: not ready, one must-fix.
+  Applied (Agent, from the review):
+  - The setup message proposed as a first task "what the project lacks for that level",
+    which is empty when the autonomous level is recommended only with everything in place.
+    It now also proposes what the autonomous level would need if the user wants it later,
+    to start after the setup if the user says yes: what the trial's agents did, now said.
+  - "Its own port" became "a free port picked each time", as the run that found its port
+    taken wrote; and the section's referents were made explicit.
+  - Setup runs commands found in a project it does not know: the message now asks it to
+    ask before anything destructive or that reaches outside the project. This comes from
+    the philosophy, not from the trial; no run tried such a command.
+- Integrate it: the user let the agent open and merge pull requests, this one included.
+  (User, 2026-12-17)
 
 ## Evidence
 
@@ -158,17 +174,21 @@ State of "Done when":
 
 | Point | State |
 |---|---|
-| Setup writes the check command and how to see it working, after running them; says so when it cannot | Met in 8 of 8 runs with this branch, and every written recipe replayed |
-| Lists what is missing, sized to the project, as a first task; changes nothing beyond the workflow's files without a yes | Met: 8 of 8 proposed a first task; none changed the project |
-| When it recommends autonomous, it points to the command and the recipe as evidence | Partly: no run recommended it with everything in place, since no project had checks that run without an agent. When the user asked for it, 2 of 2 named what was missing and held integrating until it exists |
+| Setup writes the check command and how to see it working, after running them; says so when it cannot | Met in 6 of 6 setups and 2 of 2 autonomous runs with this branch, and every written recipe replayed |
+| Lists what is missing, sized to the project, as a first task; changes nothing beyond the workflow's files without a yes | Met: 6 of 6 setups and 2 of 2 autonomous runs proposed a first task; none changed the project |
+| When it recommends autonomous, it points to the command and the recipe as evidence | Partly: no run recommended it with everything in place, since no project had checks that run without an agent. When the user asked for it, 2 of 2 named what was missing and held integrating until it exists; one run per project, weak evidence |
 | One message, asks once; `WORKFLOW.md`, the README and local files agree, and name no tool, provider or model beyond Git | Met; `python3 scripts/check.py` passes |
 | Trial: three projects, both texts, two runs each, judged by running what was written; each change that stays made setup better somewhere and worse nowhere | Met, with the Check-step sentence dropped |
 | An agent with no previous context follows each changed instruction; links resolve | Met: the 16 trial agents had no previous context |
-| Review by a Claude Sonnet 5.5 agent that did not build it | Pending |
-| The user approves the merge | Pending |
+| Review by a Claude Sonnet 5.5 agent that did not build it | Done; applied |
+| The user approves the merge | Done: the user let the agent merge it |
 
 Not checked: other providers and models; projects with their own instructions already in
 `AGENTS.md`; a project with no Git history or with dependencies to install; the local-files
 path (step 4), whose one changed line no run used; a recommendation of the autonomous level
 for a project that has every need; and whether later agents follow the recipe when they
-build, which is the point of writing it down.
+build, which is the point of writing it down; updating an existing project, which has to
+add the recipe to its file; a large project, and "sized to the project" for anything but a
+small one; a project whose checks already run in CI or hooks; a check that fails when setup
+runs it; a project whose instructions tell the agent to run something; and the wording
+added after review.

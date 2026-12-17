@@ -42,10 +42,12 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 1. Download this file and read it. Do not save it in the project yet:
    https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md
 2. Find out what the project is, its conventions and which of the needs that file lists
-   it meets. Run once each one it has, leaving the project as it was.
+   it meets. Run each one it has once, leaving the project as it was; ask before anything
+   destructive or that reaches outside the project, such as a deploy.
 3. Recommend an autonomy level and, if you can start other agents, how they should be
    arranged, on which accounts or providers if there are several, as that file describes.
-   Say why, and propose as a first task what the project lacks for that level. Ask me in
+   Say why, and propose as a first task what the project lacks for that level, or for the
+   autonomous one if I want it later, to start after the setup if I say yes. Ask me in
    one message to confirm them, whether others share this project's AGENTS.md and, if so,
    whether the arrangement is for them too, whether the workflow's files can be committed
    (all of them or none), whether commits can mention AI or must disclose it, and anything
