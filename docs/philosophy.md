@@ -26,7 +26,7 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
 - **Guarantees before instructions.** A written rule is the weakest guarantee: nothing
   fails when an agent skips it. A rule that matters is enforced by the project, through
   its design, a check or a test; written instructions are for judgment. The workflow is
-  mostly text, so its lever is helping projects build these guarantees. It may ship small
+  mostly text; it is meant to help projects build these guarantees, and it may ship small
   scripts for what is deterministic.
 - **Any stage can stop the line.** Rejecting a bad idea early is a good outcome.
 - **Report what happened.** Failures, skipped steps and doubts are stated plainly.
@@ -63,11 +63,10 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
   autonomy level and how its agents are arranged.
 - **New or existing.** It can start a project or join one already under way,
   respecting its conventions.
-- **Needs are required, products are options.** The workflow names the capabilities each
-  autonomy level needs, such as checks that run without an agent, and no product beyond
-  Git. A project meets them with what it has. If one is missing, setup recommends a way
-  and adds it only with the user's yes. Products that were tried may be listed outside
-  the core, as options.
+- **Needs, not products.** The workflow is meant to name the capabilities each autonomy
+  level needs, such as checks that run without an agent, and no product beyond Git. A
+  project meets them with what it has. If one is missing, setup recommends a way and adds
+  it only with the user's yes. Tried products are options, never requirements.
 - **Setup is quick.** The agent works out what it can from the project and asks only
   for the rest.
 - **Leaves no unwanted trace.** The workflow can run without adding any file to the

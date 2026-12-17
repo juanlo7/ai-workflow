@@ -1,6 +1,6 @@
 # Guarantees before instructions, and needs before products
 
-Status: checking
+Status: waiting for user
 
 ## Intent
 
@@ -11,7 +11,7 @@ it too narrow. They are written below, before the change, as the
 [goals](../docs/goals.md) ask.
 
 This task writes them down and changes the [philosophy](../docs/philosophy.md) and the
-goals to match. It goes before task 014 (setup builds the environment), whose setup depends
+goals to match. It goes before a planned task on setup (014), whose setup depends
 on what the philosophy allows. It does not change [WORKFLOW.md](../workflow/WORKFLOW.md) or
 the README's setup message: what they will need is listed at the end.
 
@@ -21,14 +21,18 @@ the README's setup message: what they will need is listed at the end.
 from the environment, not from rules: each guarantee goes in the cheapest layer that holds
 it (the design, then types, lint, tests and CI, then running the application, then written
 rules), with human review last. A written rule is the weakest layer, because nothing fails
-when an agent skips or bends it. Our own trials agree:
+when an agent skips or bends it. Our own trials agree, though text is weak, not useless:
 
-- In [004](004-cost-and-quality.md), none of three new rules changed what agents did, and
-  in [012](012-seen-failures.md) four of six sentences changed nothing.
-- In 012's case 2, a check failed and an exception was the quick way through: 4 of 4 agents
-  added the exception, with the current text and with a draft that asked them to report it.
-  The draft only made them call it a decision. The rule the check stood for was loosened
-  every time, and nothing failed.
+- In [004](004-cost-and-quality.md) none of three new rules changed what agents did, and in
+  [012](012-seen-failures.md) four of six points were dropped for the same reason. Mostly,
+  agents already did what the rules asked. 004 left untested whether less capable models
+  need them.
+- Two of 012's sentences did change behaviour (ports, and where evidence is kept) and stay
+  as text.
+- 012's case 2 is the one where text could not help: a check failed and an exception was
+  the quick way through. 4 of 4 agents added the exception, with the current text and with
+  a draft that asked them to report it; the draft only made them call it a decision. The
+  rule the check stood for was loosened every time, and nothing failed.
 - The workflow says so of itself: the README calls it "instructions, not a technical lock",
   and when this task started, the only rule of this repository enforced by something other
   than text was keeping `private/` out of Git, by `.gitignore`.
@@ -43,9 +47,11 @@ only use what is already there:
 
 - The autonomous level integrates "once checks pass". For an agent to integrate alone, the
   checks must run without depending on that agent, as a hook or CI does. Nothing says so.
-- Each agent improvises how to run and look at the application. In
-  [005](005-coordinator.md) and 012 that caused a busy port, a wrong screenshot and evidence
-  left in temporary folders.
+- Each agent improvises how to run and look at the application, and nothing makes it keep
+  what it saw. In [005](005-coordinator.md) and 012's trial, parallel work collided on a
+  port, a screenshot was taken of the wrong server and evidence was left in temporary
+  folders. A known way to run the application would not have prevented all of them alone,
+  but it is where its own port and its evidence would be settled.
 - Work that starts when the user is not there needs something that starts agents. The goals
   keep it as an open question.
 
@@ -68,7 +74,7 @@ the needs and letting setup fill them, with the user's yes.
   or is updated.
 - The change says what we learned that makes the old wording too narrow.
 - Nothing contradicts `WORKFLOW.md` as it is on `main`; what `WORKFLOW.md` must change is
-  left to 013, 014 and later tasks, and listed here.
+  left to later tasks, and listed here.
 - A Claude Sonnet 5.5 agent that did not build it reviews it before the pull request.
 - The user approves the change to the philosophy and the merge.
 
@@ -82,38 +88,27 @@ the needs and letting setup fill them, with the user's yes.
 
 ## The change
 
-In [philosophy.md](../docs/philosophy.md):
-
-- **Guarantees before instructions,** new, in "Trust comes from evidence", after "Done
-  means verified": it is about where proof comes from. It takes in the old "when a step is
-  deterministic, a script does it", which leaves "Few skills, and generic ones".
-- **Needs are required, products are options** replaces "Works with what is available". It
-  keeps "no product beyond Git" and drops "a project uses the others it has".
-
-In [goals.md](../docs/goals.md), two new bets, "Core contents" and "Needs", which say that
-neither `WORKFLOW.md` nor setup does this yet; and "First environments" now says those are
-options that were tried, never required.
-
-The README is unchanged: "a short set of instructions, not an application" still holds with
-small scripts that may come, and it already lists the tried environments only under
-"Current state".
+[philosophy.md](../docs/philosophy.md): "Guarantees before instructions", new, takes in "a
+script does it"; "Needs, not products" replaces "Works with what is available".
+[goals.md](../docs/goals.md): bets "Core contents" and "Needs", and "First environments"
+says those are options. The README is unchanged.
 
 ## What later tasks will need
 
 Nothing here changes what agents in projects read. For that:
 
-- **013, `WORKFLOW.md`:** the lasting fix at the highest level that works (design, then a
+- **Lasting fixes (planned as 013), `WORKFLOW.md`:** the lasting fix at the highest level that works (design, then a
   check, then a test, and a line of text only for judgment) is this principle applied in a
   project. It needs no other change to the philosophy.
-- **014, setup message and `WORKFLOW.md`:** setup finds out which needs the project meets,
+- **Setup (planned as 014), setup message and `WORKFLOW.md`:** setup finds out which needs the project meets,
   writes down how to check a change and how to run and look at the application, and
   recommends a way for what is missing, sized to the project and to the autonomy level it
   recommends. It adds nothing to the project beyond the workflow's own files without the
   user's yes. The setup message names needs, never products.
-- **Integrating alone (015, or whichever task changes the Autonomy section):** say that the
+- **Integrating alone (planned as 015, or whichever task changes the Autonomy section):** say that the
   autonomous level integrates once checks that run without depending on the building agent
   pass, as a need, naming no product.
-- **Unattended work (017):** something that starts agents when the user is not there is a
+- **Unattended work (planned as 017):** something that starts agents when the user is not there is a
   need; how is the project's choice.
 - **If the core ever ships a script:** the setup message (step 1 downloads one file, step 5
   saves it), the README's update paragraph and [local files](../docs/local-files.md) copy
@@ -133,8 +128,10 @@ Nothing here changes what agents in projects read. For that:
 - The philosophy names one example of a need, checks that run without an agent, because it
   is the one the autonomous level already depends on. The candidates go in the goals, which
   change often. (Agent)
-- The philosophy states the principle in the present tense, as the others do; the goals
-  say where we stand. (Agent)
+- The philosophy first stated both principles in the present tense; after the review, as
+  an aim ("is meant to"), because `WORKFLOW.md` does neither yet. (Agent, after the review)
+- "Needs are required" became "Needs, not products": nothing made a need required. (Agent,
+  after the review)
 
 ## Evidence
 
@@ -157,5 +154,13 @@ Nothing here changes what agents in projects read. For that:
 - Links in the changed files resolve.
 - No trial, as planned. Cost: this thread only, well under the 3 USD limit.
 
-Not checked yet: the review by a Claude Sonnet 5.5 agent that did not build it, and the
-user's approval of the philosophy change.
+**Review, 2026-12-17.** A Claude Sonnet 5.5 agent that did not build it checked the change
+against "Done when", the sources and the rest of the documents. No must-fix. Fixed from it:
+what we learned overstated the trials (four of six *points*, and two sentences that did
+work); the principles stated as true what `WORKFLOW.md` does not do yet, now an aim; the
+title said "required" without saying what that means; the goals did not say that nothing
+helps projects build guarantees yet, nor that approvals stay text; the bets did not link
+this task or the open question; later tasks named as if they existed; "The change" repeated
+the diff; two lines could be shorter. Kept: the links to the two public sources.
+
+Not checked: the user's approval of the philosophy change.
