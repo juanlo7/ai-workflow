@@ -1,0 +1,47 @@
+name: Check
+
+# On a pull request, before it is merged. On a push to main, after the fact: what a pull
+# request did not show is caught there but not prevented, such as a squash or merge commit
+# GitHub writes, the merged result if main moved, or a direct push.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Personal patterns are never in the repository. If the PERSONAL_PATTERNS secret
+      # holds them, one per line, each commit checked is matched against them.
+      - name: Personal patterns from the secret, if any
+        env:
+          PATTERNS: ${{ secrets.PERSONAL_PATTERNS }}
+        run: |
+          if [ -n "$PATTERNS" ]; then
+            printf '%s\n' "$PATTERNS" > "$RUNNER_TEMP/personal-patterns"
+            echo "REPO_CHECK_PERSONAL=$RUNNER_TEMP/personal-patterns" >> "$GITHUB_ENV"
+          fi
+      - name: scripts/check.py
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            range="$BASE_SHA..$HEAD_SHA"
+          elif [ -z "${BEFORE//0/}" ]; then
+            range="$AFTER"  # a new branch: every commit it has
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          python3 scripts/check.py --commits "$range"

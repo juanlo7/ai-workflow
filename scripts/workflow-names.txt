@@ -1,0 +1,37 @@
+# Words that workflow/ must not contain: it names no provider, tool, model or this
+# repository, so that any project can use it as it is. One per line, in any case, unless
+# a letter is next to it, or a digit before it: "GPT-5", "GPT4" and "Claude-based" count,
+# "ChatGPT" needs its own line. Add a name when a review finds one or a new tool is used.
+
+# This repository
+ai-workflow
+
+# Providers and their models
+Anthropic
+Claude
+Opus
+Sonnet
+Haiku
+Fable
+OpenAI
+GPT
+ChatGPT
+Codex
+Google
+Gemini
+Mistral
+Llama
+DeepSeek
+
+# Tools and environments
+T3
+Cursor
+Copilot
+Windsurf
+Aider
+VS Code
+VSCode
+JetBrains
+GitHub
+GitLab
+Bitbucket
