@@ -1,6 +1,6 @@
 # Fix what the review of 007 and 008 found
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
