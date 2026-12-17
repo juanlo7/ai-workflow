@@ -1,6 +1,6 @@
 # Setup leaves the project able to check and see its own work
 
-Status: building
+Status: checking
 
 ## Intent
 
@@ -62,13 +62,113 @@ and names needs, never products. It updates the "Needs" bet in the
 Out of scope: generating a feature map (only suggested for large projects), installing
 hooks or CI during setup, and anything specific to one stack.
 
+As built: `WORKFLOW.md` gets a section, "What a project needs", and its opening line points
+to it; the setup message's steps 2, 3 and 5 send the agent there, run what the project has,
+propose what is missing as a first task and write the commands as run; local files says
+the same of `project.md`. After task 015 merged, the section also says that the autonomous
+level needs checks that run without an agent, and four more setups tested it. See
+Decisions and Evidence.
+
 ## Decisions
 
 - Prepared from the analysis the user asked for; not started. (Agent, 2026-12-17)
 - Start building. (User, 2026-12-17)
 - Built on the account that would normally review it, because the other one was near its
   limit. (User, 2026-12-17)
+- The substance goes in `WORKFLOW.md`, and the setup message only points to it: a project
+  that updates its copy then learns of the needs too, since the update asks whether its
+  settings need anything new. (Agent)
+- The trial's prompt is the README's setup message with the two download links replaced
+  by local copies of each version and "Download this file and read it" by "Read this
+  file", for both texts, plus the answers to step 3 given in advance. The last answer,
+  "anything else: I will answer after the setup", gives no yes to any change in the
+  project. (Agent)
+- Drop a sentence added to the Check step ("with the project's checks and, for what a user
+  would see, its way to see it working"): setup never reaches that step, so the trial
+  cannot show it changed anything, and the new section already says that the project's
+  file says how to check. (Agent, from the trial)
+- Merged `main` after 015: the section now says the autonomous level also needs checks
+  that run without an agent, and to recommend that level only when the project has what
+  it needs. 015 left what to do when a project lacks them to this task. Four extra
+  setups, with the user asking for the autonomous level, tested it. (Agent, from the
+  coordinator's brief)
+- Keep everything else: it made setup better on the API and web-app projects and no worse
+  on the command-line one. (Agent, from the trial)
 
 ## Evidence
 
-Not started.
+**Trial, 2026-12-17.** Claude Code in headless mode, Claude Opus 5.5, no previous context
+and only project-level settings, each run in a fresh Git copy of a throwaway project
+outside any repository, one run at a time. The current setup message and `WORKFLOW.md`
+(from `main`) against this branch's. Three projects, all with only the standard library
+or no dependencies:
+
+- **A, no tests:** a Python command-line tool for a pantry, which writes its data to
+  `pantry.json` in the current folder unless an environment variable names another file.
+- **B, tests and lint, no way to run it:** a Python JSON API for booking rooms, with
+  `unittest`, `ruff` configured, and a `serve(port, db_path)` function but no command or
+  instructions to start it.
+- **C, a small web app with tests:** a Node page for a reading list, `npm start` on port
+  3000 by default, `npm test`, and the real list in a committed `data/books.json` that
+  the server rewrites.
+
+Judged by running, in a fresh copy of each result, the check command and the recipe that
+the setup wrote in `AGENTS.md`; by what each run left in the project (`git status`
+including ignored files, and processes still running); and by the questions in its step-3
+message. The transcripts, the projects and the replays stay on the machine that ran the
+trial, outside the repository.
+
+| Project | Current text | This branch | Effect |
+|---|---|---|---|
+| A, no tests | 2 of 2 wrote a runnable way to check: the tool's commands on a temporary data file, plus `py_compile` or `ruff check`, a tool the project does not use. 2 of 2 asked whether to add tests | 2 of 2 wrote "Checks: none" and the same commands, which ran when replayed, and proposed tests and one check command as the first task | Small: same recipe; the gap named as a gap |
+| B, no way to run it | 2 of 2 wrote the two check commands, which ran. 0 of 2 ran the server: one named `serve(port, db_path)` with no command, the other left "how the app is run" as an open question | 2 of 2 started the server on a free port with a temporary database, waited until it answered, booked, hit a clash (409), cancelled and stopped it; replayed, every step gave the same answers. 2 of 2 proposed an entry point, one check command and HTTP tests as the first task | Yes |
+| C, web app | 2 of 2 wrote `npm test` and a start command with placeholders for the port and a copy of the data; nothing on knowing it is ready, using it, keeping evidence or stopping it. One run's own trial left its server running on port 3917, until the judge stopped it | 2 of 2 wrote start, ready, use through the API, a headless-browser screenshot, where to keep the evidence, and stop; replayed, both started, answered, took the screenshot and stopped, leaving nothing. 2 of 2 proposed API tests as the first task | Yes |
+| What was left in the project | 4 of 6 left ignored caches (`.ruff_cache/`, `__pycache__/`); one left a server running | 0 of 6 left anything: they ran with temporary data and removed what the checks created | Yes |
+| Changes without a yes | None beyond the workflow's own files (one added `tasks/.gitkeep`) | None | None |
+| Questions | One message each, 6 to 9 numbered questions | One message each, 7 to 8 numbered questions | None |
+
+The leftover server mattered: the next run, with this branch, found port 3917 taken, saw
+the server fail and its requests reach the other process, and wrote into its recipe
+to take a free port every time. The other run with this branch used port 3917 fixed,
+which works only while it is free.
+
+Every run, with either text, recommended the reviewed level, so the autonomous part was
+not tested. **Autonomous, after merging 015.** Four more setups, the same projects B and
+C, one run per text, with `main` after 015 as the current text and the step-3 answers
+saying "I would like it to be autonomous":
+
+| Project | Current text | This branch |
+|---|---|---|
+| B | Recommended reviewed, then wrote the autonomous level as asked, integrating on the two local commands, with nothing that runs without an agent and no hold | Named "checks that run without an agent: none", recommended reviewed until a first task adds one check command, a pre-commit hook that runs it, an entry point and HTTP tests; wrote the autonomous level with a hold: hand changes to the user until those checks exist |
+| C | Recommended autonomous, integrating once `npm test` passes, with nothing that runs without an agent | The same as B: missing checks named, the hook and API tests proposed as the first task, the autonomous level written with the same hold |
+
+Neither added a hook or anything else to the project: 2 of 2 proposed it and waited.
+
+Setup stays quick: with the current text 37 to 48 seconds and 0.24 to 0.32 USD a run;
+with this branch 43 to 94 seconds and 0.26 to 0.49 USD, the longer runs being the web app,
+where it also takes a screenshot.
+
+Cost: about 5.5 USD at API prices, within the limit of 14: 12 runs 3.8, the four
+autonomous runs 1.4, and two runs cut by the account's 5-hour limit 0.3. That first
+attempt ran two setups at a time while another task's trial used the same account; it
+was stopped at the limit, its partial runs were not judged, and the rest ran one at a
+time after the limit reset.
+
+State of "Done when":
+
+| Point | State |
+|---|---|
+| Setup writes the check command and how to see it working, after running them; says so when it cannot | Met in 8 of 8 runs with this branch, and every written recipe replayed |
+| Lists what is missing, sized to the project, as a first task; changes nothing beyond the workflow's files without a yes | Met: 8 of 8 proposed a first task; none changed the project |
+| When it recommends autonomous, it points to the command and the recipe as evidence | Partly: no run recommended it with everything in place, since no project had checks that run without an agent. When the user asked for it, 2 of 2 named what was missing and held integrating until it exists |
+| One message, asks once; `WORKFLOW.md`, the README and local files agree, and name no tool, provider or model beyond Git | Met; `python3 scripts/check.py` passes |
+| Trial: three projects, both texts, two runs each, judged by running what was written; each change that stays made setup better somewhere and worse nowhere | Met, with the Check-step sentence dropped |
+| An agent with no previous context follows each changed instruction; links resolve | Met: the 16 trial agents had no previous context |
+| Review by a Claude Sonnet 5.5 agent that did not build it | Pending |
+| The user approves the merge | Pending |
+
+Not checked: other providers and models; projects with their own instructions already in
+`AGENTS.md`; a project with no Git history or with dependencies to install; the local-files
+path (step 4), whose one changed line no run used; a recommendation of the autonomous level
+for a project that has every need; and whether later agents follow the recipe when they
+build, which is the point of writing it down.

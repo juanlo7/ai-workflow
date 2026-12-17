@@ -26,10 +26,9 @@ Finding a solution does not authorize applying it.
 2. **Build.** Work on a branch. Anything you start, such as a server, gets its own port
    and data: another agent may be working at the same time. Stay inside the intent; note
    other ideas instead of doing them.
-3. **Check.** Get the evidence that each point of "done" is met, with the project's
-   checks and, for what a user would see, its way to see it working. Keep what the user
-   or a reviewer needs to see, such as screenshots, with the task or the change, not only
-   in a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
+3. **Check.** Get the evidence that each point of "done" is met. Keep what the user or a
+   reviewer needs to see, such as screenshots, with the task or the change, not only in
+   a temporary folder. Adding an exception to a check, such as ignoring a rule, skipping
    a test or loosening a limit, is the user's decision: ask, with the reason, unless the
    project's file allows it. For risky or large changes, ask an agent that did not build
    it to review it.
@@ -60,11 +59,13 @@ as it was run once before being written down:
 - **Seeing it work,** if there is something to run: how to start it with its own port and
   data, know it is ready, use it as a user would, keep the evidence and stop it.
 
+The autonomous level also needs those checks to run without an agent, for example before
+every commit or merge, since it integrates once they pass.
+
 If one is missing or does not work, say so and propose adding it as a task, sized to the
-project: a small project may need only a few tests and one command. It changes the
-project, so it needs the user's yes. The more an autonomy level hands over, the more they
-matter: the autonomous level integrates on what they show, so recommend it only when they
-exist, and point to them as part of its evidence.
+project and to its level: a small project may need only a few tests and one command. It
+changes the project, so it needs the user's yes. Recommend the autonomous level only when
+the project has what it needs, and point to it as part of the evidence.
 
 ## Autonomy
 
