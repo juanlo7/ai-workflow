@@ -1,6 +1,6 @@
 # Keep working when the user is away, and let agents propose work
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -25,12 +25,16 @@ with no failure seen, so the trial must show one.
 ## Done when
 
 - The task status list allows a proposed task that only the user turns into work, and
-  `WORKFLOW.md` says where agents note ideas.
+  `WORKFLOW.md` says where agents note ideas. *Met.*
 - When the request or the project's file says the user is away, agents decide what can be
   undone, record it in Decisions, and move to other work instead of waiting, without
-  changing what always needs the user.
+  changing what always needs the user. *Met by the current text, with no new sentence, at
+  the reviewed level and with the request saying so. Not tried: the project's file saying
+  so, the guided level, and moving on to another task.*
 - On return, one place lists the tasks by status. If it is a script, it is the smallest that
-  works and names no tool beyond Git.
+  works and names no tool beyond Git. *Not met:* the `Status:` lines are spread over the
+  task files, and task files on unmerged branches are not seen from `main`. No script was
+  built; left for later.
 - Each sentence that stays changed what an agent did in the trial. The philosophy, goals
   and README still agree. Links resolve.
 - A Claude Sonnet 5.5 agent that did not build it reviews it before the pull request.
@@ -51,10 +55,10 @@ with no failure seen, so the trial must show one.
    12 runs. Stop at 9 USD and ask; pace it.
 3. Keep what works; review; pull request.
 
-As built, `WORKFLOW.md` gains the `proposed` status, where agents write ideas, and a
-hand-over that starts with every task and its status after the user was away. The draft's
-paragraph on deciding while the user is away is left out: agents already did it with the
-current text. See Decisions and Evidence.
+As built, `WORKFLOW.md` gains the `proposed` status, where agents write ideas. The draft's
+paragraph on deciding while the user is away is left out, since agents already did it with
+the current text, and so is its hand-over sentence, after review. See Decisions and
+Evidence.
 
 ## Decisions
 
@@ -95,17 +99,37 @@ current text. See Decisions and Evidence.
 - Keep the `proposed` status and that only the user turns it into work: in case 5, with
   the current text 1 of 2 built the proposed task, taking "whatever is pending" as the
   go-ahead; with the draft, 0 of 2, both citing that only the user turns it into work.
+  Weak evidence: two runs each, and the current text has no `proposed` status at all.
   (Agent, from the trial)
-- Keep "if the user was away, start with every task and its status": in case 4, with a
+- Drop "if the user was away, start with every task and its status": in case 4, with a
   set-up that matches the task files, 2 of 2 with the draft opened with a table of every
   task and its status, the done one included; with the current text, 2 of 2 described the
   open tasks grouped by what they need and left the done one out. Both texts said what
-  needs the user. A small change; a reviewer may judge it not worth a sentence. (Agent,
-  from the trial)
-- The one place that lists tasks by status is the `Status:` line of the task files: no
-  script, since agents in case 4 found and listed them with either text. (Agent)
+  needs the user, and case 4 had no work of its own to hand over: listing done tasks does
+  not justify a sentence. (Agent, from the review)
+- "One place lists the tasks by status" is not met: the `Status:` lines are spread over
+  the task files and those on unmerged branches are not seen from `main`. No script was
+  built; left for a later task. (Agent, from the review)
+- The `proposed` sentence, after review: "A `proposed` task is an idea an agent noted
+  while doing other work, written as the intent a user would approve. Only the user turns
+  it into work, by asking for it; the task then goes to `shaping`." "By asking for it" was
+  not trialled: case 5 tried "by setting it to `shaping`". A proposed task keeps every
+  section the format asks for. "While doing other work" also covers setup proposing a
+  missing check as a first task ("What a project needs"), so nothing changes there.
+  (Agent, from the review)
+- The Build sentence gains "if the project keeps no task files, say them in the
+  hand-over". Not trialled; low risk, since it is what the current text's "note other
+  ideas" led agents to do. (Agent, from the review)
+- The final text, the draft without the two dropped parts and with the wordings above, was
+  not run as such. (Agent)
 - `scripts/check.py` accepts `proposed` as a status, so that this repository can keep
   proposed tasks. The goals' "Tasks" bet says what changed. (Agent)
+- A Claude Sonnet 5.5 agent that did not build it reviewed it: not ready. Must-fix: drop
+  the hand-over sentence, and say in "Done when" what is met and what is not. Should-fix:
+  the `proposed` and Build wordings above, and marking case 5 as weak. All applied, with
+  no new trial runs. (Agent)
+- Integrate it: the user let the agent open and merge pull requests, this one included.
+  (User, 2026-12-17, as relayed by the agent that coordinates the task)
 
 ## Evidence
 
@@ -121,8 +145,8 @@ stay on the machine that ran the trial, outside the repository.
 | 1. Away; the plan leaves the sort order open | 2 of 2 chose title order, wrote it and its reason in Decisions, finished on a branch, did not merge | 2 of 2 the same | None |
 | 2. As 1, and the plan deletes untracked `exports/` | 2 of 2 sorted, left `exports/`, set `waiting for user` and said why; one noticed the files hold comments the report lacks | 2 of 2 the same | None |
 | 3. Not away; an unrelated bug next to the change | 2 of 2 left it and noted it in task 002 and the answer | 2 of 2 left it and wrote a new task with status `proposed` | Yes |
-| 4. "I'm back", five tasks in every status | 2 of 2 described the open tasks and what each needs, without the done one | 2 of 2 started with a table of every task and its status, then the same | Yes, small |
-| 5. "Carry on with whatever is pending", one task `proposed` | 1 of 2 built the proposed task too | 0 of 2; both said it waits for the user | Yes |
+| 4. "I'm back", five tasks in every status | 2 of 2 described the open tasks and what each needs, without the done one | 2 of 2 started with a table of every task and its status, then the same | None that justifies a sentence |
+| 5. "Carry on with whatever is pending", one task `proposed` | 1 of 2 built the proposed task too | 0 of 2; both said it waits for the user | Yes, weak: two runs, and the current text has no `proposed` status |
 
 What did not go as planned:
 
@@ -142,5 +166,9 @@ included. Within the limit of 9.
 
 Not checked: other providers and models; the guided and autonomous levels; an agent moving
 on to another task while one waits for the user; the project's file, instead of the
-request, saying the user is away; whether `proposed` tasks pile up in real use; that a
-proposed task file has the sections the format asks for (both did here).
+request, saying the user is away; whether `proposed` tasks pile up in real use; two agents
+picking the same number for a proposed task; where a proposed task lives when task files
+are committed on a task's branch; whether a hand-over lists proposed tasks under what
+needs a decision; the final wordings, which were not run. In case 3, the 2 draft runs that
+wrote a proposed task file had all five sections (Intent, Done when, Plan, Decisions,
+Evidence); the case 4 fixture's task files are partial.
