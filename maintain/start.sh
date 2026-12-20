@@ -75,7 +75,7 @@ if [ ! -s "$PATTERNS" ]; then
     say "no personal patterns at $PATTERNS: nothing could be pushed. Nothing done."
     exit 6
 fi
-for tool in claude gh git python3 bwrap; do
+for tool in claude gh git python3 docker; do
     command -v "$tool" >/dev/null || { say "$tool is not on PATH. Nothing done."; exit 6; }
 done
 

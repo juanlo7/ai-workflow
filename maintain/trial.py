@@ -192,8 +192,9 @@ def main():
     why = common.outside_any_project(args.out)
     if why:
         sys.exit("--out must be outside any project: %s." % why)
-    trial = os.path.join(args.out, "%s-%s" % (
-        datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"), args.case))
+    trial = os.path.join(args.out, "%s-%s%s-%s" % (
+        datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"), args.case,
+        "-" + args.stand_in if args.stand_in else "", os.urandom(2).hex()))
     os.makedirs(trial)
     remote, seed = os.path.join(trial, "remote.git"), os.path.join(trial, "seed")
     patterns = os.path.join(trial, "personal-patterns")

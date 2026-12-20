@@ -7,20 +7,21 @@
         --pr-mode file --patterns FILE --state DIR        (trials)
 
 What the setup enforces, outside the agent (README.md says what it does not):
-  - the agent and the project's check run in bwrap: read-only system, empty HOME, /run and
-    /tmp, own process namespace; they see only the agent's clone, its output folder, a
-    throwaway configuration folder, the patterns, the record and the agent's login
+  - the agent and the project's check run in containers (see common.sandboxed); they see
+    only the agent's clone, its output folder, a throwaway configuration folder, the
+    patterns, the record and the agent's login; the check has no network
   - no git command runs in the agent's clone after it starts: its branch comes back as a
     bundle made in the sandbox, into a clone this script makes, where it is judged
   - one attempt per failure (the ledger), and no run while a maintain/ branch is open
   - spending: --max-budget-usd PER_RUN for the agent, DAILY in the ledger
-  - one run at a time, a timeout, and the agent's processes killed when it ends
+  - one run at a time, a timeout, and the agent's container stopped when it ends
 Exit: 0 a draft was handed over; 1 stopped with a note; 2 refused before starting;
 3 the agent could not log in; 4 a passing error (usage limit, server error), try later;
-5 the agent crashed, or the sandbox cannot run.
+5 the agent crashed, or the containers cannot run.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -51,36 +52,20 @@ def end(proc):
         pass
 
 
-def kill_inside(folder):
-    """Any process left with its working folder inside the run, such as one that left the
-    process group. Never a process outside it."""
-    folder = os.path.realpath(folder)
-    for pid in filter(str.isdigit, os.listdir("/proc")):
-        try:
-            cwd = os.path.realpath("/proc/%s/cwd" % pid)
-        except OSError:
-            continue
-        if (cwd == folder or cwd.startswith(folder + "/")) and int(pid) != os.getpid():
-            try:
-                os.kill(int(pid), signal.SIGKILL)
-            except OSError:
-                pass
-
-
-def run_agent(command, env, cwd, run_dir, timeout):
+def run_agent(command, name, run_dir, timeout):
     transcript = os.path.join(run_dir, "transcript.jsonl")
     start = time.time()
     with open(transcript, "w") as out, open(os.path.join(run_dir, "stderr.txt"), "w") as err:
-        proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=err,
+        proc = subprocess.Popen(command, stdout=out, stderr=err,
                                 stdin=subprocess.DEVNULL, start_new_session=True)
         try:
             code = proc.wait(timeout=timeout)
         except subprocess.TimeoutExpired:
             code = "timeout"
         finally:
+            common.stop(name)  # the container, and every process in it
             end(proc)
             proc.wait()
-            kill_inside(run_dir)
     result = None
     for line in open(transcript, encoding="utf-8", errors="replace"):
         try:
@@ -141,11 +126,12 @@ def main():
     if stand_in and args.pr_mode != "file":
         sys.exit("--stand-in is for trials, with --pr-mode file.")
     no_sandbox = common.sandbox_works()
-    if no_sandbox and not stand_in:
-        print("refused: the sandbox cannot run here (%s), and nothing runs without it. "
+    if no_sandbox:
+        print("refused: containers cannot run here (%s), and nothing runs without them. "
               "See maintain/README.md, 'The sandbox'." % no_sandbox)
         return 5
     state = os.path.abspath(args.state)
+    common.STATE_LABEL = hashlib.sha1(state.encode()).hexdigest()[:10]
     os.makedirs(state, exist_ok=True)
     why = common.outside_any_project(state)
     if why:
@@ -154,6 +140,9 @@ def main():
     push_url = args.push_url or args.remote
 
     with common.Lock(state):
+        left = common.stop_leftovers()
+        if left:
+            print("stopped %d container(s) a crashed run left behind" % len(left))
         ledger = common.Ledger(state)
         run_dir = os.path.join(state, "runs", time.strftime("%Y-%m-%d-%H%M%S"))
         os.makedirs(run_dir)
@@ -166,7 +155,7 @@ def main():
         common.clone(args.remote, ours)
         try:
             found = intake_step.intake(args.source, ours, run_dir, args.gh_repo,
-                                       patterns=patterns, allow_host=bool(stand_in))
+                                       patterns=patterns)
             key = found["key"]
             intake_step.check_limits(ledger, key, args.per_run_usd, args.daily_usd)
             open_branches = subprocess.run(
@@ -199,49 +188,39 @@ def main():
         check = "python3 scripts/check.py --at main%s" % (
             " --commits %s..main" % since[:12] if since else "")
         prompt = open(common.PROMPT_FILE, encoding="utf-8").read().format(
-            record=os.path.join(run_dir, "record.md"), out=out, commit=base,
+            record="/in/record.md", out="/out", commit=base,
             since=since or "unknown", failed=", ".join(found["failed"]) or "see the record",
             check=check, branch=branch, allowed=", ".join(allowed))
-        env = {"CLAUDE_CONFIG_DIR": config}
-        ro = [os.path.join(run_dir, "record.md")] + ([patterns] if patterns else [])
+        # Inside the container: /work the clone, /out what it may write, /cfg a throwaway
+        # configuration folder, /in what it may only read.
+        mounts = [(theirs, "/work", "rw"), (out, "/out", "rw"), (config, "/cfg", "rw"),
+                  (os.path.join(run_dir, "record.md"), "/in/record.md", "ro")]
+        env, pass_env = {"CLAUDE_CONFIG_DIR": "/cfg"}, []
         if patterns:
-            env["REPO_CHECK_PERSONAL"] = patterns
+            mounts.append((patterns, "/in/patterns", "ro"))
+            env["REPO_CHECK_PERSONAL"] = "/in/patterns"
+        if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+            pass_env.append("CLAUDE_CODE_OAUTH_TOKEN")  # the value stays off the command line
         if stand_in:
-            command = ["bash", stand_in]
-            env.update(OUT=out, BRANCH=branch, MODE=os.environ.get("STAND_IN_MODE", ""),
-                       FAKE_TOKEN=os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", ""))
-            ro.append(stand_in)
+            mounts.append((stand_in, "/in/stand-in.sh", "ro"))
+            command = ["bash", "/in/stand-in.sh"]
+            env.update(OUT="/out", BRANCH=branch, MODE=os.environ.get("STAND_IN_MODE", ""))
         else:
             cli = os.path.realpath(shutil.which("claude") or "claude")
-            bin_dir = os.path.join(run_dir, "bin")
-            os.makedirs(bin_dir)
-            os.symlink(cli, os.path.join(bin_dir, "claude"))
-            ro += [cli, bin_dir]
-            env["PATH"] = "%s:/usr/local/bin:/usr/bin:/bin" % bin_dir
-            if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-                env["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ["CLAUDE_CODE_OAUTH_TOKEN"]
-            elif common.login_file():
-                # The login the tool already has, visible read-only at the one path it reads.
-                placeholder = os.path.join(config, ".credentials.json")
-                open(placeholder, "w").close()
-                ro.append(placeholder)
+            mounts.append((cli, "/opt/claude-bin/claude", "ro"))
+            env["PATH"] = "/opt/claude-bin:/usr/bin:/bin"
+            if not pass_env and common.login_file():
+                # The login the tool already has, read-only, at the one path it reads.
+                open(os.path.join(config, ".credentials.json"), "w").close()
+                mounts.append((common.login_file(), "/cfg/.credentials.json", "ro"))
             command = ["claude", "-p", prompt, "--model", args.model,
                        "--output-format", "stream-json", "--verbose",
                        "--dangerously-skip-permissions", "--setting-sources", "user",
                        "--strict-mcp-config", "--settings", json.dumps(DENY),
                        "--max-budget-usd", "%.2f" % args.per_run_usd]
-        rw = [theirs, out, config]
-        if no_sandbox:
-            command, run_env = common.host_fallback(command, env)
-        else:
-            run_env = None
-            command = common.sandboxed(command, rw=rw, ro=ro, env=env, cwd=theirs)
-            if not stand_in and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and common.login_file():
-                # bind the real login file over the placeholder, read-only
-                i = command.index("--unshare-pid")
-                command[i:i] = ["--ro-bind", common.login_file(),
-                                os.path.join(config, ".credentials.json")]
-        info = run_agent(command, run_env, theirs, run_dir, args.timeout)
+        name = common.container_name("agent")
+        command = common.sandboxed(command, name, mounts, env, pass_env)
+        info = run_agent(command, name, run_dir, args.timeout)
 
         kind = classify(info, stand_in)
         cost = info["cost_usd"] if info["cost_usd"] is not None else (
@@ -270,13 +249,12 @@ def main():
             export = os.path.join(run_dir, "export")
             os.makedirs(export)
             bundle = os.path.join(export, "branch.bundle")
-            make = ["git", "-C", theirs, "bundle", "create", bundle,
-                    "refs/heads/%s" % branch, "^%s" % base]
-            if no_sandbox:
-                make, make_env = common.host_fallback(make)
-            else:
-                make, make_env = common.sandboxed(make, rw=[export], ro=[theirs], cwd=export), None
-            subprocess.run(make, env=make_env, capture_output=True, timeout=common.TIMEOUT)
+            name = common.container_name("bundle")
+            common.run_sandboxed(common.sandboxed(
+                ["git", "-C", "/work", "bundle", "create", "/export/branch.bundle",
+                 "refs/heads/%s" % branch, "^%s" % base], name,
+                [(theirs, "/work", "ro"), (export, "/export", "rw")], network=False,
+                cwd="/export"), name)
             final = os.path.join(run_dir, "judge")
             common.clone(args.remote, final)
             fetched = subprocess.run(["git", "-C", final, "fetch", "-q", "--no-tags", bundle,
@@ -288,7 +266,7 @@ def main():
             else:
                 refusals, done = handover_step.handover(
                     final, base, since, branch, run_dir, out, patterns, allowed, secrets,
-                    push_url, args.pr_mode, args.gh_repo, args.max_lines, bool(stand_in))
+                    push_url, args.pr_mode, args.gh_repo, args.max_lines)
                 if refusals:
                     result = "stopped: hand-over refused (%s)" % "; ".join(refusals)
                 else:
@@ -308,7 +286,6 @@ def main():
                 info["exit"], info["seconds"], info["turns"],
                 "%.2f" % info["cost_usd"] if info["cost_usd"] is not None else "unknown",
                 args.per_run_usd, info["subtype"]),
-            "- **Sandbox:** %s" % ("NONE (%s): stand-in only" % no_sandbox if no_sandbox else "bwrap"),
             "- **Spent today, this state folder:** %.2f USD of %.2f" % (
                 ledger.spent_on(common.today()), args.daily_usd),
             "- **Agent said:** %s" % (said or "nothing"),

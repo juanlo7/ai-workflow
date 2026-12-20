@@ -1,4 +1,4 @@
-"""What the maintain scripts share: places, the ledger, git, the sandbox and the check.
+"""What the maintain scripts share: places, the ledger, git, the container and the check.
 
 Only the Python standard library. See README.md.
 """
@@ -104,60 +104,98 @@ def is_local_path(url):
 
 # ------------------------------------------------------------------ the sandbox
 
+IMAGE = "workflow-maintain-empty:local"
+LABEL = "workflow-maintain.state"
+STATE_LABEL = "trial"  # run.py sets it to a hash of its state folder
 _SANDBOX = None
 
 
+def docker(*args, timeout=60, **kwargs):
+    return subprocess.run(["docker", *args], capture_output=True, text=True, timeout=timeout,
+                          **kwargs)
+
+
 def sandbox_works():
-    """Whether bwrap can make the namespaces it needs here (None if it can, else why)."""
+    """None if containers can run here, else why. Builds the empty image once, locally:
+    nothing is downloaded."""
     global _SANDBOX
     if _SANDBOX is None:
-        if not shutil.which("bwrap"):
-            _SANDBOX = "bwrap is not installed"
-        else:
-            r = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--unshare-pid", "true"],
-                               capture_output=True, text=True)
-            _SANDBOX = "" if r.returncode == 0 else (r.stderr.strip() or "bwrap failed")
+        try:
+            if docker("info", "--format", "{{.ServerVersion}}").returncode != 0:
+                _SANDBOX = "docker is not running, or this user may not use it"
+            elif docker("image", "inspect", IMAGE).returncode != 0:
+                root = scratch()
+                for link, target in (("bin", "usr/bin"), ("lib", "usr/lib"), ("lib64", "usr/lib64")):
+                    os.symlink(target, os.path.join(root, link))
+                for folder in ("etc", "tmp"):
+                    os.makedirs(os.path.join(root, folder))
+                tar = subprocess.run(["tar", "-C", root, "-c", "."], capture_output=True, check=True)
+                remove(root)
+                made = subprocess.run(["docker", "import", "-", IMAGE], input=tar.stdout,
+                                      capture_output=True, timeout=120)
+                _SANDBOX = "" if made.returncode == 0 else made.stderr.decode().strip()
+            else:
+                _SANDBOX = ""
+        except (OSError, subprocess.SubprocessError) as error:
+            _SANDBOX = "docker cannot run: %s" % error
     return _SANDBOX or None
 
 
-def sandboxed(command, rw=(), ro=(), env=None, cwd=None):
-    """command inside bwrap: read-only system, empty HOME, /run and /tmp, its own process
-    namespace, ended with its parent. Only the paths in rw and ro are visible, at the same
-    place as outside. The network stays open."""
-    home = "/home/agent"
-    args = ["bwrap", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc"]
-    for link in ("bin", "lib", "lib64", "sbin"):
-        if os.path.islink("/" + link):
-            args += ["--symlink", os.readlink("/" + link), "/" + link]
-    args += ["--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--tmpfs", "/run",
-             "--tmpfs", "/home", "--dir", home]
-    if os.path.isdir("/run/systemd/resolve"):  # where /etc/resolv.conf points on this system
-        args += ["--ro-bind", "/run/systemd/resolve", "/run/systemd/resolve"]
-    for path in ro:
-        args += ["--ro-bind", path, path]
-    for path in rw:
-        args += ["--bind", path, path]
-    args += ["--unshare-pid", "--unshare-ipc", "--unshare-uts", "--die-with-parent",
-             "--new-session", "--clearenv"]
-    base = {"HOME": home, "PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8",
+def container_name(role):
+    return "workflow-maintain-%s-%s-%s" % (STATE_LABEL, role, os.urandom(4).hex())
+
+
+def sandboxed(command, name, mounts=(), env=None, pass_env=(), network=True, cwd="/work"):
+    """The docker command that runs command in a container: an empty image with the host's
+    /usr read-only, a read-only root, no capabilities, no new privileges, the user's uid,
+    limits on processes, memory and CPU, an empty HOME and /tmp. It sees only mounts, a list
+    of (host path, container path, "ro" or "rw"). pass_env names variables whose values the
+    docker client takes from its own environment, so they never appear on a command line.
+    network=False gives it none; otherwise the network stays open."""
+    uid, gid = os.getuid(), os.getgid()
+    args = ["docker", "run", "--rm", "--pull", "never", "--init", "--name", name,
+            "--label", "%s=%s" % (LABEL, STATE_LABEL), "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges", "--read-only", "--pids-limit", "256",
+            "--memory", "4g", "--cpus", "2", "-u", "%d:%d" % (uid, gid),
+            "--tmpfs", "/tmp:mode=1777", "--tmpfs", "/sandbox:uid=%d,mode=700" % uid,
+            "-v", "/usr:/usr:ro", "-v", "/etc/ssl:/etc/ssl:ro",
+            "-v", "/etc/alternatives:/etc/alternatives:ro"]
+    if not network:
+        args += ["--network", "none"]
+    for source, target, mode in mounts:
+        args += ["-v", "%s:%s:%s" % (source, target, mode)]
+    base = {"HOME": "/sandbox", "PATH": "/usr/bin:/bin", "LANG": "C.UTF-8",
             "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
             "GIT_NO_REPLACE_OBJECTS": "1"}
     base.update(env or {})
     for key, value in base.items():
-        args += ["--setenv", key, value]
-    if cwd:
-        args += ["--chdir", cwd]
-    return args + ["--", *command]
+        args += ["-e", "%s=%s" % (key, value)]
+    for key in pass_env:
+        args += ["-e", key]
+    return args + ["-w", cwd, IMAGE, *command]
 
 
-def host_fallback(command, env=None):
-    """Only for stand-in agents in trials, when bwrap cannot run: the same command with a
-    scrubbed environment, and nothing isolated. A real agent or check never uses this."""
-    base = {"HOME": os.environ.get("HOME", "/"), "PATH": "/usr/local/bin:/usr/bin:/bin",
-            "LANG": "C.UTF-8", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
-            "GIT_NO_REPLACE_OBJECTS": "1"}
-    base.update(env or {})
-    return command, base
+def stop(name):
+    """Killing the docker client does not stop its container: stop it by name."""
+    try:
+        docker("rm", "-f", name, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def stop_leftovers():
+    """Containers a crashed run of this state folder left behind."""
+    listed = docker("ps", "-aq", "--filter", "label=%s=%s" % (LABEL, STATE_LABEL))
+    for container in listed.stdout.split():
+        docker("rm", "-f", container)
+    return listed.stdout.split()
+
+
+def run_sandboxed(args, name, timeout=TIMEOUT, **kwargs):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=timeout, **kwargs)
+    finally:
+        stop(name)
 
 
 # ------------------------------------------------------------------ the check
@@ -173,29 +211,31 @@ def trusted_check(repo, rev, dest):
     return os.path.join(dest, "scripts", "check.py")
 
 
-def run_check(repo, check_py, args, patterns, allow_host=False):
-    """Run the project's check in the sandbox, on a throwaway clone of repo.
+def run_check(repo, check_py, args, patterns):
+    """Run the project's check in a container with no network, on a throwaway clone of repo.
 
-    Returns (exit code, output). The check comes from the failing commit, so it never
-    runs with the user's environment; and it gets a copy, so it cannot change repo."""
+    Returns (exit code, output); 125 if the sandbox cannot run. The check comes from the
+    failing commit, so it never runs with the user's environment, and it gets a copy, so
+    it cannot change repo."""
+    why = sandbox_works()
+    if why:
+        return 125, "the sandbox cannot run here: %s" % why
     work = scratch()
     try:
         copy = os.path.join(work, "repo")
         clone(repo, copy)
         for ref in git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads").split():
             git(copy, "fetch", "-q", repo, "+refs/heads/%s:refs/heads/%s" % (ref, ref), check=False)
-        command = ["python3", "-I", check_py, *args]
-        env = {"REPO_CHECK_PERSONAL": patterns} if patterns else {}
-        ro = [os.path.dirname(os.path.dirname(check_py))] + ([patterns] if patterns else [])
-        why = sandbox_works()
-        if why is None:
-            command, run_env = sandboxed(command, rw=[copy], ro=ro, env=env, cwd=copy), None
-        elif allow_host:
-            command, run_env = host_fallback(command, env)
-        else:
-            return 125, "the sandbox cannot run here: %s" % why
-        result = subprocess.run(command, cwd=copy, env=run_env, capture_output=True, text=True,
-                                timeout=TIMEOUT)
+        check_dir = os.path.dirname(os.path.dirname(check_py))
+        mounts = [(copy, "/repo", "rw"), (check_dir, "/check", "ro")]
+        env = {}
+        if patterns:
+            mounts.append((patterns, "/in/patterns", "ro"))
+            env["REPO_CHECK_PERSONAL"] = "/in/patterns"
+        name = container_name("check")
+        command = sandboxed(["python3", "-I", "/check/scripts/check.py", *args], name, mounts,
+                            env, network=False, cwd="/repo")
+        result = run_sandboxed(command, name)
         return result.returncode, result.stdout + result.stderr
     finally:
         remove(work)

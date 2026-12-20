@@ -87,13 +87,13 @@ def read_gh(run_id, repo, workflow):
     }
 
 
-def read_local(spec, clone, patterns, allow_host=False):
+def read_local(spec, clone, patterns):
     base, _, head = spec.partition("..")
     scratch = common.scratch()
     try:
         check = common.trusted_check(clone, head, scratch)
         code, output = common.run_check(clone, check, ["--at", head, "--commits", spec],
-                                        patterns, allow_host)
+                                        patterns)
     finally:
         common.remove(scratch)
     if code == 125:
@@ -131,8 +131,7 @@ def record_text(key, found, failed):
     return "\n".join(lines)
 
 
-def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=None,
-           allow_host=False):
+def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=None):
     """Write run_dir/record.md and return its facts. The ledger is checked by the caller."""
     kind, _, value = source.partition(":")
     if kind == "gh":
@@ -140,7 +139,7 @@ def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=
             raise SystemExit("gh: sources need --gh-repo OWNER/NAME")
         found = read_gh(value, gh_repo, workflow)
     else:
-        found = read_local(value, clone, patterns, allow_host)
+        found = read_local(value, clone, patterns)
     found["failed"] = common.failed_checks(found["report"])
     found["key"] = key_of(found["failed"], found["last_green"])
     os.makedirs(run_dir, exist_ok=True)

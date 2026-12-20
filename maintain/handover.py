@@ -90,16 +90,16 @@ def draft_text(record, out):
     ]) + "\n"
 
 
-def prove(clean, base, sha, since, patterns, record, allow_host):
+def prove(clean, base, sha, since, patterns, record):
     scratch = common.scratch()
     try:
         check = common.trusted_check(clean, base, scratch)
         runs = []
         for name, args in (("before", ["--at", base] + (["--commits", "%s..%s" % (since, base)] if since else [])),
                            ("after", ["--at", sha, "--commits", "%s..%s" % (base, sha)])):
-            code, text = common.run_check(clean, check, args, patterns, allow_host)
+            code, text = common.run_check(clean, check, args, patterns)
             with open(os.path.join(record, name + ".txt"), "w", encoding="utf-8") as handle:
-                handle.write("$ python3 scripts/check.py %s   (scripts/ as at %s, in the sandbox)\n%s\nexit %d\n"
+                handle.write("$ python3 scripts/check.py %s   (scripts/ as at %s, in a container with no network)\n%s\nexit %d\n"
                              % (" ".join(args), base[:12], text, code))
             runs.append((code, text))
     finally:
@@ -116,7 +116,7 @@ def prove(clean, base, sha, since, patterns, record, allow_host):
 
 
 def handover(clean, base, since, branch, record, out, patterns, allowed_paths, secrets,
-             push_url, pr_mode, gh_repo=None, max_lines=40, allow_host=False):
+             push_url, pr_mode, gh_repo=None, max_lines=40):
     """Returns (refusals, what was done)."""
     if not branch.startswith("maintain/"):
         return ["the branch %s is not maintain/..." % branch], None
@@ -156,7 +156,7 @@ def handover(clean, base, since, branch, record, out, patterns, allowed_paths, s
     if refusals:
         return refusals, None
 
-    refusals = prove(clean, base, sha, since, patterns, record, allow_host)
+    refusals = prove(clean, base, sha, since, patterns, record)
     body = draft_text(record, out)
     published = {
         "the draft": body,
