@@ -62,7 +62,8 @@ Run each command once before writing it down:
   the evidence and stop it.
 
 The autonomous level also needs the checks to run without an agent, for example before
-every commit or merge, since it integrates once they pass.
+every commit or merge, since it integrates once they pass. Until the project has them, work
+as at the reviewed level.
 
 If one is missing or does not work, say so and propose adding it as a task, sized to the
 project and to its level: a small project may need only a few tests and one command. It
