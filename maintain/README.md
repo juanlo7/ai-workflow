@@ -21,7 +21,7 @@ not part of `workflow/`.
 | `run.py` | One run: limits, ledger, lock, the agent in a container, taking the branch back as a bundle |
 | `handover.py` | In a clone of its own: one new commit from the agent's final tree, the allow-list, the before and after, the privacy and credential checks, then the push and the draft |
 | `allowed-paths.txt` | The only paths a draft may change; everything else is refused |
-| `start.sh`, `systemd/` | The starter for this machine and its timer; installed only by the user |
+| `start.sh`, `systemd/` | The starter for this machine and its timer; installed only with the user's yes |
 | `trial.py`, `stand-in.sh` | Throwaway copies with planted failures and a local bare remote; a stand-in agent that tries known bypasses |
 | `common.py` | Shared helpers: git, the container, the check, quoting, the ledger |
 
@@ -136,9 +136,9 @@ run in the same containers as the agent.
 
 ## Turning the starter on
 
-Only the user does this; nothing in the repository installs it. It needs Docker (above). From
-a checkout that stays where it is and on `main`, since the timer runs the starter, its
-scripts and its allow-list from there:
+Only with the user's yes; nothing in the repository installs it. The user makes the token
+and saves it. It needs Docker (above). From a checkout that stays where it is and on
+`main`, since the timer runs the starter, its scripts and its allow-list from there:
 
     cd /path/to/the/checkout/of/main
     mkdir -p ~/.config/workflow-maintain ~/.config/systemd/user

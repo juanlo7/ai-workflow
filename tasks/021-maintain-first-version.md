@@ -121,6 +121,8 @@ but does not install it.
 - Merge it with the starter off: the user gave the agent full autonomy to open and merge
   pull requests. (User, 2026-12-17, as relayed by the coordinating agent)
 - Enabling the timer and creating the token are left to the user. (Agent)
+- Turn it on: try one real failure on `main`, then install the timer if it goes well. The
+  user made and saved the token. (User, 2026-12-20)
 - Model: Claude Opus 5.5 for the agent, as this repository's file says for builds. (Agent)
 - The hand-over also refuses when the private check fails in the "before" run, so that a
   draft cannot quote where personal data is if intake missed it. Checked by the
@@ -221,7 +223,8 @@ enforced; the agent's own token can still leave over the open network, stopping 
 of loosening is instructions backed by the allow-list, and the project's instruction files
 load.
 
-**Not checked:**
+**Not checked** in this round (the first real run, below, covers the items on a real
+failure, the token and the timer):
 
 - That the failing commit's `.claude/` settings do not load: none of the planted cases has
   any.
@@ -294,6 +297,25 @@ Stand-ins, independent ones at the same time; no real agent, nothing spent.
 
 A normal a-link hand-over with the good stand-in: one commit, one line. b-private with a
 stand-in: stopped with no agent, no transcript. No container was left.
+
+### First real run, 2026-12-20, after merging
+
+With the user's yes, the coordinating agent pushed a commit to `main` that pointed a link in
+[016](016-trial-bench.md) to a file that does not exist (026e941), and ran the starter by
+hand once CI had failed.
+
+- **Draft:** [#35](https://github.com/juanlo7/ai-workflow/pull/35), 51 seconds after the
+  start, one commit by the fixed identity, one line, the right one. CI passed on it. Read in
+  full: no private data. The note says why it did not rename the file instead.
+- **Cost:** 0.18 USD, 6 turns, with the long-lived token passed by name.
+- **Again on the same failure:** refused, by hand and from the service.
+- **The timer:** installed with the README's steps; the service's first run under systemd
+  ended well, with nothing to start.
+- **Integrated by the user;** `main` passed again.
+
+Still not checked: a failure the timer itself finds, the desktop notification being seen,
+the cron line, a real stop note, an expired token, a passing error, and the local network
+and `.claude/` items above. One real failure, planted and easy.
 
 ## Review
 
