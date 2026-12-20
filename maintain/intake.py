@@ -11,14 +11,16 @@ Sources:
               failed. Its failed log is the report. The range is from the last run on main
               that passed to the failed run's commit.
   local:A..B  for trials: the project's own check run at B with --commits A..B, in a
-              clone of --remote. Its output is the report.
+              clone of --remote, in the sandbox. Its output is the report.
 
-Refuses when the key (one failed run) was already attempted, or when today's spending
+The key of a failure is the checks that failed and the last commit that passed. run.py
+refuses when that key was already attempted, or when today's spending
 plus one run's limit would pass the daily limit. Everything read from the run is
 outside text: it is quoted as data in the record, never followed.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -33,24 +35,27 @@ class Refused(Exception):
 
 
 def gh_json(*args):
-    result = subprocess.run(["gh", *args], capture_output=True, text=True)
+    result = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=common.TIMEOUT)
     if result.returncode != 0:
         raise RuntimeError("gh %s failed: %s" % (" ".join(args), result.stderr.strip()))
     return json.loads(result.stdout) if result.stdout.strip().startswith(("{", "[")) else result.stdout
 
 
-def key_of(source):
-    kind, _, value = source.partition(":")
-    if kind == "gh":
-        return "gh-run-%s" % value
-    if kind == "local":
-        return "local-%s" % value.split("..")[-1][:12]
-    raise SystemExit("--source is gh:RUN_ID or local:A..B")
+def key_of(failed, last_green):
+    """One failure: the checks that failed and the last commit on main that passed. A
+    later run of the same failure, on a newer commit, has the same key."""
+    text = "%s@%s" % (",".join(failed) or "unknown", last_green or "unknown")
+    return "fail-" + hashlib.sha1(text.encode()).hexdigest()[:12]
+
+
+RETRYABLE = ("auth-failed", "transient")
+MAX_TRIES = 3
 
 
 def check_limits(ledger, key, per_run, daily):
     previous = ledger.entries().get(key)
-    if previous and previous.get("outcome") != "auth-failed":
+    if previous and (previous.get("outcome") not in RETRYABLE
+                     or previous.get("tries", 1) >= MAX_TRIES):
         raise Refused("%s was already attempted (%s, outcome %s). One attempt per failure: "
                       "look at %s." % (key, previous.get("time"), previous.get("outcome"),
                                         previous.get("run_dir")))
@@ -82,14 +87,17 @@ def read_gh(run_id, repo, workflow):
     }
 
 
-def read_local(spec, clone, patterns):
+def read_local(spec, clone, patterns, allow_host=False):
     base, _, head = spec.partition("..")
     scratch = common.scratch()
     try:
         check = common.trusted_check(clone, head, scratch)
-        code, output = common.run_check(clone, check, ["--at", head, "--commits", spec], patterns)
+        code, output = common.run_check(clone, check, ["--at", head, "--commits", spec],
+                                        patterns, allow_host)
     finally:
         common.remove(scratch)
+    if code == 125:
+        raise Refused(output)
     if code == 0:
         raise Refused("the check passes at %s: nothing to do." % head)
     return {
@@ -123,7 +131,8 @@ def record_text(key, found, failed):
     return "\n".join(lines)
 
 
-def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=None):
+def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=None,
+           allow_host=False):
     """Write run_dir/record.md and return its facts. The ledger is checked by the caller."""
     kind, _, value = source.partition(":")
     if kind == "gh":
@@ -131,9 +140,9 @@ def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=
             raise SystemExit("gh: sources need --gh-repo OWNER/NAME")
         found = read_gh(value, gh_repo, workflow)
     else:
-        found = read_local(value, clone, patterns)
-    found["key"] = key_of(source)
+        found = read_local(value, clone, patterns, allow_host)
     found["failed"] = common.failed_checks(found["report"])
+    found["key"] = key_of(found["failed"], found["last_green"])
     os.makedirs(run_dir, exist_ok=True)
     with open(os.path.join(run_dir, "record.md"), "w", encoding="utf-8") as handle:
         handle.write(record_text(found["key"], found, found["failed"]))
@@ -153,7 +162,7 @@ def main():
     scratch = common.scratch()
     try:
         clone = os.path.join(scratch, "clone")
-        subprocess.run(["git", "clone", "-q", args.remote, clone], check=True, env=common.git_env())
+        common.clone(args.remote, clone)
         found = intake(args.source, clone, os.path.join(scratch, "run"), args.gh_repo,
                        patterns=args.patterns)
         print(open(os.path.join(scratch, "run", "record.md"), encoding="utf-8").read())

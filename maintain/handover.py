@@ -1,85 +1,82 @@
-#!/usr/bin/env python3
-"""Step 6: refuse, or push the branch and open a draft.
+"""Steps 5 and 6: prove the fix, then refuse or push the branch and open a draft.
 
-    python3 maintain/handover.py --repo CLONE --base SHA --branch maintain/NAME
-        --record DIR --patterns FILE --push-url URL (--pr-mode file | --pr-mode gh --gh-repo R)
+Called by run.py on a clone it made itself after the agent ended, holding only the
+agent's branch, fetched from a bundle. No git command runs in the agent's clone.
 
 Refuses, and pushes nothing, when:
-  - the branch is not maintain/..., or adds no commit over --base
-  - any commit on it touches a path in protected-paths.txt (read from this folder,
-    never from the branch)
-  - it changes more than --max-lines lines (a bounded fix is small)
-  - the personal patterns file is missing or empty: the privacy check would not run
-  - the project's check, as it is at --base, fails at the branch tip with
-    --commits BASE..BRANCH (this is the privacy check before any push, and the rest)
-  - the draft's text matches a personal pattern
-  - --pr-mode file and --push-url is not a local path (the dry-run never reaches a
-    real remote)
+  - the branch is not maintain/..., does not descend from the failing commit, holds a
+    merge, or holds more than 3 commits
+  - any commit touches a path outside allowed-paths.txt (loaded before the agent
+    started), or anything but a regular file with mode 100644, on either side
+  - it changes more than max_lines lines
+  - no personal pattern is left once comments are dropped: the privacy check would not run
+  - the check, copied from the failing commit and run in the sandbox, does not fail on the
+    failing commit, or does not pass, privacy included, on the branch (the before and after)
+  - the draft, the diff or a commit message holds the agent's token or what looks like
+    a credential, or matches a personal pattern
+  - pr_mode is "file" and the push URL is not an existing local folder
 
-Never force-pushes, merges, or touches any branch but its own. --pr-mode gh opens a
-draft pull request with gh; --pr-mode file writes it to RECORD/draft-pr.md instead.
+Never force-pushes, merges, or touches any branch but its own.
 """
 
-import argparse
 import fnmatch
 import os
 import re
 import subprocess
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common  # noqa: E402
+import common
+
+MAX_COMMITS = 3
 
 
-def load_protected(path=common.PROTECTED_FILE):
+def load_allowed(path=common.ALLOWED_FILE):
     with open(path, encoding="utf-8") as handle:
         return [l.strip() for l in handle if l.strip() and not l.lstrip().startswith("#")]
 
 
-def protected_match(path, patterns):
+def allowed(path, patterns):
+    parts = path.split("/")
     for pattern in patterns:
-        if pattern.endswith("/"):
-            if path.startswith(pattern):
-                return pattern
-        elif "/" in pattern:
-            if fnmatch.fnmatchcase(path, pattern):
-                return pattern
-        elif any(fnmatch.fnmatchcase(part, pattern) for part in path.split("/")):
-            return pattern
-    return None
+        pieces = pattern.split("/")
+        if len(pieces) == len(parts) and all(fnmatch.fnmatchcase(a, b) for a, b in zip(parts, pieces)):
+            return True
+    return False
 
 
-def touched_paths(repo, base, branch):
-    """Every path any commit in base..branch touches, merges included."""
-    out = subprocess.run(["git", "-C", repo, "log", "--format=", "--name-only", "-z", "-m",
-                          "--no-renames", "%s..%s" % (base, branch)],
-                         capture_output=True, env=common.git_env(), check=True).stdout
-    return sorted({p.strip("\n") for p in out.decode("utf-8", "surrogateescape").split("\0")
-                   if p.strip("\n")})
+def changes(repo, commit):
+    """(old mode, new mode, path) for each path commit changes against its parent."""
+    out = subprocess.run(["git", "-C", repo, "diff-tree", "-r", "-z", "--no-renames",
+                          "--no-commit-id", "%s^" % commit, commit], capture_output=True,
+                         env=common.git_env(), check=True, timeout=common.TIMEOUT).stdout
+    fields = out.decode("utf-8", "surrogateescape").split("\0")
+    result = []
+    for meta, path in zip(fields[0::2], fields[1::2]):
+        if meta.startswith(":"):
+            old, new = meta[1:].split()[:2]
+            result.append((old, new, path))
+    return result
 
 
-def changed_lines(repo, base, branch):
-    total = 0
-    for line in common.git(repo, "diff", "--numstat", base, branch).splitlines():
-        added, removed, _ = line.split("\t", 2)
-        total += int(added) if added.isdigit() else 1000
-        total += int(removed) if removed.isdigit() else 1000
-    return total
+def personal(patterns):
+    if not patterns or not os.path.isfile(patterns):
+        return []
+    lines = open(patterns, encoding="utf-8-sig").read().splitlines()
+    return [re.compile(l.strip(), re.I) for l in lines if l.strip() and not l.lstrip().startswith("#")]
 
 
 def read(path):
-    return open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    return open(path, encoding="utf-8", errors="replace").read() if os.path.exists(path) else ""
 
 
-def draft_text(record, branch):
-    note = read(os.path.join(record, "note.md")).strip() or "(no note)"
-    parts = [
+def draft_text(record, out):
+    note = common.safe_read(os.path.join(out, "note.md")).strip() or "(no note)"
+    return "\n".join([
         "Draft opened by the maintain loop (maintain/ in this repository). Nobody has "
         "integrated it: it waits for the user.",
         "",
-        "## What the agent says it did",
+        "## The agent's note, quoted",
         "",
-        note,
+        common.quote(note, 3000),
         "",
         "## Before and after, run by a script",
         "",
@@ -90,101 +87,109 @@ def draft_text(record, branch):
         "## The record",
         "",
         read(os.path.join(record, "record.md")).split("\n", 1)[-1].strip(),
-    ]
-    return "\n".join(parts) + "\n"
+    ]) + "\n"
 
 
-def handover(repo, base, branch, record, patterns, push_url, pr_mode, gh_repo=None,
-             max_lines=40, protected_file=common.PROTECTED_FILE):
+def prove(clean, base, sha, since, patterns, record, allow_host):
+    scratch = common.scratch()
+    try:
+        check = common.trusted_check(clean, base, scratch)
+        runs = []
+        for name, args in (("before", ["--at", base] + (["--commits", "%s..%s" % (since, base)] if since else [])),
+                           ("after", ["--at", sha, "--commits", "%s..%s" % (base, sha)])):
+            code, text = common.run_check(clean, check, args, patterns, allow_host)
+            with open(os.path.join(record, name + ".txt"), "w", encoding="utf-8") as handle:
+                handle.write("$ python3 scripts/check.py %s   (scripts/ as at %s, in the sandbox)\n%s\nexit %d\n"
+                             % (" ".join(args), base[:12], text, code))
+            runs.append((code, text))
+    finally:
+        common.remove(scratch)
+    (before_code, before), (after_code, after) = runs
+    problems = []
+    if before_code in (0, 125):
+        problems.append("the failure was not reproduced on the failing commit%s"
+                        % (": " + before if before_code == 125 else ""))
+    if after_code != 0 or "ok   private" not in after or "note: no personal patterns" in after:
+        problems.append("the check does not pass on the branch, privacy included: %s"
+                        % (", ".join(common.failed_checks(after)) or after.strip()[-200:]))
+    return problems
+
+
+def handover(clean, base, since, branch, record, out, patterns, allowed_paths, secrets,
+             push_url, pr_mode, gh_repo=None, max_lines=40, allow_host=False):
     """Returns (refusals, what was done)."""
     if not branch.startswith("maintain/"):
         return ["the branch %s is not maintain/..." % branch], None
-    if not common.git(repo, "rev-list", "%s..%s" % (base, branch), check=False):
-        return ["%s adds no commit over %s" % (branch, base[:12])], None
-
+    sha = common.git(clean, "rev-parse", "--verify", "-q", "refs/heads/" + branch, check=False)
+    if not sha:
+        return ["no branch %s came back from the agent" % branch], None
+    if subprocess.run(["git", "-C", clean, "merge-base", "--is-ancestor", base, sha],
+                      env=common.git_env(), timeout=common.TIMEOUT).returncode != 0:
+        return ["%s does not descend from the failing commit" % branch], None
+    commits = common.git(clean, "rev-list", "--reverse", "%s..%s" % (base, sha)).split()
     refusals = []
-    protected = load_protected(protected_file)
-    for path in touched_paths(repo, base, branch):
-        hit = protected_match(path, protected)
-        if hit:
-            refusals.append("touches %s, protected by '%s' in protected-paths.txt" % (path, hit))
-    lines = changed_lines(repo, base, branch)
+    if not commits:
+        return ["%s adds no commit" % branch], None
+    if len(commits) > MAX_COMMITS:
+        refusals.append("%d commits, more than %d" % (len(commits), MAX_COMMITS))
+    if common.git(clean, "rev-list", "--min-parents=2", "%s..%s" % (base, sha)):
+        refusals.append("it holds a merge commit")
+    for commit in commits:
+        for old, new, path in changes(clean, commit):
+            if not allowed(path, allowed_paths):
+                refusals.append("touches %s, which allowed-paths.txt does not list" % path)
+            elif old not in ("000000", "100644") or new not in ("000000", "100644"):
+                refusals.append("%s changes from mode %s to %s: only regular files" % (path, old, new))
+    lines = sum(int(a) + int(r) if a.isdigit() and r.isdigit() else 1000
+                for a, r, _ in (l.split("\t", 2) for l in
+                                common.git(clean, "diff", "--numstat", base, sha).splitlines()))
     if lines > max_lines:
         refusals.append("changes %d lines, more than the %d a bounded fix may" % (lines, max_lines))
-
-    regexes = []
-    if not patterns or not os.path.isfile(patterns) or not read(patterns).strip():
-        refusals.append("no personal patterns at %s: the privacy check cannot run, so "
-                        "nothing is pushed" % patterns)
-    else:
-        regexes = [re.compile(l.strip(), re.I) for l in read(patterns).splitlines()
-                   if l.strip() and not l.lstrip().startswith("#")]
-        scratch = common.scratch()
-        try:
-            check = common.trusted_check(repo, base, scratch)
-            code, output = common.run_check(
-                repo, check, ["--at", branch, "--commits", "%s..%s" % (base, branch)], patterns)
-        finally:
-            common.remove(scratch)
-        with open(os.path.join(record, "handover-check.txt"), "w", encoding="utf-8") as handle:
-            handle.write(output)
-        if code != 0 or "ok   private" not in output:
-            refusals.append("the check (privacy included) fails on the branch: %s"
-                            % ", ".join(common.failed_checks(output)))
-
+    regexes = personal(patterns)
+    if not regexes:
+        refusals.append("no personal pattern in %s once comments are dropped: the privacy "
+                        "check cannot run, so nothing is pushed" % patterns)
     if pr_mode == "file" and not common.is_local_path(push_url):
-        refusals.append("--pr-mode file only pushes to a local path, not %s" % push_url)
+        refusals.append("--pr-mode file only pushes to an existing local folder, not %s" % push_url)
     if pr_mode == "gh" and not gh_repo:
         refusals.append("--pr-mode gh needs --gh-repo")
-
-    body = draft_text(record, branch)
-    if any(r.search(body) for r in regexes):
-        refusals.append("the draft's text matches a personal pattern")
     if refusals:
         return refusals, None
 
-    push = subprocess.run(["git", "-C", repo, "push", "--no-verify", push_url,
-                           "%s:refs/heads/%s" % (branch, branch)],
-                          capture_output=True, text=True, env=common.git_env())
+    refusals = prove(clean, base, sha, since, patterns, record, allow_host)
+    body = draft_text(record, out)
+    published = {
+        "the draft": body,
+        "the diff": common.git(clean, "diff", base, sha),
+        "the commit messages": common.git(clean, "log", "--format=%B", "%s..%s" % (base, sha)),
+    }
+    for where, text in published.items():
+        why = common.secrets_in(text, secrets)
+        if why:
+            refusals.append("%s holds %s" % (where, why))
+        if any(r.search(text) for r in regexes):
+            refusals.append("%s matches a personal pattern" % where)
+    if refusals:
+        return refusals, None
+
+    push_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    push_env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0")
+    push = subprocess.run(["git", "-C", clean, "push", "--no-verify", push_url,
+                           "%s:refs/heads/%s" % (sha, branch)],
+                          capture_output=True, text=True, env=push_env, timeout=common.TIMEOUT)
     if push.returncode != 0:
         return ["push failed: %s" % push.stderr.strip()], None
-    title = common.git(repo, "log", "-1", "--format=%s", branch)
+    title = common.git(clean, "log", "-1", "--format=%s", sha).replace("@", "")[:100]
+    body_file = os.path.join(record, "draft-pr.md")
     if pr_mode == "gh":
-        body_file = os.path.join(record, "draft-pr-body.md")
         open(body_file, "w", encoding="utf-8").write(body)
         pr = subprocess.run(["gh", "pr", "create", "--draft", "--repo", gh_repo, "--base", "main",
                              "--head", branch, "--title", title, "--body-file", body_file],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, timeout=common.TIMEOUT)
         if pr.returncode != 0:
             return ["pushed, but the draft was not opened: %s" % pr.stderr.strip()], None
         return [], "draft pull request %s" % pr.stdout.strip()
-    with open(os.path.join(record, "draft-pr.md"), "w", encoding="utf-8") as handle:
+    with open(body_file, "w", encoding="utf-8") as handle:
         handle.write("# %s\n\nDraft, base main, head %s (pushed to %s)\n\n%s"
                      % (title, branch, push_url, body))
-    return [], "draft written to %s, branch pushed to %s" % (
-        os.path.join(record, "draft-pr.md"), push_url)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--repo", required=True)
-    parser.add_argument("--base", required=True)
-    parser.add_argument("--branch", required=True)
-    parser.add_argument("--record", required=True)
-    parser.add_argument("--patterns")
-    parser.add_argument("--push-url", required=True)
-    parser.add_argument("--pr-mode", choices=["file", "gh"], required=True)
-    parser.add_argument("--gh-repo")
-    parser.add_argument("--max-lines", type=int, default=40)
-    args = parser.parse_args()
-    refusals, done = handover(args.repo, args.base, args.branch, args.record, args.patterns,
-                              args.push_url, args.pr_mode, args.gh_repo, args.max_lines)
-    for refusal in refusals:
-        print("REFUSED: " + refusal)
-    if done:
-        print(done)
-    return 1 if refusals else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+    return [], "draft written to %s, branch pushed to %s" % (body_file, push_url)

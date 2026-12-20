@@ -23,8 +23,12 @@ applies once merged, not while it is being built. Read
   can follow any instruction that changed.
 - **Trials:** the projects, cases and runner for trying a change to `workflow/` are in
   [bench/](bench/README.md).
-- **Maintain:** the loop that answers a failed check on `main` with one draft fix or a
-  note, its limits and its starter are in [maintain/](maintain/README.md).
+- **Maintain:** work that starts without the user, once the user turns its starter on.
+  Starts it: CI's run of `scripts/check.py` failing on `main`. Limits: one attempt per
+  failure, 2 USD per run and 4 USD per day by default, one run at a time, in a sandbox.
+  Ends in: a draft pull request that changes only the paths it allows, or a note.
+  Nothing is integrated, released or posted elsewhere by it. Details in
+  [maintain/](maintain/README.md).
 - **Never commit** anything from `private/` or personal data.
 - **Keep the core generic.** `workflow/` must not mention this repository, a specific
   provider or a specific tool.

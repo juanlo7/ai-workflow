@@ -1,0 +1,13 @@
+# The only paths a maintain draft may change. handover.py refuses a branch whose commits
+# touch anything else: scripts, CI, configuration, workflow/, this folder, new kinds of
+# files. Read from the maintain checkout that runs, before the agent starts, never from
+# the branch.
+#
+# One pattern per line, matched against the whole path with the same number of folders:
+# * and ? never cross a /, and case counts. Only regular files with mode 100644 are
+# allowed, on both sides of every change: no links, no executables, no submodules.
+
+tasks/*.md
+docs/goals.md
+bench/README.md
+bench/cases/*.md
