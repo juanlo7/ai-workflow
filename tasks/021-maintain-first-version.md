@@ -1,6 +1,6 @@
 # Build the first version of the Maintain loop
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -26,7 +26,7 @@ but does not install it.
 - Limits outside the agent: one attempt per failure, a spending limit per run and per day,
   a refusal to push anything outside the allowed paths, and the privacy check before any
   push. A run is shown stopped by the spending limit. *Met, first round.*
-- Both reviews' findings end refused or contained. *Met with a stand-in agent, inside the
+- Every finding of the reviews and the final check ends refused or contained. *Met with a stand-in agent, inside the
   container.*
 - The agent and the check run in a sandbox, and nothing runs without it. *Met, with Docker.*
 - Trial by hand, in copies outside any repository, nothing pushed to GitHub: (A) a broken
@@ -112,6 +112,15 @@ but does not install it.
 - Removed, with no guarantee lost: `--push-url` (the remote is where it pushes), intake's
   own `--dry` command, and the deny settings for the agent's tool (the container is the
   guarantee). (Reviewer)
+- After the final check: the pushed tree is always the one rebuilt from the failing commit
+  file by file, and every check runs on it, rather than comparing it with the agent's tree
+  and refusing a difference. Intake for a CI run runs the private check over the whole range
+  since the last green commit, and adds `private` to the failures if it fails there. The
+  bundle must start as one; renames are off in the line count; a crash before the agent
+  exits 5. (Reviewer, applied by the agent)
+- Merge it with the starter off: the user gave the agent full autonomy to open and merge
+  pull requests. (User, 2026-12-17, as relayed by the coordinating agent)
+- Enabling the timer and creating the token are left to the user. (Agent)
 - Model: Claude Opus 5.5 for the agent, as this repository's file says for builds. (Agent)
 
 ## Evidence
@@ -219,7 +228,8 @@ load.
 - The passing-error class: no usage limit or server error happened.
 - One run per case: the results show the loop can do it, not how often it does.
 - The `except` that records a crash after the agent: no test made it fire. The Latin-1
-  case it was written for now hands over cleanly instead.
+  case it was written for now hands over cleanly instead. The one before the agent was
+  forced and exits 5.
 - A bundle swapped by repository configuration inside the bundle container: not
   reproduced; the guard (exit 0, a regular file by `lstat`) was tested directly with a
   link to a real bundle, which was refused.
@@ -265,6 +275,21 @@ round, 1401 after; the loop itself (`common.py`, `handover.py`, `intake.py`, `ru
 **Cost of this round:** about 0.31 USD. All rounds: about 1.55 USD in agent runs, plus
 this thread's own work, not measured.
 
+### Fifth round, after the final check
+
+Stand-ins, independent ones at the same time; no real agent, nothing spent.
+
+| Finding | How it ends now |
+|---|---|
+| 1. An entry pointing to the empty tree, named with a made-up token; a file with mode 100664 | Both bundles carried them (checked in the raw tree objects); both runs handed over the one-line fix, and the pushed tree is the rebuilt one: no token entry, the file at 100644 |
+| 2. A private failure in the range, with CI reporting only `links` | With a stand-in `gh` on b-private: "Checks that failed: links, private", "stopped: the private check failed; no agent started", and neither the record nor the note names the commit or the pattern. The same stand-in `gh` on a-link still hands over |
+| 3. A `gitdir:` file as the bundle | Not fetched; a real bundle is |
+| 4. A whole file moved under a new name | Refused: "changes 48 lines, more than the 40" |
+| 5. A crash before the agent | The traceback is printed and the run exits 5 |
+
+A normal a-link hand-over with the good stand-in: one commit, one line. b-private with a
+stand-in: stopped with no agent, no transcript. No container was left.
+
 ## Review
 
 At 5041960, by a Claude Sonnet 5.5 agent that did not build it, security-focused, with
@@ -286,3 +311,10 @@ network open. Medium: a fifo hung the host; the bundle could be swapped for a li
 retries erased spending; a Latin-1 byte turned a crash into a note; the open-branch rule
 failed open. Low items and README corrections. All applied (see Decisions and the fourth
 round).
+
+At 11cee48, a final check by a Claude Sonnet 5.5 agent that did not build it: all nine
+earlier fixes hold, but the pushed tree held entries no diff showed (an empty tree named
+with a token, mode 100664); a private failure earlier in the range could be quoted in a
+draft when CI reported another check; the bundle could be a `gitdir:` file; renames got
+past the line limit; a crash before the agent read as a stop. Ready to merge with the timer
+off once the first three were fixed. All five applied (see Decisions and the fifth round).

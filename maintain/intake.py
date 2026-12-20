@@ -81,17 +81,23 @@ def read_gh(run_id, repo, workflow):
     }
 
 
-def read_local(spec, clone, patterns):
-    base, _, head = spec.partition("..")
+def check_here(clone, head, since, patterns):
+    """The check from head, with the personal patterns, over since..head, in a container."""
     scratch = common.scratch()
     try:
         check = common.trusted_check(clone, head, scratch)
-        code, output = common.run_check(clone, check, ["--at", head, "--commits", spec],
-                                        patterns)
+        code, output = common.run_check(clone, check, ["--at", head] + (
+            ["--commits", "%s..%s" % (since, head)] if since else []), patterns)
     finally:
         common.remove(scratch)
     if code == 125:
         raise Refused(output)
+    return code, output
+
+
+def read_local(spec, clone, patterns):
+    base, _, head = spec.partition("..")
+    code, output = check_here(clone, head, base, patterns)
     if code == 0:
         raise Refused("the check passes at %s: nothing to do." % head)
     return {
@@ -135,6 +141,13 @@ def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=
     else:
         found = read_local(value, clone, patterns)
     found["failed"] = common.failed_checks(found["report"])
+    if kind == "gh" and "private" not in found["failed"]:
+        # CI checks only its own push, and may have no patterns: the before run covers
+        # every commit since the last green one, so a private failure there must stop too.
+        # Its output is not kept: it names the commit that matched.
+        _, output = check_here(clone, found["commit"], found["last_green"], patterns)
+        if "private" in common.failed_checks(output):
+            found["failed"].append("private")
     found["key"] = key_of(found["failed"], found["last_green"])
     os.makedirs(run_dir, exist_ok=True)
     with open(os.path.join(run_dir, "record.md"), "w", encoding="utf-8") as handle:

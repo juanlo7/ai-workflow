@@ -41,21 +41,27 @@ Only the Python standard library, `git`, `gh`, Docker and the agent's command-li
   starter's configuration. The check runs with no network. If containers cannot run,
   nothing runs (exit 5). The project's own `.claude/` settings do not load
   (`--setting-sources user` on an empty configuration folder; no MCP servers).
-- **No agent for the private check.** If the private check is among those that failed,
-  the run ends in a note the script writes; no agent sees the failure. The check's output
+- **No agent for the private check.** For a CI run, intake also runs the check from the
+  failing commit, with the patterns and no network, over every commit since the last one
+  that passed (CI checks only its own push, and may have no patterns). If the private check
+  fails in either, the run ends in a note the script writes; no agent sees the failure. The check's output
   never shows a pattern or the text it matched.
 - **No git in the agent's clone afterwards.** The branch comes back as a bundle made in a
-  container; the run requires it to exit 0 and the bundle to be a regular file, and fetches
+  container; the run requires it to exit 0 and the bundle to be a regular file that starts
+  as a git bundle does (not a `gitdir:` file), and fetches
   it into a fresh clone with object checks, no global configuration, no lazy fetch and no
   replace objects. Files the agent leaves are read without following links and only if
   regular (a fifo or a device reads as empty).
-- **Only the final tree is pushed.** The script makes one new commit from the agent's final
-  tree, on the failing commit, with a fixed identity (`maintain loop`) and a message it
+- **Only the final tree is pushed, rebuilt.** The script rebuilds the agent's final tree
+  from the failing commit, file by file from the diff between them, so every entry of what
+  is pushed shows in the diff the checks judge: an empty folder or an odd file mode does not
+  survive. It makes one new commit of that tree, on the failing commit, with a fixed identity (`maintain loop`) and a message it
   writes itself. The agent's commits, their authors and messages, and anything it added and
   removed again, are never pushed. The user's git identity is never read.
 - **Drafts only, on listed paths.** `handover.py` refuses any change outside
   `allowed-paths.txt` (`tasks/*.md` and `docs/goals.md`, loaded before the agent starts),
-  any file that is not a regular one with mode 100644 on both sides, or more than 40 lines.
+  any file that is not a regular one with mode 100644 on both sides, or more than 40 lines
+  counted with renames off (a moved file counts all its lines twice).
   The check that judges the commit is copied from the failing commit. It never merges or
   force-pushes. No run starts while a `maintain/` branch is open on the remote, or when the
   remote's branches cannot be listed.

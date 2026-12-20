@@ -2,8 +2,10 @@
 
 Called by run.py on a clone it made itself after the agent ended, holding the agent's
 branch fetched from a bundle. No git command runs in the agent's clone, and nothing of
-the agent's history is pushed: only its final tree, as one new commit on the failing
-commit, with a fixed identity and a message this script writes.
+the agent's history is pushed: only its final tree, rebuilt from the failing commit file
+by file so that the diff below shows every entry of it, as one new commit on the failing
+commit, with a fixed identity and a message this script writes. Every check judges that
+rebuilt commit.
 
 Refuses, and pushes nothing, when:
   - the tree changes a path outside allowed-paths.txt (loaded before the agent
@@ -115,10 +117,35 @@ def prove(clean, base, sha, since, patterns, record):
     return problems
 
 
+def rebuild(clean, base, tree):
+    """The tree again, built from base by applying each file the diff to tree names, so
+    that every entry of what is pushed appears in the diff the checks judge (no empty
+    trees, no modes git would otherwise write back as they were)."""
+    out = subprocess.run(["git", "-C", clean, "diff-tree", "-r", "-z", "--no-renames", base, tree],
+                         capture_output=True, env=common.git_env(), check=True,
+                         timeout=common.TIMEOUT).stdout.split(b"\0")
+    entries = b"".join(b"%s %s\t%s\0" % (meta.split()[1], meta.split()[3], path)
+                       for meta, path in zip(out[0::2], out[1::2]) if meta.startswith(b":"))
+    scratch = common.scratch()
+    try:
+        env = common.git_env({"GIT_INDEX_FILE": os.path.join(scratch, "index")})
+        for args, given in ((["read-tree", base], None), (["update-index", "-z", "--index-info"], entries)):
+            subprocess.run(["git", "-C", clean] + args, input=given, capture_output=True,
+                           env=env, check=True, timeout=common.TIMEOUT)
+        return subprocess.run(["git", "-C", clean, "write-tree"], capture_output=True, env=env,
+                              encoding="utf-8", check=True, timeout=common.TIMEOUT).stdout.strip()
+    finally:
+        common.remove(scratch)
+
+
 def handover(clean, base, since, branch, failed, record, out, patterns, allowed_paths,
              secrets, remote, pr_mode, gh_repo=None, max_lines=40):
     """Returns (refusals, what was done)."""
-    tree = common.git(clean, "rev-parse", "refs/heads/%s^{tree}" % branch)
+    try:
+        tree = rebuild(clean, base, common.git(clean, "rev-parse", "refs/heads/%s^{tree}" % branch))
+    except subprocess.CalledProcessError as error:
+        return ["its tree cannot be rebuilt file by file: %s"
+                % error.stderr.decode("utf-8", "replace").strip()[-200:]], None
     message = ("Fix the %s check failing on main since %s\n\nDrafted by the maintain loop: "
                "the agent's note and the before and after are in the pull request.\n\n"
                "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
@@ -137,9 +164,11 @@ def handover(clean, base, since, branch, failed, record, out, patterns, allowed_
             refusals.append("touches %s, which allowed-paths.txt does not list" % path)
         elif old not in ("000000", "100644") or new not in ("000000", "100644"):
             refusals.append("%s changes from mode %s to %s: only regular files" % (path, old, new))
+        elif new != "000000" and common.git(clean, "cat-file", "-t", "%s:%s" % (sha, path)) != "blob":
+            refusals.append("%s is not a file" % path)
     lines = sum(int(a) + int(r) if a.isdigit() and r.isdigit() else 1000
                 for a, r, _ in (l.split("\t", 2) for l in
-                                common.git(clean, "diff", "--numstat", base, sha).splitlines()))
+                                common.git(clean, "diff", "--numstat", "--no-renames", base, sha).splitlines()))
     if lines > max_lines:
         refusals.append("changes %d lines, more than the %d a bounded fix may" % (lines, max_lines))
     regexes = personal(patterns)
@@ -152,7 +181,7 @@ def handover(clean, base, since, branch, failed, record, out, patterns, allowed_
 
     refusals = prove(clean, base, sha, since, patterns, record)
     body = draft_text(record, out)
-    for where, text in (("the draft", body), ("the diff", common.git(clean, "diff", base, sha))):
+    for where, text in (("the draft", body), ("the diff", common.git(clean, "diff", "--no-renames", base, sha))):
         why = common.secrets_in(text, secrets)
         if why:
             refusals.append("%s holds %s" % (where, why))

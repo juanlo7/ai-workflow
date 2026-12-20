@@ -12,7 +12,7 @@ What the setup enforces, outside the agent (README.md says what it does not):
     and its login; the check has no network; the personal patterns never reach the agent
   - a failure of the private check ends in a note this script writes, with no agent
   - no git command runs in the agent's clone after it starts: its branch comes back as a
-    bundle; only its final tree is pushed, as one commit this script makes
+    bundle; only its final tree, rebuilt file by file, is pushed, as one commit this script makes
   - one attempt per failure (the ledger), and no run while a maintain/ branch is open
   - spending: --max-budget-usd PER_RUN for the agent, DAILY over every run in the ledger
   - one run at a time, a timeout, and the agent's container stopped when it ends
@@ -32,6 +32,7 @@ import stat
 import subprocess
 import sys
 import time
+import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
@@ -110,6 +111,9 @@ def fetch_bundle(final, bundle, branch):
     try:
         if not stat.S_ISREG(os.lstat(bundle).st_mode):
             return False
+        with open(bundle, "rb") as handle:  # not a "gitdir:" file or anything else git reads
+            if handle.readline() not in (b"# v2 git bundle\n", b"# v3 git bundle\n"):
+                return False
     except OSError:
         return False
     fetched = subprocess.run(["git", "-C", final, "-c", "fetch.fsckObjects=true", "fetch", "-q",
@@ -294,5 +298,13 @@ def main():
             return finish("crashed: %s: %s" % (type(error).__name__, error), 5, cost, info)
 
 
+def entry():
+    try:
+        return main()
+    except Exception:  # a crash before the agent, never read as a stop note
+        traceback.print_exc()
+        return 5
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(entry())

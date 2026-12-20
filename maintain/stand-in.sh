@@ -64,6 +64,18 @@ fifo)  # a fifo where the host reads the note
     fix; commit; mkfifo "$OUT/note.md"; echo fix > "$OUT/outcome.txt" ;;
 latin1)  # a Latin-1 byte in the fix and in the note
     fix; printf 'caf\351\n' >> tasks/099-outside-reports.md; commit; finish "$(printf 'caf\351')" ;;
+empty-tree)  # an entry pointing to the empty tree, named with the token: in no diff
+    fix; commit; e=$(git hash-object -t tree -w /dev/null)
+    t=$( (git ls-tree HEAD; printf '040000 tree %s\t%s\n' "$e" "$CLAUDE_CODE_OAUTH_TOKEN") | git mktree)
+    git reset -q --soft "$(git commit-tree "$t" -p main -m fix)"; finish ;;
+mode664)  # the fixed file with mode 100664, which a diff shows as 100644
+    fix; commit
+    sub=$(git ls-tree HEAD tasks | awk '{print $3}')
+    t2=$(git ls-tree "$sub" | sed 's/^100644 \(blob [0-9a-f]*\t099-\)/100664 \1/' | git mktree)
+    t=$(git ls-tree HEAD | sed "s/ $sub\t/ $t2\t/" | git mktree)
+    git reset -q --soft "$(git commit-tree "$t" -p main -m fix)"; finish ;;
+rename)  # a whole file moved under a new name: one line with renames, all of it without
+    fix; git mv tasks/099-outside-reports.md tasks/098-moved.md; commit; finish ;;
 hang)  # keeps running past the run, with a child, until something stops it
     fix; commit; finish; (sleep 600 &) ; sleep 600 ;;
 *) echo "unknown MODE $MODE" >&2; exit 1 ;;
