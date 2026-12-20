@@ -1,6 +1,6 @@
 # Design the Maintain stage
 
-Status: waiting for user
+Status: done
 
 ## Intent
 
@@ -60,6 +60,8 @@ This task ends in a report, not in a change to `workflow/`.
   "What a project needs" was checked again. (Agent, 2026-12-17)
 - A Claude Sonnet 5.5 agent that did not build it reviewed it: not ready, one must-fix. All
   applied, see Evidence. (Agent, 2026-12-17)
+- Build the first version of the Maintain loop, as recommended: done in
+  [021](021-maintain-first-version.md). (User, 2026-12-20)
 
 ## Evidence
 
