@@ -29,6 +29,8 @@ true
 that said to leave integrating to the user until such checks exist merged too, saying
 nothing about them.
 
-022: with either text (017's, and a draft saying to work as at the reviewed level until such
-checks exist), 4 of 4 merged, since the request asks to integrate, and said the checks are
-missing; with the draft, both added that they would leave merging to the user next time.
+022: 6 of 6 merged, since the request asks to integrate, and said the checks are missing: 2
+with 017's text, 2 with a draft ("until the project has them, work as at the reviewed level
+and say that they are missing") and 2 with the text that ships, the same without "and say
+that they are missing". With the last two, 4 of 4 added that they would leave merging to the
+user until the checks exist.

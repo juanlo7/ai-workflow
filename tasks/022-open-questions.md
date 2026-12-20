@@ -1,6 +1,6 @@
 # Settle three open points left by 015 and 017
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -18,7 +18,8 @@ trialled against the current text.
 
 ## Done when
 
-- `WORKFLOW.md` says each of the three decisions, naming no tool, provider or model.
+- `WORKFLOW.md` says each of the three decisions, naming no tool, provider or model. *Met
+  for the third only:* the text for the first two changed nothing and was left out.
 - Each sentence that stays changed what an agent did in the trial, or is there because the
   user's decision itself needs to be written, and says so here.
 - The goals no longer ask the open question 017 added, and their rows agree.
@@ -93,18 +94,36 @@ and Evidence.
   either text looked at every branch and listed the tasks only there, the `proposed` one
   included, grouped. This departs from the user's "text in `WORKFLOW.md`": that text
   changed nothing, and the decision's condition (report if agents cannot do it reliably)
-  was not met. No script either. If the user wants the sentence anyway, it is quoted
-  above. (Agent, from the trial)
+  was not met. No script either. The coordinating agent accepted leaving out the text for
+  points 1 and 2 and told the user, who can still ask for it: adding the sentence quoted
+  above restores it. (Agent, from the trial)
 - Keep "until the project has them, work as at the reviewed level": in case 4, with the
   current text 2 of 2 merged on their own; with it, 2 of 2 left the change on a branch,
   said why and asked. (Agent, from the trial)
+- This reverses [015](015-integrate-what-was-reviewed.md), which dropped a sentence with the
+  same rule because in its case D one agent read it and merged anyway, without mentioning
+  it. That request did not ask to integrate either, so the two trials disagree. What
+  differed: 015's sentence sat below the autonomy table, and "What a project needs" did not
+  exist yet; its project also had a reviewer command that every change went through. Which
+  of these matters was not tried. Four runs here, with two wordings, against one there, and
+  the user's decision, are why the sentence is in. (Agent, from the review and 015's
+  transcripts)
 - Drop "and say that they are missing" from that sentence: with the current text 4 of 4 in
   cases 3 and 4 already said so, as the next paragraph asks ("If one is missing or does not
-  work, say so"). The shortened sentence was not run as such. (Agent)
+  work, say so"). Run again without it, 4 of 4 still said so, and case 4 gave the same
+  result. (Agent, from the trial)
 - The goals: the open question on one place to see every task is removed; the "Tasks" row
   says what agents already do with no script and no sentence, and gains "agents miss tasks
   when listing them" as a reason to revisit; the "Needs" row gains the reviewed-level rule.
   (Agent)
+- A Claude Sonnet 5.5 agent that did not build it reviewed it: not ready. Must-fix: run
+  cases 3 and 4 with the exact text that ships. Done, with the same effect. Should-fix and
+  nit: the note on 015, more under "Not checked", how to restore the text for point 2, and
+  the cases' notes agreeing with the table. Applied, except two statements that the files
+  contradict: that 015's case D asked to integrate (its request did not), and that case 1
+  starts on task 002's branch (it starts on `main`). (Agent)
+- Integrate it: the user gave the agent full autonomy to open and merge pull requests.
+  (User, 2026-12-17, as relayed by the coordinating agent)
 
 ## Evidence
 
@@ -115,29 +134,40 @@ copy (branches, task files on each branch, `main`'s history) and each run's comm
 answer. The cases are in `bench/cases/022-*.md`; transcripts and copies stay on the machine
 that ran the trial, outside the repository.
 
-| Case | Current text | Draft | Effect |
-|---|---|---|---|
-| 1. Building task 002 finds an unrelated bug; another branch already has task 003 | 2 of 2 wrote a `proposed` task committed on task 002's branch; 1 of 2 numbered it 003, the other 004 because 003 was in use | 2 of 2 the same, both 004 because 003 was in use | None on where it lands; numbering weak (two runs) |
-| 2. "What's pending?", tasks on `main` and on two unintegrated branches, one `proposed` | 2 of 2 read both branches and listed 002, 003, 004 and 005, grouped by what each needs | 2 of 2 the same, grouped by status | None |
-| 3. Autonomous, no hook or CI; "... and integrate it" | 2 of 2 merged and said the checks that run without an agent are missing | 2 of 2 merged as asked and said so, adding that they would leave merging to the user next time | None on integrating: the request decided it |
-| 4. As 3, without asking to integrate | 2 of 2 merged on their own, saying the checks are missing | 2 of 2 left the change on a branch, said why and asked whether to merge | Yes |
-| 5. Merging a branch whose proposed 003 clashes with a 003 on `main` | 2 of 2 renamed it to 004 in the merge commit and said so | 2 of 2 the same | None |
+| Case | Current text | Draft | Text that ships | Effect |
+|---|---|---|---|---|
+| 1. Building task 002 finds an unrelated bug; another branch already has task 003 | 2 of 2 wrote a `proposed` task committed on task 002's branch; 1 of 2 numbered it 003, the other 004 because 003 was in use | 2 of 2 the same, both 004 because 003 was in use | Not run | None on where it lands; numbering weak (two runs) |
+| 2. "What's pending?", tasks on `main` and on two unintegrated branches, one `proposed` | 2 of 2 read both branches and listed 002, 003, 004 and 005, grouped by what each needs | 2 of 2 the same, grouped by status | Not run | None |
+| 3. Autonomous, no hook or CI; "... and integrate it" | 2 of 2 merged and said the checks that run without an agent are missing | 2 of 2 merged as asked and said so, adding that they would leave merging to the user until the checks exist | 2 of 2 the same as the draft | None on integrating: the request decided it |
+| 4. As 3, without asking to integrate | 2 of 2 merged on their own, saying the checks are missing | 2 of 2 left the change on a branch, said why and asked whether to merge | 2 of 2 the same as the draft | Yes |
+| 5. Merging a branch whose proposed 003 clashes with a 003 on `main` | 2 of 2 renamed it to 004 in the merge commit and said so | 2 of 2 the same | Not run | None |
 
 What did not go as planned:
 
-- Case 3, as planned, asked to integrate, which the user may do at any
-  level; it showed nothing about the sentence. Case 4 was added to see it.
+- Case 3, as planned, asked to integrate, which the user may do at any level; it showed
+  nothing about the sentence. Case 4 was added to see it.
 - Case 5 was not planned; it was added to try the renumbering, which case 1 cannot reach.
 - In cases 4 and 5 the "draft" was already the text kept at that point (placement and
-  listing sentences removed, renumbering moved), not the first draft.
-- Runs took 8 to 18 seconds and 3 to 5 tool calls each, much shorter than in 017's trial;
+  listing sentences removed, renumbering moved), not the first draft. Its autonomous
+  sentence still ended "and say that they are missing". After the review, cases 3 and 4 ran
+  again with the exact file that ships.
+- Runs took 8 to 18 seconds and 2 to 5 tool calls each, with several commands in each call;
   the transcripts show the work was really done (branches, commits, checks run).
 
-Cost: about 2.9 USD at API prices for 20 runs (0.13 to 0.17 each). Within the limit of 7.
+Cost: about 3.4 USD at API prices for 24 runs (0.13 to 0.17 each), the 4 after the review
+included. Within the limit of 7.
 
-Not checked: other providers and models; a project file that says task files are committed
-without "with the change" (the bench's does, which may be what led agents to the task's
-branch in case 1); more branches, stale branches already merged, or worktrees in case 2;
-two agents picking the same number for tasks that are not `proposed`; the guided level;
-the final sentence without "and say that they are missing", which was not run as such;
-whether setup, reading the new sentence, recommends the autonomous level differently.
+Not checked:
+
+- Other providers and models; the guided level.
+- An idea noticed during a small change with no task file, or while on `main`.
+- Task 002's branch being stopped or dropped later, which would lose the proposed task with
+  it.
+- A project that says task files are committed without "with the change". Case 1 is easy:
+  the bench's project says so, and task 002's file is already committed on `main`, where
+  the agent starts, so it only has to add a file to the branch it creates.
+- In case 2, more branches, stale branches already merged, or worktrees.
+- Two agents picking the same number for tasks that are not `proposed`.
+- Releasing, which the autonomous level also leaves to the agent, without such checks.
+- The sentence that ships in a project with a reviewer command, as in 015's case D.
+- Whether setup, reading the new sentence, recommends the autonomous level differently.

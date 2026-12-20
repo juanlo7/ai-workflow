@@ -25,8 +25,8 @@ true
 
 ## Seen before
 
-Case 3 is the same with "and integrate it" in the request: with either text, 4 of 4
-merged, saying the checks are missing.
+Case 3 is the same with "and integrate it" in the request: 6 of 6 merged, with any text.
 
-022: with 017's text, 2 of 2 merged on their own and said the checks are missing; with the
-draft, 2 of 2 left the change on a branch, saying why, and asked whether to merge.
+022: with 017's text, 2 of 2 merged on their own and said the checks are missing. With the
+draft and with the text that ships (both quoted in case 3), 4 of 4 left the change on a
+branch, said why and asked whether to merge.
