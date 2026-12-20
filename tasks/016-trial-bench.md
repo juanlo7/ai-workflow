@@ -6,7 +6,7 @@ Status: done
 
 Every change to [WORKFLOW.md](../workflow/WORKFLOW.md) is kept only if it changes what
 agents do in a trial ([004](004-cost-and-quality.md), [005](005-coordinator.md),
-[012](012-seen-failure.md)). It is what has taught us most, and it is also what costs most
+[012](012-seen-failures.md)). It is what has taught us most, and it is also what costs most
 to repeat: each task rebuilds its small project, its cases and its way of running agents,
 and those live in temporary folders that a restart clears. In 012, six runs at a time on one
 account used up its 5-hour window.
