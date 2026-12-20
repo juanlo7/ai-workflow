@@ -1,0 +1,11 @@
+# Starts workflow-maintain.service every 30 minutes while the user is logged in.
+[Unit]
+Description=Check every 30 minutes whether the check failed on main
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

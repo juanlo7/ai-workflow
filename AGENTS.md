@@ -23,6 +23,8 @@ applies once merged, not while it is being built. Read
   can follow any instruction that changed.
 - **Trials:** the projects, cases and runner for trying a change to `workflow/` are in
   [bench/](bench/README.md).
+- **Maintain:** the loop that answers a failed check on `main` with one draft fix or a
+  note, its limits and its starter are in [maintain/](maintain/README.md).
 - **Never commit** anything from `private/` or personal data.
 - **Keep the core generic.** `workflow/` must not mention this repository, a specific
   provider or a specific tool.
