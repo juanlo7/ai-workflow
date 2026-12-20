@@ -122,6 +122,11 @@ but does not install it.
   pull requests. (User, 2026-12-17, as relayed by the coordinating agent)
 - Enabling the timer and creating the token are left to the user. (Agent)
 - Model: Claude Opus 5.5 for the agent, as this repository's file says for builds. (Agent)
+- The hand-over also refuses when the private check fails in the "before" run, so that a
+  draft cannot quote where personal data is if intake missed it. Checked by the
+  coordinating agent on a planted private failure, with seven stand-in runs repeated on the
+  final code (good, git replace, fsmonitor, scripts/re.py, token, empty tree, b-private):
+  each ended as recorded below. (Agent)
 
 ## Evidence
 

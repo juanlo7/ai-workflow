@@ -111,6 +111,8 @@ def prove(clean, base, sha, since, patterns, record):
     problems = []
     if before_code in (0, 125):
         problems.append("the failure was not reproduced on the failing commit")
+    if "private" in common.failed_checks(before):  # the draft would quote where it is
+        problems.append("the private check fails since the last green commit")
     if after_code != 0 or "ok   private" not in after or "note: no personal patterns" in after:
         problems.append("the check does not pass on the fix, privacy included: %s"
                         % (", ".join(common.failed_checks(after)) or after.strip()[-200:]))
