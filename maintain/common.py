@@ -61,9 +61,10 @@ def remove(path):
 
 
 def safe_read(path, limit=20000):
-    """A regular file the agent wrote, never through a link it planted; at most limit bytes."""
+    """A regular file the agent wrote, never through a link, fifo or device it planted;
+    at most limit bytes."""
     try:
-        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except OSError:
         return ""
     with os.fdopen(fd, "rb") as handle:
@@ -86,8 +87,8 @@ def git_env(extra=None):
 
 def git(repo, *args, check=True, env=None):
     """git in a repository this loop made itself, never in the agent's clone."""
-    result = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True,
-                            env=env or git_env(), timeout=TIMEOUT)
+    result = subprocess.run(["git", "-C", repo, *args], capture_output=True, encoding="utf-8",
+                            errors="replace", env=env or git_env(), timeout=TIMEOUT)
     if check and result.returncode != 0:
         raise RuntimeError("git %s failed: %s" % (" ".join(args), result.stderr.strip()))
     return result.stdout.strip()
@@ -96,10 +97,6 @@ def git(repo, *args, check=True, env=None):
 def clone(remote, dest):
     subprocess.run(["git", "clone", "-q", "--no-local", remote, dest], check=True,
                    env=git_env(), timeout=TIMEOUT, capture_output=True)
-
-
-def is_local_path(url):
-    return os.path.isdir(url)
 
 
 # ------------------------------------------------------------------ the sandbox
@@ -193,7 +190,8 @@ def stop_leftovers():
 
 def run_sandboxed(args, name, timeout=TIMEOUT, **kwargs):
     try:
-        return subprocess.run(args, capture_output=True, text=True, timeout=timeout, **kwargs)
+        return subprocess.run(args, capture_output=True, encoding="utf-8", errors="replace",
+                              timeout=timeout, **kwargs)
     finally:
         stop(name)
 
@@ -306,23 +304,24 @@ def secrets_in(text, secrets):
 # ------------------------------------------------------------------ the ledger
 
 class Ledger:
-    """One JSON line per event; the last line for a key is its state.
+    """One JSON line per event, each with a key and a run folder.
 
     A key is one failure: the checks that failed and the last commit on main that passed.
     Starting a run writes a line with the per-run limit as its cost, so a crash still
-    counts against the day; the end writes the reported cost."""
+    counts against the day; the end writes the reported cost. Spending adds every run,
+    retries of the same failure included."""
 
     def __init__(self, state):
         self.path = os.path.join(state, "ledger.jsonl")
 
-    def entries(self):
+    def entries(self, by="key"):
         last = {}
         if os.path.exists(self.path):
             with open(self.path, encoding="utf-8", errors="replace") as handle:
                 for line in handle:
                     try:
                         entry = json.loads(line)
-                        last[entry["key"]] = entry
+                        last[entry[by]] = entry
                     except (ValueError, KeyError, TypeError):
                         continue  # a half-written line from a crash
         return last
@@ -333,7 +332,7 @@ class Ledger:
             handle.write("\n" + json.dumps(entry, sort_keys=True) + "\n")
 
     def spent_on(self, day):
-        return sum(e.get("cost_usd") or 0 for e in self.entries().values()
+        return sum(e.get("cost_usd") or 0 for e in self.entries("run_dir").values()
                    if e.get("date") == day)
 
 

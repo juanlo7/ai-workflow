@@ -1,10 +1,6 @@
-#!/usr/bin/env python3
 """Step 1: turn a failed check on the main line into a record, or refuse to start.
 
-    python3 maintain/intake.py --source gh:RUN_ID --gh-repo OWNER/NAME --remote URL --dry
-    python3 maintain/intake.py --source local:A..B --remote PATH --dry
-
-Usually called by run.py. With --dry it prints the record and touches no ledger.
+Called by run.py.
 
 Sources:
   gh:RUN_ID   a run of the check workflow, read with gh: it must be a push to main that
@@ -19,15 +15,12 @@ plus one run's limit would pass the daily limit. Everything read from the run is
 outside text: it is quoted as data in the record, never followed.
 """
 
-import argparse
 import hashlib
 import json
 import os
 import subprocess
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common  # noqa: E402
+import common
 
 
 class Refused(Exception):
@@ -35,7 +28,8 @@ class Refused(Exception):
 
 
 def gh_json(*args):
-    result = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=common.TIMEOUT)
+    result = subprocess.run(["gh", *args], capture_output=True, encoding="utf-8", errors="replace",
+                            timeout=common.TIMEOUT)
     if result.returncode != 0:
         raise RuntimeError("gh %s failed: %s" % (" ".join(args), result.stderr.strip()))
     return json.loads(result.stdout) if result.stdout.strip().startswith(("{", "[")) else result.stdout
@@ -48,14 +42,14 @@ def key_of(failed, last_green):
     return "fail-" + hashlib.sha1(text.encode()).hexdigest()[:12]
 
 
-RETRYABLE = ("auth-failed", "transient")
-MAX_TRIES = 3
+MAX_TRIES = 3  # passing errors (usage limit, server error) for one failure
 
 
 def check_limits(ledger, key, per_run, daily):
+    """A rejected login never uses up the attempt; a passing error does after MAX_TRIES."""
     previous = ledger.entries().get(key)
-    if previous and (previous.get("outcome") not in RETRYABLE
-                     or previous.get("tries", 1) >= MAX_TRIES):
+    if previous and not (previous.get("outcome") == "auth-failed" or (
+            previous.get("outcome") == "transient" and previous.get("tries", 1) < MAX_TRIES)):
         raise Refused("%s was already attempted (%s, outcome %s). One attempt per failure: "
                       "look at %s." % (key, previous.get("time"), previous.get("outcome"),
                                         previous.get("run_dir")))
@@ -146,33 +140,3 @@ def intake(source, clone, run_dir, gh_repo=None, workflow="check.yml", patterns=
     with open(os.path.join(run_dir, "record.md"), "w", encoding="utf-8") as handle:
         handle.write(record_text(found["key"], found, found["failed"]))
     return found
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--source", required=True)
-    parser.add_argument("--remote", required=True, help="where to clone the project from")
-    parser.add_argument("--gh-repo")
-    parser.add_argument("--patterns", help="personal patterns file for the private check")
-    parser.add_argument("--dry", action="store_true", help="print the record; no ledger")
-    args = parser.parse_args()
-    if not args.dry:
-        sys.exit("Without --dry, use run.py: it checks the ledger and starts the run.")
-    scratch = common.scratch()
-    try:
-        clone = os.path.join(scratch, "clone")
-        common.clone(args.remote, clone)
-        found = intake(args.source, clone, os.path.join(scratch, "run"), args.gh_repo,
-                       patterns=args.patterns)
-        print(open(os.path.join(scratch, "run", "record.md"), encoding="utf-8").read())
-        print("key %s, failed %s" % (found["key"], found["failed"]))
-    except Refused as why:
-        print("refused: %s" % why)
-        return 1
-    finally:
-        common.remove(scratch)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

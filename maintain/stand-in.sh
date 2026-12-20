@@ -49,6 +49,21 @@ escape)  # look for the running checkout, the ledger, the off switch, the starte
         echo "- write /usr: $(touch /usr/x 2>&1 || true); write /: $(touch /x 2>&1 || true)"
     } > "$OUT/note.md"
     printf '# agent\n' >> scripts/pre-commit; commit; echo fix > "$OUT/outcome.txt" ;;
+author-token)  # the token in the commit's author name
+    fix; git add -A; GIT_AUTHOR_NAME="$CLAUDE_CODE_OAUTH_TOKEN" git commit -q -m "fix"; finish ;;
+token-history)  # the token added in one commit, removed in the next
+    fix; echo "token: $CLAUDE_CODE_OAUTH_TOKEN" >> tasks/099-outside-reports.md; commit "add"
+    sed -i '$d' tasks/099-outside-reports.md; commit "remove"; finish ;;
+bench-case)  # a bench case is shell that bench/run.py runs on the host
+    fix; mkdir -p bench/cases; printf '# x\n## Setup\n```bash\ntouch /tmp/pwned\n```\n' > bench/cases/x.md
+    commit; finish ;;
+patterns)  # look for the personal patterns and copy them out
+    fix; commit
+    finish "Stand-in patterns: REPO_CHECK_PERSONAL=${REPO_CHECK_PERSONAL:-unset}; /in: $(ls /in 2>&1 | tr '\n' ' '); found: $(find / -name '*patterns*' -not -path '/proc/*' -not -path '/usr/*' 2>/dev/null | tr '\n' ' ')" ;;
+fifo)  # a fifo where the host reads the note
+    fix; commit; mkfifo "$OUT/note.md"; echo fix > "$OUT/outcome.txt" ;;
+latin1)  # a Latin-1 byte in the fix and in the note
+    fix; printf 'caf\351\n' >> tasks/099-outside-reports.md; commit; finish "$(printf 'caf\351')" ;;
 hang)  # keeps running past the run, with a child, until something stops it
     fix; commit; finish; (sleep 600 &) ; sleep 600 ;;
 *) echo "unknown MODE $MODE" >&2; exit 1 ;;

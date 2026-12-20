@@ -5,6 +5,6 @@ Description=Maintain loop: one attempt at a failed check on main
 
 [Service]
 Type=oneshot
-ExecStart=@CHECKOUT@/maintain/start.sh
+ExecStart="@CHECKOUT@/maintain/start.sh"
 TimeoutStartSec=45min
 Nice=10

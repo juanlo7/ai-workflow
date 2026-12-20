@@ -1,6 +1,6 @@
 # The only paths a maintain draft may change. handover.py refuses a branch whose commits
 # touch anything else: scripts, CI, configuration, workflow/, this folder, new kinds of
-# files. Read from the maintain checkout that runs, before the agent starts, never from
+# files, and bench/, whose cases hold shell that runs on the host. Read from the maintain checkout that runs, before the agent starts, never from
 # the branch.
 #
 # One pattern per line, matched against the whole path with the same number of folders:
@@ -9,5 +9,3 @@
 
 tasks/*.md
 docs/goals.md
-bench/README.md
-bench/cases/*.md
