@@ -67,16 +67,29 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 
 Commit the result if you like it and the project allows it, then ask for your first change.
 
-To update later, ask your agent to compare the project's copy of `WORKFLOW.md` with
-https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md, replace the
-copy with that file as it is, and tell you what changed and whether your settings need
-anything new, such as the checks and the way to see it working that "What a project needs"
-asks for. The copy is in `workflow/`, or, if the project keeps the workflow out of Git,
-in the local folder its local instructions name. Your settings are in `AGENTS.md`, or that
-folder's `project.md`, and are not replaced.
-
 If the project cannot have files related to AI, they stay in a folder on your machine and
 Git does not see them. [Local files](docs/local-files.md) explains how.
+
+## Update it
+
+The project's copy of `WORKFLOW.md` changes only when you ask. To update it, paste this to
+your agent:
+
+```text
+Update the workflow in this project from https://github.com/juanlo7/ai-workflow
+
+Its copy is workflow/WORKFLOW.md or, if the project keeps the workflow out of Git, the
+WORKFLOW.md in the folder its local instructions name. Note the copy's "Version:" line
+(none means older than version 1) and read the entries newer than it in
+https://raw.githubusercontent.com/juanlo7/ai-workflow/main/CHANGELOG.md. Replace the copy
+with https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md as it
+is. Tell me what changed and, for each "In your project:" line, what the project's own file
+(AGENTS.md, or that folder's project.md) already has and what it lacks. Change that file
+only if I say yes.
+```
+
+The [changelog](CHANGELOG.md) lists every version and what each asks of the project's own
+file, which updates never replace.
 
 ## Current state
 
@@ -89,5 +102,6 @@ updates yet.
 - [The workflow](workflow/WORKFLOW.md): the rules the agent follows.
 - [Philosophy](docs/philosophy.md): the principles behind it.
 - [Goals](docs/goals.md): direction and open questions.
+- [Changelog](CHANGELOG.md): what changed in each version.
 
 [MIT license](LICENSE).

@@ -1,6 +1,6 @@
 # Give the workflow a version and a changelog
 
-Status: waiting for user
+Status: building
 
 ## Intent
 

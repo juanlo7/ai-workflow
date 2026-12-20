@@ -1,5 +1,7 @@
 # Workflow
 
+Version: 1
+
 How an agent takes a request to a finished change. The project's own file
 (`AGENTS.md`) says what the project is, how an agent checks its work there (see
 [What a project needs](#what-a-project-needs)) and its autonomy level. This file holds
