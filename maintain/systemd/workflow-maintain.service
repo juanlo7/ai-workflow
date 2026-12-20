@@ -1,5 +1,5 @@
-# Installed by hand, never by an agent: see maintain/README.md. @CHECKOUT@ is replaced
-# with the absolute path of the checkout of main that the starter runs from.
+# Installed only with the user's yes: see maintain/README.md. CHECKOUT, between @ signs
+# below, is replaced with the absolute path of the checkout of main that the starter runs from.
 [Unit]
 Description=Maintain loop: one attempt at a failed check on main
 
