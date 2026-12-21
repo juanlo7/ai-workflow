@@ -32,22 +32,24 @@ steps. [WORKFLOW.md](workflow/WORKFLOW.md) has the details.
 ```mermaid
 flowchart TD
     ask([Your request]) --> size{Size it}
-    size -->|question| answer[Answer with the evidence]
+    size -->|question| answer[Answer with evidence]
     size -->|small change| small[Branch, check, report]
-    size -->|anything else| shape[Shape: intent, done when and plan in a task file]
-    shape -->|"plan approved by you (guided) or by the agent"| build[Build on a branch]
-    build --> check[Check: evidence for each point of done]
-    check --> handover[Hand over: changed, proof, not verified, to decide]
+    size -->|anything else| shape[Shape a task file]
+    shape -->|plan approved| build[Build on a branch]
+    build --> check[Check each point of done]
+    check --> handover[Hand over]
     small --> integrate{Integrate}
     handover --> integrate
-    integrate -->|guided or reviewed| you[You merge and release]
-    integrate -->|autonomous| agent[The agent merges once checks that run without it pass]
+    integrate -->|guided or reviewed| you[You merge]
+    integrate -->|autonomous| agent[Agent merges]
 ```
 
-The task file holds the intent, the plan, the decisions and the evidence, so another agent
-can continue without the conversation. Its status says where the work stands: `proposed`,
-`shaping`, `building`, `checking`, `waiting for user`, `done` or `stopped`; `done` means
-handed over, not merged.
+Shaping writes the intent, what done means and the plan; you approve the plan at the
+guided level, the agent at the others. The hand-over says what changed, the proof, what
+was not verified and what is left for you to decide. The task file holds the intent, the
+plan, the decisions and the evidence, so another agent can continue without the
+conversation. Its status says where the work stands: `proposed`, `shaping`, `building`,
+`checking`, `waiting for user`, `done` or `stopped`; `done` means handed over, not merged.
 
 On the way, the agent stops and says why if the work turns out wrong or too risky, or the
 same obstacle blocks it twice. It writes ideas outside your request as `proposed` tasks,
