@@ -11,6 +11,16 @@ Checks:
   tasks     every task file has a valid Status and the sections the format requires
   private   no file under private/ and no CLAUDE.local.md is in the files checked or
             added, and nothing added matches a personal pattern
+  version   workflow/WORKFLOW.md's 'Version: N' line is the newest entry of CHANGELOG.md,
+            whose entries go from newest down to 1, each with an 'In your project:' line;
+            and a change to what projects receive (workflow/, docs/local-files.md, or a
+            fenced block of README.md: the setup and update messages) raises the version
+            over the base: the start of --commits, else the parents of --at, else
+            origin/main and where the branch left it. A change counts only if it differs
+            from every base, so merging main or an unrelated change does not need a rise.
+            So --at REV alone passes a merge whose tree equals its second parent, even if
+            that branch never raised the version; a range, as CI checks, catches it. A
+            stale local origin/main can only let a change through, and CI catches it.
 
 The personal patterns are never in the repository: one regular expression per line, in
 the file $REPO_CHECK_PERSONAL names, or else .git/info/personal-patterns. Case is ignored;
@@ -371,10 +381,165 @@ def redact(line, patterns, paths):
     return line
 
 
+# ---------------------------------------------------------------- version
+
+WORKFLOW = "workflow/WORKFLOW.md"
+CHANGELOG = "CHANGELOG.md"
+VERSION_LINE = re.compile(r"^Version: *(\S*)[ \t]*$", re.MULTILINE)
+ENTRY = re.compile(r"^## Version (\S+)[ \t]*$")
+
+
+def fenced_blocks(text):
+    """The lines inside fenced code blocks: in the README, the messages users paste."""
+    blocks, fence = [], None
+    for line in text.split("\n"):
+        if fence:
+            close = FENCE_CLOSE.match(line)
+            if close and close.group(1)[0] == fence[0] and len(close.group(1)) >= len(fence):
+                fence = None
+            else:
+                blocks.append(line)
+            continue
+        match = FENCE_OPEN.match(line)
+        if match and not (match.group(1)[0] == "`" and "`" in match.group(2)):
+            fence = match.group(1)
+            blocks.append("--- block")
+    return "\n".join(blocks)
+
+
+def published(tree):
+    """What setup and updates hand to projects, by name: workflow/, docs/local-files.md
+    and the README's fenced blocks (the setup and update messages)."""
+    parts = {}
+    for path in tree.paths:
+        if path.startswith("workflow/") or path == "docs/local-files.md":
+            parts[path] = tree.blobs[path]
+    if "README.md" in tree.paths:
+        parts["the README's setup or update message"] = fenced_blocks(tree.text("README.md"))
+    return parts
+
+
+def version_of(tree):
+    """(number, problem): the number of WORKFLOW.md's 'Version: N' line, None if it has none."""
+    if WORKFLOW not in tree.paths:
+        return None, None
+    found = VERSION_LINE.findall(tree.text(WORKFLOW))
+    if not found:
+        return None, None
+    if len(found) > 1 or not re.match(r"^[1-9][0-9]*$", found[0]):
+        return None, ("%s: write the version in one line, 'Version: N', N a whole number "
+                      "from 1." % WORKFLOW)
+    return int(found[0]), None
+
+
+def check_version(tree, bases, base_label):
+    """The version line, the changelog, and a rise for every change projects receive.
+
+    Returns (problems, note). bases: the trees the change is compared with, None if none.
+    A change is this one's own when what projects receive differs from every base, so a
+    merge of main or a branch that main has moved past does not count as one."""
+    problems = []
+    version, problem = version_of(tree)
+    if problem:
+        return [problem], None
+    if version is None and CHANGELOG not in tree.paths:
+        if bases and version_of(bases[0])[0] is not None:
+            problems.append("%s has no 'Version: N' line and there is no %s, but %s had them. "
+                            "Put them back." % (WORKFLOW, CHANGELOG, base_label))
+        return problems, None  # before versions existed
+    if version is None:
+        problems.append("%s: no 'Version: N' line. Add one under the title, with the "
+                        "number of %s's newest entry." % (WORKFLOW, CHANGELOG))
+    if CHANGELOG not in tree.paths:
+        problems.append("%s says version %s but there is no %s. Add it, newest entry first, "
+                        "each under '## Version N'." % (WORKFLOW, version, CHANGELOG))
+    else:
+        entries, current = [], None
+        for line in prose_lines(tree.text(CHANGELOG), blank_code=False):
+            match = ENTRY.match(line)
+            if match:
+                current = [match.group(1), False]
+                entries.append(current)
+            elif current and line.startswith("In your project:"):
+                current[1] = True
+        numbers = [e[0] for e in entries]
+        expected = [str(n) for n in range(len(entries), 0, -1)]
+        if not entries:
+            problems.append("%s: no '## Version N' entry." % CHANGELOG)
+        elif numbers != expected:
+            problems.append("%s: entries are '## Version N', newest first, one for each "
+                            "number down to 1. Found: %s." % (CHANGELOG, ", ".join(numbers)))
+        elif version is not None and int(numbers[0]) != version:
+            problems.append("%s says version %d but the newest entry in %s is %s. They must "
+                            "match: raise the line or add the entry." % (
+                                WORKFLOW, version, CHANGELOG, numbers[0]))
+        for number, has_line in entries:
+            if not has_line:
+                problems.append("%s: version %s has no line starting 'In your project:'. Say "
+                                "what a project changes in its own file, or 'nothing'."
+                                % (CHANGELOG, number))
+    if bases is None:
+        return problems, ("no base to compare with, so whether the version rose was not "
+                          "checked. %s" % base_label)
+    mine = published(tree)
+    theirs = [published(b) for b in bases]
+    if all(mine != t for t in theirs) and version is not None:
+        before = max(version_of(b)[0] or 0 for b in bases)
+        if version <= before:
+            changed = sorted(k for k in set(mine).union(*theirs)
+                             if all(mine.get(k) != t.get(k) for t in theirs))
+            problems.append(
+                "this change alters what projects receive (%s) but %s's version is %d, not "
+                "above %d at %s. Raise its 'Version:' line to %d and add '## Version %d' at "
+                "the top of %s: what changed, in a line or two for someone who does not know "
+                "this repository, and 'In your project:' with what to change in the "
+                "project's own file, or 'nothing'.%s"
+                % (", ".join(changed) or "only the version line", WORKFLOW, version, before,
+                   base_label, before + 1, before + 1, CHANGELOG,
+                   " If origin/main moved, merge it first." if base_label == "origin/main"
+                   else ""))
+    return problems, None
+
+
 # ---------------------------------------------------------------- main
 
 REWRITE = ("Rewrite that commit so it never adds it, for example by squashing the branch, "
            "before pushing.")
+
+
+def version_bases(args):
+    """(trees, label): what the version is compared with, and how to name it.
+
+    The start of --commits A..B; else the parents of --at REV; else, for the staged files,
+    origin/main and where HEAD left it."""
+    def rev(name):
+        return subprocess.run(["git", "rev-parse", "--verify", "-q", name + "^{commit}"],
+                              capture_output=True).stdout.decode().strip()
+    if args.commits:
+        if "..." in args.commits:
+            a, b = args.commits.split("...", 1)
+            start = git("merge-base", a or "HEAD", b or "HEAD").decode().strip()
+        elif ".." in args.commits:
+            start = rev(args.commits.split("..", 1)[0] or "HEAD")
+        else:
+            return None, "The range %s has no start." % args.commits
+        where = ("the base of the pull request"
+                 if os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+                 else "the start of the range")
+        return [Tree(start)], "%s (%s)" % (where, start[:12])
+    if args.at:
+        return [Tree(p) for p in parents_of(args.at)], "the parent of %s" % args.at
+    main_rev = rev("origin/main")
+    if not main_rev:
+        return None, "There is no origin/main: fetch it."
+    head = rev("HEAD")
+    bases = [main_rev]
+    if head:
+        fork = subprocess.run(["git", "merge-base", head, main_rev],
+                              capture_output=True).stdout.decode().strip()
+        if fork and fork != main_rev:
+            bases.insert(0, fork)
+    return [Tree(b) for b in bases], "origin/main"
 
 
 def main():
@@ -409,11 +574,14 @@ def main():
         for commit in git("rev-list", "--reverse", args.commits).decode().split():
             changes.append(commit_change(commit))
 
+    bases, base_label = version_bases(args)
+    version_problems, version_note = check_version(tree, bases, base_label)
     results = {
         "links": check_links(tree),
         "names": check_names(tree),
         "tasks": check_tasks(tree),
         "private": check_private(tree, changes, patterns),
+        "version": version_problems,
     }
     paths = set(tree.paths).union(*(change[3][0] for change in changes))
     failed = False
@@ -422,6 +590,8 @@ def main():
         print("%s %s" % ("FAIL" if problems else "ok  ", name))
         for problem in problems:
             print("  " + redact(problem, patterns, paths))
+    if version_note:
+        print("note: " + version_note)
     if patterns is None:
         print("note: no personal patterns in %s, so they were not checked. "
               "Set REPO_CHECK_PERSONAL to a file outside the repository." % patterns_path)
