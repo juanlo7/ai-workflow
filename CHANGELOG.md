@@ -27,6 +27,9 @@ it needs the user's yes. "What a project needs" in `WORKFLOW.md` says more.
   the evidence and stop it.
 - **At the autonomous level,** checks that run without an agent, for example before every
   commit or merge. Until the project has them, agents work as at the reviewed level.
+- **Task files:** whether they are committed or stay local, and where they go if not in
+  `tasks/`.
+- **Commits:** whether commits and pull requests may mention AI, or must disclose it.
 - **Optional:** how its agents are arranged: who builds, who reviews, with which models and
   on which account or provider. If others share the file, accounts go where only the
   user's agents read them.

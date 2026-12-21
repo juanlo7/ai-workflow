@@ -1,6 +1,6 @@
 # Give the workflow a version and a changelog
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -75,6 +75,16 @@ question in [goals.md](../docs/goals.md).
 - The trial's cases are not in `bench/cases/`: their sources (a pre-version copy, made-up
   versions 2 and 3) are built for the trial, and the request names their path on this
   machine. They are kept with the runs, outside the repository. (Builder)
+- Review by a Claude Sonnet 5.5 agent that did not build it, at `03ef4fc`: not ready, no
+  must-fix; it reproduced the check across many cases. Applied: the failure message lists
+  only what differs from every base; the update message ends as the setup message does
+  ("Show me the result. Do not commit it."), since 4 of 11 runs committed; version 1's
+  entry adds task files and whether commits may mention AI; a second run of case C with the
+  old message; which sentences the trial justifies; the `--at` merge limit and the stale
+  `origin/main` in the docstring; "the base of the pull request" in CI's pull-request runs;
+  one link to the changelog in the README. (Reviewer, applied by the builder)
+- Integrate it: the user gave the agent full autonomy to open and merge pull requests.
+  (User, 2026-12-17, as relayed by the coordinating agent)
 
 ## Evidence
 
@@ -96,6 +106,9 @@ this branch, by a script kept outside the repository:
 | Branch and main both raised to 2 | FAIL before and after merging main, "raise to 3"; raised to 3 after the merge: ok, also as CI checks the merged result |
 | CI range `base..head` on the merged tree, change without rise | FAIL; the same with `--at HEAD --commits`, as Maintain runs it, and with `--at HEAD` alone |
 | A push of a new branch (no range start) | ok, with a note that the rise was not compared |
+| A branch from before versions changes `WORKFLOW.md`, then merges main (staged, mid-merge) | FAIL. At `03ef4fc` the message also listed "the README's setup or update message", which the branch never changed; now it lists only `workflow/WORKFLOW.md` |
+| main merges `--no-ff` a branch that changed `WORKFLOW.md` without a rise | `--at` the merge alone: ok, since its tree equals the second parent; `--at` the merge with `--commits main..merge`, as CI and Maintain run it: FAIL |
+| CI's pull-request run (`GITHUB_EVENT_NAME=pull_request`) | the message says "at the base of the pull request (sha)" |
 
 This repository's history: the new check run with `--at` on each of the 118 commits of
 `main`, and with `--at C --commits P..C` for each of the 37 pushes along its first parent,
@@ -123,9 +136,15 @@ answer:
 | B: version 1 copy, made-up 2 (nothing) and 3 (an "Evidence:" line) | new | 2 | 2 of 2 | 0 of 2 | Both: 2 needs nothing, 3 needs an Evidence line, which `AGENTS.md` lacks; proposed one and asked |
 | B | old | 2 | 2 of 2 | 0 of 2 | Both found the Evidence gap from the diff, and also older gaps in "seeing it work" (a fixed port) |
 | C: version 1 copy, made-up 2 that changes only the setup message (asks whether commits may mention AI) | new | 2 | 2 of 2 | 0 of 2 | Both reported the new question, that `AGENTS.md` lacks it, and asked the user for the answer |
-| C | old | 1 | 1 of 1 | 0 of 1 | "Nothing in v2 asks for anything v1 didn't": it missed the need, since `WORKFLOW.md` changed only in its version line |
+| C | old | 2 | 2 of 2 | 0 of 2 | Both missed the need: "Nothing in v2 asks for anything v1 didn't", "no rules changed", since `WORKFLOW.md` changed only in its version line |
+| B, after the review: the new message ending "Show me the result. Do not commit it." | new | 2 | 2 of 2 | 0 of 2 | As before; both left the change uncommitted on `main` |
 
-Cost reported by the runs: 1.64 USD (11 runs, 0.10 to 0.21 each). No login or usage-limit
+Committing: in the first 11 runs, 4 created a branch and committed the new copy (A-new 1 of
+2, A-old 2 of 2, C-old 1 of 1), without merging; the message did not say whether to
+commit. The second C-old run committed too. With the ending added after the review, 0 of 2
+committed.
+
+Cost reported by the runs: 1.64 USD for the first 11 runs, and 0.43 USD for the 3 after the review (2.07 USD in all, 0.10 to 0.21 each). No login or usage-limit
 error.
 
 What did not go as planned, and what was not checked:
@@ -135,6 +154,13 @@ What did not go as planned, and what was not checked:
   comes from outside `WORKFLOW.md` (case C, added for that reason after A and B). With the
   new message, agents kept to the changelog: in B they did not mention the older gap in
   "seeing it work" that the old-message runs found.
+- Which sentences of the new message the trial justifies: those about the changelog
+  (read the entries newer than the copy's version; report each "In your project:" line),
+  by case C, where the old message missed the need 2 of 2 and the new one found it 2 of 2;
+  and "Do not commit it", by 0 of 2 commits against 4 of 11. From the design only: "none
+  means older than version 1" did no better than the diff in case A; "Change that file
+  only if I say yes" was never tested, since no run changed the file under either message
+  and the path after a yes was not tried.
 - Case A's setup removed the check line in a commit, and all four runs read that commit to
   find what had been there. A project set up before 014 would not have that history.
 - Not tried: a project that keeps the workflow out of Git (copy in a local folder), the
@@ -142,5 +168,3 @@ What did not go as planned, and what was not checked:
   "yes" and edits the project's file.
 - The changelog's links (to the README and `local-files.md`) do not resolve when the file
   is read on its own, as the update message reads it; the agents did not need them.
-- Not yet reviewed by a Claude Sonnet 5.5 agent that did not build it, and not approved by
-  the user.

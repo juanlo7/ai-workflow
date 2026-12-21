@@ -18,6 +18,9 @@ Checks:
             over the base: the start of --commits, else the parents of --at, else
             origin/main and where the branch left it. A change counts only if it differs
             from every base, so merging main or an unrelated change does not need a rise.
+            So --at REV alone passes a merge whose tree equals its second parent, even if
+            that branch never raised the version; a range, as CI checks, catches it. A
+            stale local origin/main can only let a change through, and CI catches it.
 
 The personal patterns are never in the repository: one regular expression per line, in
 the file $REPO_CHECK_PERSONAL names, or else .git/info/personal-patterns. Case is ignored;
@@ -483,8 +486,8 @@ def check_version(tree, bases, base_label):
     if all(mine != t for t in theirs) and version is not None:
         before = max(version_of(b)[0] or 0 for b in bases)
         if version <= before:
-            changed = sorted(k for k in set(mine) | set(theirs[0])
-                             if mine.get(k) != theirs[0].get(k))
+            changed = sorted(k for k in set(mine).union(*theirs)
+                             if all(mine.get(k) != t.get(k) for t in theirs))
             problems.append(
                 "this change alters what projects receive (%s) but %s's version is %d, not "
                 "above %d at %s. Raise its 'Version:' line to %d and add '## Version %d' at "
@@ -520,7 +523,10 @@ def version_bases(args):
             start = rev(args.commits.split("..", 1)[0] or "HEAD")
         else:
             return None, "The range %s has no start." % args.commits
-        return [Tree(start)], "the start of the range (%s)" % start[:12]
+        where = ("the base of the pull request"
+                 if os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+                 else "the start of the range")
+        return [Tree(start)], "%s (%s)" % (where, start[:12])
     if args.at:
         return [Tree(p) for p in parents_of(args.at)], "the parent of %s" % args.at
     main_rev = rev("origin/main")

@@ -85,11 +85,8 @@ https://raw.githubusercontent.com/juanlo7/ai-workflow/main/CHANGELOG.md. Replace
 with https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md as it
 is. Tell me what changed and, for each "In your project:" line, what the project's own file
 (AGENTS.md, or that folder's project.md) already has and what it lacks. Change that file
-only if I say yes.
+only if I say yes. Show me the result. Do not commit it.
 ```
-
-The [changelog](CHANGELOG.md) lists every version and what each asks of the project's own
-file, which updates never replace.
 
 ## Current state
 
