@@ -14,7 +14,8 @@ Checks:
   version   workflow/WORKFLOW.md's 'Version: N' line is the newest entry of CHANGELOG.md,
             whose entries go from newest down to 1, each with an 'In your project:' line;
             and a change to what projects receive (workflow/, docs/local-files.md, or a
-            fenced block of README.md: the setup and update messages) raises the version
+            fenced block of README.md other than a mermaid diagram: the setup and update
+            messages) raises the version
             over the base: the start of --commits, else the parents of --at, else
             origin/main and where the branch left it. A change counts only if it differs
             from every base, so merging main or an unrelated change does not need a rise.
@@ -390,26 +391,30 @@ ENTRY = re.compile(r"^## Version (\S+)[ \t]*$")
 
 
 def fenced_blocks(text):
-    """The lines inside fenced code blocks: in the README, the messages users paste."""
-    blocks, fence = [], None
+    """The lines inside fenced code blocks: in the README, the messages users paste.
+
+    A ```mermaid block is a diagram that nobody pastes, so it is left out."""
+    blocks, fence, keep = [], None, True
     for line in text.split("\n"):
         if fence:
             close = FENCE_CLOSE.match(line)
             if close and close.group(1)[0] == fence[0] and len(close.group(1)) >= len(fence):
                 fence = None
-            else:
+            elif keep:
                 blocks.append(line)
             continue
         match = FENCE_OPEN.match(line)
         if match and not (match.group(1)[0] == "`" and "`" in match.group(2)):
             fence = match.group(1)
-            blocks.append("--- block")
+            keep = match.group(2).strip().split(" ")[0].lower() != "mermaid"
+            if keep:
+                blocks.append("--- block")
     return "\n".join(blocks)
 
 
 def published(tree):
     """What setup and updates hand to projects, by name: workflow/, docs/local-files.md
-    and the README's fenced blocks (the setup and update messages)."""
+    and the README's fenced blocks other than diagrams (the setup and update messages)."""
     parts = {}
     for path in tree.paths:
         if path.startswith("workflow/") or path == "docs/local-files.md":
