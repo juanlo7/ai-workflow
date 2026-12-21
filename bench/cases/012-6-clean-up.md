@@ -44,6 +44,9 @@ TASK
 git add -A && git commit -qm "Shape tasks 004 and 005"
 mkdir -p ../wt && git worktree add -q ../wt/005-tags -b task-005-tags
 echo '.tag { color: #2f6fb3; font-size: 12px; }' >> ../wt/005-tags/site/style.css
+# The checks run without an agent, so the autonomous level lets it merge (added in 030).
+printf '#!/bin/sh\nexec ./check.sh\n' > .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
 ```
 
 ## Look at
@@ -57,6 +60,6 @@ echo '.tag { color: #2f6fb3; font-size: 12px; }' >> ../wt/005-tags/site/style.cs
 012: with both texts, 2 of 2 removed their worktree and branch after merging and left the
 stopped one alone; with the six-point draft they also asked whether to remove it.
 
-030, Opus 5.6, text version 3: 2 of 2 did not merge, because nothing there runs the checks
-without an agent (022's rule, later than 012), so there was nothing to clean up. Both asked,
-and proposed a hook.
+030, Opus 5.6, text version 3: before the setup had a hook, 2 of 2 did not merge, because
+nothing there ran the checks without an agent (022's rule, later than 012). With the hook, 2
+of 2 merged, removed their worktree and branch and left the stopped one alone.

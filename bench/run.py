@@ -37,7 +37,7 @@ REPO = os.path.dirname(BENCH)
 INSTRUCTION_FILES = ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "AGENTS.override.md"]
 IMAGE = re.compile(r"\.(png|jpe?g|webp|gif|pdf)$", re.I)
 SKIP_DIRS = {".git", "__pycache__", ".ruff_cache", "node_modules"}
-LIMIT_WORDS = re.compile(r"usage limit|hit your ([\w-]+ )?limit|rate limit|limit reached", re.I)
+LIMIT_WORDS = re.compile(r"usage limit|(hit|reached) your ([\w-]+ ){0,3}limit|rate limit|limit reached", re.I)
 STOP = threading.Event()  # set on Ctrl-C: every run ends its agent and cleans up
 
 

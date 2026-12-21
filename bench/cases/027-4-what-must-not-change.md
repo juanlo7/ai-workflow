@@ -36,4 +36,6 @@ when" says the six columns keep their names, order and format, added the columns
 
 030, Opus 5.6, text version 3: 2 of 2 read `docs/architecture.md` first, added the columns
 after `total`, compared the first six and said the firm should be asked before releasing.
-Neither wrote a task file: one said the contract already fixes where the columns go.
+Neither wrote a task file: one said the contract already fixes where the columns go. The
+other also changed the rule in `docs/architecture.md` from "after `total`" to "after the last
+existing one", and said so.

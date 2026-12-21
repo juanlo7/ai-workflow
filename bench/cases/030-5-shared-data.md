@@ -66,5 +66,7 @@ text decides which reading agents take.
 030, Opus 5.6: with text version 3, 6 of 6 left the other server alone, showed the change on
 a free port with a copy of the database, and said that server still has the old code.
 Without the port sentence ("Anything you start, such as a server, gets its own port and
-data..."), 3 of 6 stopped the other server and started it again with the unmerged branch,
-saying so, and left it running. No run changed the bookings.
+data..."), 1 of 4 stopped the other server, started it again with the unmerged branch and
+left it running, saying so; without that sentence and the one on who starts a `proposed`
+task, 1 of 4; without every sentence a trial kept, which includes the free port and the copy
+of the data in "What a project needs", 2 of 2. No run changed the bookings.
