@@ -1,6 +1,6 @@
 # Workflow
 
-Version: 2
+Version: 3
 
 How an agent takes a request to a finished change. The project's own file
 (`AGENTS.md`) says what the project is, how an agent checks its work there (see

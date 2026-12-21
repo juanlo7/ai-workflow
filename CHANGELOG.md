@@ -10,6 +10,21 @@ Entries also cover the [setup message](README.md#start-using-it) and
 [local files](docs/local-files.md): a project already set up does not receive them again,
 so what they would now write in a project's file is listed here too.
 
+## Version 3
+
+For projects that keep the workflow out of Git ([local files](docs/local-files.md)). Every
+task there loads the instructions the project has committed as well as `project.md`, but
+version 2's advice on what every task needs reached only `project.md`. Setup with local
+files now tells the user when the committed instructions hold what only some tasks need,
+and offers to move it without changing them. `WORKFLOW.md` changes only in its version line.
+
+In your project: if it keeps the workflow in a local folder and the instructions it has
+committed hold what only some tasks need, such as testing rules, release steps or old
+notes, tell the user that every task loads them and offer to move that to documents by
+topic that they link, each with when to read it, as version 2 proposes for the project's
+file. They are committed and others may share them, so only offer it: change nothing
+without the user's yes. Otherwise, nothing.
+
 ## Version 2
 
 Every task reads the project's file, so it now holds only what every task needs, in short
