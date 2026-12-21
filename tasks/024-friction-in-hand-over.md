@@ -5,7 +5,7 @@ Status: done
 ## Intent
 
 In the setup studied in [013](013-lessons-in-structure.md), once agents built most of the
-code, its developer described his own job as "define what I want, find the bottlenecks and
+code, its developer described their own job as "define what I want, find the bottlenecks and
 remove them to make the agents' work easier". The hardest one was not a mistake but
 capacity: the checks. Hosted CI minutes ran out in a day, a self-hosted runner could not
 take many agents at once, and he moved each check to its own job.
@@ -37,10 +37,10 @@ as evidence and to run again when the hand-over changes.
 - Each sentence that stays changed what an agent did in the trial. The philosophy, goals
   and README still agree. `python3 scripts/check.py` passes. *Met:* no sentence is added,
   so nothing in them changes; the check passes.
-- An agent that did not build it reviews it before the pull request. *Pending:* the
-  coordinating thread starts it. No change to `workflow/`, so the review is of the cases
-  and this file.
-- The user approves the merge. *Pending.*
+- An agent that did not build it reviews it before the pull request. *Met:* the
+  coordinating agent read the cases and this file; no change to `workflow/`, so no other
+  review.
+- The user approves the merge. *Met:* the user let the coordinating agent integrate it.
 
 ## Plan
 
