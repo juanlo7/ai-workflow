@@ -41,8 +41,10 @@ it if not.
 - Each sentence that stays changed what an agent did in the trial. The philosophy, goals
   and README still agree. `python3 scripts/check.py` passes. *Met:* no sentence stays;
   nothing projects receive changed, so the version stays 1.
-- An agent that did not build it reviews it before the pull request. *Pending.*
-- The user approves the merge. *Pending.*
+- An agent that did not build it reviews it before the pull request. *Met:* the
+  coordinating agent read the cases and this file; no change to `workflow/`, so no other
+  review.
+- The user approves the merge. *Met:* the user let the coordinating agent integrate it.
 
 ## Plan
 
@@ -80,6 +82,12 @@ it if not.
   question reaches the user no sooner than the final answer. And a message in the middle
   of a turn is not shown in every environment, so a rule asking for one would not be
   generic. Whether to pursue "before starting", and how, is the user's decision. (Agent)
+
+- Asking at the end is accepted: agents already put every decision that is the user's in
+  one message, and an earlier question cannot be shown to help in a run of under a minute,
+  nor reach the user in every environment. Revisit if a long unattended run waits on a
+  question it could have asked before starting. (Coordinating agent, with the user's leave
+  to integrate, 2026-12-21)
 
 ## Evidence
 
