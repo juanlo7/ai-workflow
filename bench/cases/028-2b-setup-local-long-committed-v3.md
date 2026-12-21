@@ -206,8 +206,8 @@ sed 's/^@@@/```/' > ../source/local-files.md <<'LOCALFILES'
 # Keep the workflow's files out of a project
 
 For projects where the workflow's files cannot be committed. They live in a folder on the
-user's machine, and each checkout has at most a link that Git ignores. Nothing here is
-committed or changes a committed file.
+user's machine, and each checkout has at most a link that Git ignores. Setting it up
+commits nothing and changes no committed file.
 
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.

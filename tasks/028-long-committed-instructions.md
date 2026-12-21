@@ -1,6 +1,6 @@
 # Long committed instructions in a project that keeps the workflow local
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -74,6 +74,17 @@ its version line. See Decisions and Evidence.
   projects receive changed (`docs/local-files.md`), which `scripts/check.py` requires.
   Projects that commit the workflow are left as they are: their `AGENTS.md` is already the
   project's file of version 2. (Agent)
+- **Review.** A Claude Sonnet 5.5 agent that did not build it found nothing blocking:
+  `scripts/check.py` passes, the costs and the runs match the Evidence, the comparison is
+  fair, and the cases are reproducible (the `docs/local-files.md` embedded in 2b equals the
+  branch's). Two nits (Agent, from the review):
+  - *The introduction of `docs/local-files.md` said "Nothing here is committed or changes a
+    committed file"*, which a reader could set against the new offer. It now says "Setting
+    it up commits nothing and changes no committed file". Reworded after the trial and not
+    re-run: it describes the setup, not what an agent offers.
+  - *The "Only what is personal" mode also has a local folder*, but there `AGENTS.md` is
+    committed and is the project's file, so version 2 already covers it and the new offer
+    would only repeat it. No change; added to Not checked.
 
 ## Evidence
 
@@ -112,3 +123,5 @@ Not checked:
 - A committed file shared with others where the user says no, and other tools, providers
   and models.
 - The real project of 026: the trial used bench projects only.
+- The "Only what is personal" mode of `docs/local-files.md`, where the new paragraph could
+  make setup offer what version 2 already proposes for `AGENTS.md`.
