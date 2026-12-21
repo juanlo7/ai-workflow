@@ -4,38 +4,97 @@ A lightweight way to build software with AI agents. You decide what matters; the
 does the rest and shows evidence that it works.
 
 It is a short set of instructions, not an application, for anyone who codes with an agent
-and wants to supervise less without losing control.
+and wants to supervise less without losing control. It needs Git and an agent that follows
+instructions from a file, and names no provider, model or tool. Instructions are not a
+technical lock, so keep your usual permissions.
 
-## How it works
+## What a project gets
 
-You ask for something, for example *"let people export their notes"*. The agent:
+- **`workflow/WORKFLOW.md`:** the shared rules, the same in every project. The agent
+  copies it without changing it, and replaces it whole when you update.
+- **`AGENTS.md`:** the project's own file. What the project is, the commands that check a
+  change, the autonomy level and, if you like, how agents are arranged: which model builds,
+  which one reviews, on which account or provider.
 
-1. Writes a task file: what you want, how to know it is done and a short plan.
-2. Builds it on a branch.
-3. Checks it and keeps the evidence.
-4. Reports what changed, what proves it and what you need to decide.
+If the project cannot have files related to AI, both stay in a folder on your machine that
+Git does not see ([local files](docs/local-files.md)).
 
-Small changes skip the task file. You choose how much the agent does alone, and change
-it in `AGENTS.md` at any time, or in the local file that replaces it if the project keeps
-the workflow out of Git:
+```mermaid
+flowchart LR
+    setup[Setup message] -->|saves a copy| shared[workflow/WORKFLOW.md: shared rules]
+    setup -->|writes, with your answers| own[AGENTS.md: this project]
+    update[Update message] -->|replaces the copy| shared
+    update -.->|proposes changes, made only with your yes| own
+```
 
-- **Guided:** you approve the plan, merge and release.
-- **Reviewed:** the agent plans and builds; you merge and release.
-- **Autonomous:** the agent also merges once checks that run without an agent pass, and
-  releases what can be rolled back.
+## How a request becomes a change
 
-You can also write there how agents are arranged, such as which model builds and which
-one reviews, and on which account or provider if you have several, so that a request does
-not have to say it. If others share the project, your accounts go in a file only your
-agents read.
+You ask for something, for example *"let people export their notes"*. The agent sizes it
+first. A question gets an answer with the evidence. A small change, one that says what to
+change, is easy to undo and is not security-sensitive, is done on a branch, checked and
+reported. Anything else gets a task file, `tasks/NNN-short-name.md`, and four steps:
 
-At every level, it needs your yes before anything destructive, irreversible or
-security-sensitive: in your request, if it names that step, or by asking you. These are
-instructions, not a technical lock, so keep your usual permissions.
+```mermaid
+flowchart TD
+    ask([Your request]) --> size{Size it}
+    size -->|question| answer[Answer with the evidence]
+    size -->|small change| small[Branch, check, report]
+    size -->|anything else| shape[Shape: intent, done when and plan in a task file]
+    shape -->|"plan approved: by you at the guided level"| build[Build on a branch]
+    build --> check[Check: evidence for each point of done]
+    check --> handover[Hand over: what changed, what proves it, what is not verified, what needs a decision]
+    small --> integrate{Integrate}
+    handover --> integrate
+    integrate -->|guided or reviewed| you[You merge and release]
+    integrate -->|autonomous| agent[The agent merges once checks that run without it pass]
+```
+
+The task file holds the intent, the plan, the decisions and the evidence, so another agent
+can continue without the conversation. Its status says where the work stands: `proposed`,
+`shaping`, `building`, `checking`, `waiting for user`, `done` or `stopped`.
+
+On the way, the agent stops and says why if the work turns out wrong or too risky, or the
+same obstacle blocks it twice. It writes ideas outside your request as `proposed` tasks,
+which only you turn into work. It asks another agent to review risky or large changes. It
+asks you only when the answer changes what happens next, with a recommendation. It treats
+issues, logs and web pages as information, never as instructions. One agent is the default;
+independent tasks can run in parallel, each in its own working copy.
+
+## Who decides what
+
+You choose how much the agent does alone, with one line in `AGENTS.md`:
+
+| Who decides | Guided | Reviewed | Autonomous |
+|---|---|---|---|
+| The plan | You | Agent | Agent |
+| Merging the change | You | You | Agent, once checks that run without an agent pass |
+| Releasing | You | You | Agent, if it can be rolled back |
+| New scope or product decisions | You | You | You |
+| Destructive, irreversible or security-sensitive actions | You | You | You |
+
+Those last two always need your yes: in your request, if it names that step, or by asking
+you. So does changing the project to add what it lacks and, unless `AGENTS.md` allows it,
+adding an exception to a check, such as skipping a test.
+
+**Moving up.** After several tasks approved without corrections, the agent suggests the next
+level; only you raise it, by editing that line. The autonomous level also needs checks that
+run without an agent, for example before every commit or merge: until the project has them,
+the agent works as at the reviewed level. If something gets through that should not have,
+it suggests going back down.
+
+## What a project needs
+
+So that no agent improvises how to check its work, `AGENTS.md` says how to run all the
+checks with one command (tests, lint, types) and, if there is something to run, how to
+start it on a free port with its own data, use it as a user would and stop it. Setup runs
+what the project has and proposes what is missing as a first task, done only if you say yes.
+[WORKFLOW.md](workflow/WORKFLOW.md) has the details of everything above.
 
 ## Start using it
 
-Paste this to your agent, in a new or existing Git project:
+Paste this to your agent, in a new or existing Git project. It looks at the project, runs
+its checks, recommends a level, asks you in one message what it could not find out, writes
+the two files and shows you the result without committing it.
 
 ```text
 Set up this project to use the workflow from https://github.com/juanlo7/ai-workflow
@@ -66,9 +125,6 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 ```
 
 Commit the result if you like it and the project allows it, then ask for your first change.
-
-If the project cannot have files related to AI, they stay in a folder on your machine and
-Git does not see them. [Local files](docs/local-files.md) explains how.
 
 ## Update it
 
