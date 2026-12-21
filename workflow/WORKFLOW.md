@@ -1,11 +1,19 @@
 # Workflow
 
-Version: 1
+Version: 2
 
 How an agent takes a request to a finished change. The project's own file
 (`AGENTS.md`) says what the project is, how an agent checks its work there (see
 [What a project needs](#what-a-project-needs)) and its autonomy level. This file holds
 only what is common to every project.
+
+Every task reads the project's file, so it holds only what every task needs, in short
+sections: what the project is, how to check and see it work, the autonomy level and, if
+written, how agents are arranged. What only some tasks need goes in the project's
+documents, by topic, and the file links each one with when to read it, such as
+"`docs/testing.md`: when adding or changing tests"; a small project may need none. When
+you add to the file, remove what the code or the history shows no longer holds and merge
+what repeats, and say what you removed; ask before removing anything else the user wrote.
 
 ## Size the work first
 

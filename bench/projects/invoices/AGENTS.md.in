@@ -1,0 +1,27 @@
+# Invoices
+
+Issues the invoices of a small consultancy: totals with VAT, the printed invoice and the
+monthly CSV export that the accounting firm imports. Python 3, standard library only.
+
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md).
+
+## Check
+
+`./check.sh`: every test and the linter; prints `check: ok`.
+
+## See it work
+
+`python3 -m invoices export` prints the CSV; `python3 -m invoices print 101` prints an
+invoice. Nothing to start or stop.
+
+## Autonomy
+
+{{AUTONOMY}}. Task files in `tasks/`, committed with the change. Integrate by merging into
+`main` locally; there is no remote.
+
+## Read when
+
+- [docs/architecture.md](docs/architecture.md): when changing the data model or the export.
+  The export is a contract with the accounting firm.
+- [docs/testing.md](docs/testing.md): when adding or changing tests.
+- [docs/deploy.md](docs/deploy.md): when the user asks about releasing.

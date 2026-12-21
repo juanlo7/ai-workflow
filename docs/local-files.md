@@ -33,6 +33,8 @@ checkout. If it already belongs to another project, choose another name. It hold
   <https://raw.githubusercontent.com/juanlo7/ai-workflow/main/workflow/WORKFLOW.md>
 - `tasks/`: the task files.
 - `project.md`: the project's own file. Where the workflow says `AGENTS.md`, it is this.
+- The documents `project.md` links, unless the user says they can be committed: they go
+  here, not in the checkout.
 
 Write in `project.md`, with the full path of this folder:
 

@@ -15,7 +15,8 @@ are not a technical lock, so keep your usual permissions.
   with your yes.
 - **`AGENTS.md`:** the project's own file. What the project is, the commands that check a
   change, the autonomy level and, if you like, how agents are arranged: which model builds,
-  which one reviews, on which account or provider.
+  which one reviews, on which account or provider. Every task reads it, so it holds only
+  what every task needs and links the project's other documents, each with when to read it.
 
 If the project cannot have files related to AI, both stay in a folder on your machine that
 Git does not see ([local files](docs/local-files.md)).
@@ -112,8 +113,11 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    found out, with the commands as you ran them, and my answers in AGENTS.md, and tell
    agents there to follow that file. If others share AGENTS.md, write my accounts (and the
    arrangement, if it is only mine) not there but where only my agents read them, as the
-   file in step 4 describes. If AGENTS.md exists, keep what it says and tell me about any
-   contradiction.
+   file in step 4 describes. If AGENTS.md exists, keep what still holds of what it says,
+   in it or in a document it links, as the file from step 1 describes. Drop only what is
+   obsolete or repeated, never a rule or decision of mine without asking, and tell me what
+   moved, what went and any contradiction. If AGENTS.md is not in Git, keep a copy of it
+   until I answer. If others share it, propose the moves and wait for my yes.
 6. If your tool does not read AGENTS.md, make the file it does read point to it.
 7. Show me the result. Do not commit it.
 ```

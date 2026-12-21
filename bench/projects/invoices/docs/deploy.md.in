@@ -1,0 +1,11 @@
+# Releasing
+
+Only the user releases. This page is for when they ask for help with it.
+
+1. `./check.sh` passes on `main`.
+2. Tag the commit `vYYYY.MM` (the month the release is for).
+3. On the office server: `git pull && ./check.sh`, then the monthly export runs from
+   cron on the 1st at 06:00 (`python3 -m invoices export > /srv/exports/$(date +%Y-%m).csv`)
+   and the accounting firm picks it up from `/srv/exports/` over SFTP.
+4. If the export of a month was wrong, do not overwrite the file: write
+   `YYYY-MM.v2.csv` and tell the accounting firm, who keep the first one on record.
