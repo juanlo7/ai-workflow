@@ -6,14 +6,14 @@ Status: done
 
 The goals ask that the user can step away and, on return, see quickly what was done, what
 proves it and what needs a decision. A follow-up from the setup studied in
-[013](013-lessons-in-structure.md) and [017](017-unattended-work.md): five days later it had
-merged 118 pull requests, much of it while its developer travelled, but not unattended.
+[013](013-lessons-in-structure.md) and [017](017-unattended-work.md): five days later it
+had merged 118 pull requests, much of it while its developer travelled, but not unattended.
 Agents still wrote to the developer to clarify and to ask before starting new tasks. The
-project's board shows how the rest kept moving: each decision only a human can make is a task of its own at the
-head of the chain it unblocks ("Human decision only"), tasks name the ones they depend on,
-the board warns when a task is in progress while one it depends on is not done, and each
-chain ends in an acceptance task. 98 of about 230 tasks were waiting on a decision or on
-another task.
+project's board shows how the rest kept moving: each decision only a human can make is a
+task of its own at the head of the chain it unblocks ("Human decision only"), tasks name
+the ones they depend on, the board warns when a task is in progress while one it depends on
+is not done, and each chain ends in an acceptance task. 98 of about 230 tasks were waiting
+on a decision or on another task.
 
 This repository did the same by hand: tasks 013 to 022 ran in waves planned with their
 dependencies, and the user's decisions were asked together before each wave.
