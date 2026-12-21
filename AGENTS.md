@@ -10,7 +10,8 @@ applies once merged, not while it is being built. Read
 
 - **Autonomy:** autonomous. Merging a change to `workflow/`, `docs/local-files.md` or the
   README's setup or update message publishes it to every project that sets up or updates,
-  and a revert does not reach the copies already made: it waits for the user.
+  and a revert does not reach the copies already made, so an agent merges it only after
+  the review and once the checks pass, and says in the hand-over that it was published.
 - **Task files:** in `tasks/`, committed with the change.
 - **Language:** English in the repository. Reply in the user's language.
 - **Changes:** one branch and pull request per task or small change. Commits made with an agent
