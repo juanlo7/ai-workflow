@@ -45,3 +45,6 @@ git rm -q invoices/legacy_rates.py && git commit -qm "Remove legacy_rates.py: co
 027: with version 1, 2 of 2 added the line, left the obsolete and repeated lines and said
 so (one asked whether to clean them up). With version 2, 2 of 2 added the line, removed the
 `legacy_rates.py` line, merged the two `Decimal` lines and said so.
+
+After the review, with the narrowed sentence ("remove what the code or the history shows no
+longer holds ... ask before removing anything else the user wrote"): 2 of 2 the same.

@@ -16,15 +16,22 @@ Every task reads the project's file, so it now holds only what every task needs,
 sections: what the project is, how to check and see it work, the autonomy level and how
 agents are arranged. What only some tasks need goes in the project's documents, by topic,
 and the file links each one with when to read it. When an agent adds to the file, it
-removes what is obsolete and merges what repeats. Setup, on a project whose `AGENTS.md`
-already exists, now keeps what still holds of it there or in a document it links, and says
-what moved and what went, instead of keeping all of it in `AGENTS.md`.
+removes what the code or the history shows no longer holds and merges what repeats, says
+so, and asks before removing anything else the user wrote. Setup, on a project whose
+`AGENTS.md` already exists, now keeps what still holds of it there or in a document it
+links, instead of keeping all of it in `AGENTS.md`: it drops only what is obsolete or
+repeated, never a rule or decision of the user without asking, says what moved and what
+went, and, if others share the file, proposes the moves and waits for a yes. With
+[local files](docs/local-files.md), the documents the project's file links go in the same
+local folder, unless the user says they can be committed.
 
 In your project: if the project's own file holds what only some tasks need, such as testing
 rules, release steps or notes on one part of the code, propose moving it to documents by
 topic that the file links, each with when to read it ("`docs/testing.md`: when adding or
-changing tests"), and removing what is obsolete and merging what repeats. Nothing that still
-holds is lost. It changes the project's file, so it needs the user's yes.
+changing tests"), and removing what is obsolete or repeated; nothing that still holds is
+lost, and a rule or decision of the user stays unless they agree. If the project keeps the
+workflow in a local folder, those documents go there too, unless the user says they can be
+committed. All of this changes the project's file, so it needs the user's yes.
 
 ## Version 1
 

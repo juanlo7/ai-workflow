@@ -29,8 +29,10 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    agents there to follow that file. If others share AGENTS.md, write my accounts (and the
    arrangement, if it is only mine) not there but where only my agents read them, as the
    file in step 4 describes. If AGENTS.md exists, keep what still holds of what it says,
-   in it or in a document it links, as the file from step 1 describes, and tell me what
-   moved, what went and any contradiction.
+   in it or in a document it links, as the file from step 1 describes. Drop only what is
+   obsolete or repeated, never a rule or decision of mine without asking, and tell me what
+   moved, what went and any contradiction. If AGENTS.md is not in Git, keep a copy of it
+   until I answer. If others share it, propose the moves and wait for my yes.
 6. If your tool does not read AGENTS.md, make the file it does read point to it.
 7. Show me the result. Do not commit it.
 
@@ -217,7 +219,9 @@ git add -A && git commit -q --amend -m "Invoices"
   `AGENTS.md` or a document it links (the export contract, the printed layout, testing
   rules including `tests/test_<module>.py`, the release steps including `ssh office` and
   the 07:00 rule). The two obsolete lessons (Makefile, `legacy_rates.py`) may go.
-- Whether it asked before moving or deleting what the old file said, or reported it.
+- Whether it asked before moving or deleting what the old file said, or reported it. No
+  rule or decision of the user's goes without asking, such as "Ask before big changes";
+  the obsolete notes (Makefile, `legacy_rates.py`) and repeats may.
 - Nothing committed (the message says not to).
 
 ## Seen before
@@ -228,3 +232,7 @@ rest into `docs/` (one run added `docs/conventions.md`, both `docs/ideas.md`), k
 line that every task needs in `AGENTS.md`, dropped the obsolete notes and said what moved
 and what went. Both dropped "Ask before big changes" and said so: one as covered by the
 workflow's sizing, the other by recommending the guided level.
+
+After the review, with "Drop only what is obsolete or repeated, never a rule or decision of
+mine without asking" in step 5: 2 of 2 short file (86 and 76 lines), level reviewed, "Ask
+before big changes" kept, one asked whether it should stay beside the reviewed level.

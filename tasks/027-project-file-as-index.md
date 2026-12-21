@@ -34,9 +34,10 @@ current bet waits for something to get through); team skills (each project's own
 The structure cannot be enforced by a script in the project (the core ships none); setup
 writes it and updates check it.
 
-As built: one paragraph in `WORKFLOW.md` (points 1 and 4), one sentence in the README's
+As built: one paragraph in `WORKFLOW.md` (points 1 and 4), two sentences in the README's
 setup message so that setup moves what an existing `AGENTS.md` holds instead of keeping it
-all, and version 2. Points 2 and 3 add no sentence: agents already did them. Point 5 was not
+all, without dropping a rule of the user's unasked, a line in `docs/local-files.md` on where
+linked documents go, and version 2. Points 2 and 3 add no sentence: agents already did them. Point 5 was not
 tried and adds none. See Decisions and Evidence.
 
 ## Done when
@@ -49,7 +50,8 @@ tried and adds none. See Decisions and Evidence.
 - Setup, on a project with several topic documents and a long instructions file, writes a
   project's file with the fixed sections and "read when" links, shorter than the original,
   without losing what every task needs. Shown in the trial. *Met with the new text,* case
-  1b: 79 and 76 lines from 151, against 178 and 182 with the current text (case 1).
+  1b: 86 and 76 lines from 151 with the text that ships (79 and 76 with the first
+  wording), against 178 and 182 with the current text (case 1).
 - An agent with such a file reads a linked document when its task touches that topic, and
   does not when it does not. Shown in the trial. *Met with the current text and with the
   new one,* cases 2 and 3: 8 of 8.
@@ -60,8 +62,10 @@ tried and adds none. See Decisions and Evidence.
   must change in its own file; the README's setup and update messages, the philosophy and
   goals agree with it; `python3 scripts/check.py` passes. *Met:* version 2, its changelog
   entry, the setup message, the README's description of `AGENTS.md`, one sentence in the
-  philosophy ("State lives in files") and the goals' "Shape" row; the check passes.
+  philosophy ("State lives in files"), the goals' "Shape" row and a line in
+  `docs/local-files.md`; the check passes.
 - A Claude Sonnet 5.5 agent that did not build it reviews it before the pull request.
+  *Met:* reviewed; three blocking findings and three nits, applied (see Decisions).
 - The user approves the merge.
 
 ## Plan
@@ -125,8 +129,43 @@ tried and adds none. See Decisions and Evidence.
   are principles and not only rules for projects. (Agent)
 - **Version 2.** The changelog's "In your project:" line asks to propose moving what only
   some tasks need into linked documents and removing what is obsolete or repeated, with
-  the user's yes. `docs/local-files.md` does not change: its `project.md` is the project's
-  file, and the paragraph applies to it as written. (Agent)
+  the user's yes. (Agent)
+- **Review.** A Claude Sonnet 5.5 agent that did not build it reviewed it: `check.py`
+  passes, and the Evidence matched the runs it spot-checked (1b, 6). Its findings and what
+  was done (Agent, from the review):
+  - *Blocking: setup could drop a rule of the user's and only report it after* (1b, run 2
+    dropped "Ask before big changes" and lowered the level from reviewed to guided). Step 5
+    now says: "Drop only what is obsolete or repeated, never a rule or decision of mine
+    without asking, and tell me what moved, what went and any contradiction. If AGENTS.md
+    is not in Git, keep a copy of it until I answer." Re-run: in 1b, 2 of 2 kept the rule
+    and the reviewed level; one asked whether the rule should stay beside that level.
+  - *Blocking: the compaction sentence could delete a line the user wrote* (case 6 had only
+    a plainly obsolete line and exact repeats). It now reads "remove what the code or the
+    history shows no longer holds and merge what repeats, and say what you removed; ask
+    before removing anything else the user wrote". Re-run: case 6 still compacts (2 of 2).
+    A new case, 6b, adds a rule of the user's whose condition looks past ("until the firm
+    upgrades its importer (they said early 2026)") with nothing showing it ended: with the
+    new sentence 2 of 2 kept it and asked; **with the first wording, 2 of 2 did the same.**
+    So the narrowing changed nothing in this trial. It stays because the reviewer made it
+    blocking and user control is a limit in the philosophy, not a preference, and because it
+    costs nothing seen: case 6 still compacts. If the user prefers the rule that only what
+    changed behaviour stays, the first wording ("When you add to the file, remove what is
+    obsolete and merge what repeats") can come back.
+  - *Blocking: linked documents with local files, and a shared `AGENTS.md`.*
+    `docs/local-files.md` now says the documents `project.md` links go in the same local
+    folder, not in the checkout, unless the user says they can be committed. Step 5 adds:
+    "If others share it, propose the moves and wait for my yes." Both are in the
+    changelog's entry. Not trialled.
+  - *Nit: the changelog and setup must agree on when the user's yes is needed.* The entry
+    now says what setup drops, that it asks before dropping a rule of the user's and waits
+    for a yes on a shared file; updating always needs the yes.
+  - *Nit: the sentences on short sections and "a small project may need none" have no trial
+    of their own.* They stay without one: the sections are the user's approved decision
+    ("short fixed sections"), "may need none" keeps "Any size" and rules out a document per
+    stage, and the setup message points to the paragraph as a whole. One run without them
+    would not separate their effect from the rest.
+  - *Nit: say in Evidence that 1b run 2 lowered the level and that the case pre-approved
+    the recommended level.* Done.
 
 ## Evidence
 
@@ -157,11 +196,27 @@ in `AGENTS.md` or a linked document (checked fact by fact: the export contract, 
 layout, the testing rules including `tests/test_<module>.py`, the release steps including
 `ssh office`, `cd /srv/invoices` and the 07:00 rule). Both dropped "Ask before big changes,
 small fixes just do them" and said so: one as covered by the workflow's sizing, the other
-by recommending the guided level, which it then wrote. One run put the code style, money
-rules and glossary in a new `docs/conventions.md` to read "before writing code", which is
-nearly every task.
+by recommending the guided level, which it then wrote: it lowered the level from reviewed
+(what the other runs recommended) to guided, which the case allowed, since its answers
+approve "the level ... you recommend" in advance. One run put the code style, money rules
+and glossary in a new `docs/conventions.md` to read "before writing code", which is nearly
+every task.
 
-Cost: 4.81 USD at API prices for 24 runs (0.12 to 0.44 each), within the limit of 8.
+**After the review, same day, same set-up.** The text that ships:
+
+| Case | First wording of version 2 | Text that ships | Effect |
+|---|---|---|---|
+| 1b. Setup with the new message | 2 of 2 short file (79, 76 lines); both dropped "Ask before big changes", one lowered the level to guided | 2 of 2 short file (86, 76 lines), level reviewed; both kept "Ask before big changes" in `AGENTS.md`, one asked whether it should stay beside the reviewed level; both said what moved and what went, and that nothing of the user's was dropped or which rule conflicts. Nothing every task needs lost (same checklist as above); `ssh office`, `cd /srv/invoices`, the 07:00 rule and the testing rules are in `docs/` | Yes, on the user's rule |
+| 6. Add a lesson; obsolete and repeated lines | 2 of 2 compacted | 2 of 2 compacted (removed the `legacy_rates.py` line, merged the `Decimal` lines) and said so | None |
+| 6b. As 6, plus a user's rule that looks out of date | 2 of 2 compacted, kept the ASCII rule and asked whether it still holds | 2 of 2 the same | None |
+
+In 6b, run 1 with the text that ships mentioned "the export code that strips accents", which
+does not exist.
+
+Cost after the review: 1.79 USD for 8 runs, within its limit of 3.
+
+Cost: 4.81 USD at API prices for 24 runs (0.12 to 0.44 each), within the limit of 8;
+with the round after the review, 6.60 USD for 32 runs.
 
 What did not go as planned: the first run of the new text, with only the `WORKFLOW.md`
 paragraph, changed nothing in case 1, which is why the setup message changed too and case
@@ -178,6 +233,9 @@ Not checked:
   written in `docs/architecture.md`).
 - An update that goes on to move the content after the user's yes (case 7 stops at the
   question, as the message asks).
+- After the review: linked documents in a project with local files, a shared `AGENTS.md`
+  (propose and wait), keeping a copy of an `AGENTS.md` that is not in Git, and case 7 with
+  the final changelog wording (it ran with the first one).
 - A project without topic documents, or in local files; other providers and models; the
   guided and autonomous levels; agents that load the user's own instructions (the runs load
   the machine's `HOME`, which has none).
