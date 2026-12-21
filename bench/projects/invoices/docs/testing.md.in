@@ -1,0 +1,14 @@
+# Testing
+
+`./check.sh` runs every test and the linter. A test runs in well under a second; nothing
+touches the network or the clock.
+
+- **Build invoices with `tests/factories.py`** (`make_invoice`), never with the
+  constructors directly, so that a change to the model changes one place.
+- **Never use the real date.** Tests that need "today" use `tests.TODAY`
+  (2026-01-15), never `date.today()`, and pass it explicitly.
+- **Rules on dates test the boundary.** A test of a rule that depends on a date covers
+  the day itself and the day after, not only a date far on either side.
+- **Names say the unit and the behaviour:** `test_<unit>_<behaviour>`, as in
+  `test_totals_round_half_up`.
+- Invoice numbers in tests are in the 9000s, so they never look like real ones.

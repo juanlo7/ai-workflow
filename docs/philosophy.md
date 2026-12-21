@@ -42,7 +42,8 @@ it, shipping it and maintaining it. What it covers today is in [goals.md](goals.
 - **Few skills, and generic ones.** Clear goals and context come before detailed
   recipes. A skill exists only to set up the workflow or to fix a repeated failure.
 - **State lives in files.** Plans, decisions and progress survive a restart, a lost
-  conversation or a change of tool.
+  conversation or a change of tool. What every session reads stays short: it holds what
+  every task needs, points to the rest, and loses what no longer holds.
 
 ## Models get room to work
 

@@ -1,0 +1,23 @@
+# Architecture
+
+- `invoices/core.py`: the data model (`Customer`, `Line`, `Invoice`) and the rules on it:
+  totals, VAT, due dates, `is_overdue`. Amounts are `Decimal`, rounded half up to the cent
+  once per invoice, never per line.
+- `invoices/export.py`: the CSV export.
+- `invoices/printing.py`: the invoice as plain text, as the customer receives it.
+- `invoices/data.py`: sample invoices, until the database exists.
+- `invoices/__main__.py`: the command line.
+
+## The export is a contract
+
+The accounting firm's system imports the CSV that `export.py` writes, every month, and
+reads its columns **by position**, not by name. So:
+
+- Never rename, reorder or remove a column, and never change a column's format (dates are
+  `YYYY-MM-DD`, amounts have a dot and two decimals, no thousands separator).
+- A new column goes at the end, after `total`.
+- `tests/test_export.py` pins the header and one row; change it only by adding to the end.
+
+## VAT
+
+One rate, 21%, on every invoice. Exempt customers are not supported yet.
