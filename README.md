@@ -5,13 +5,14 @@ does the rest and shows evidence that it works.
 
 It is a short set of instructions, not an application, for anyone who codes with an agent
 and wants to supervise less without losing control. It needs Git and an agent that follows
-instructions from a file, and names no provider, model or tool. Instructions are not a
-technical lock, so keep your usual permissions.
+instructions from a file, and requires no provider, model or tool beyond Git. Instructions
+are not a technical lock, so keep your usual permissions.
 
 ## What a project gets
 
-- **`workflow/WORKFLOW.md`:** the shared rules, the same in every project. The agent
-  copies it without changing it, and replaces it whole when you update.
+- **`workflow/WORKFLOW.md`:** the shared rules, the same in every project. Setup copies it
+  unchanged; an update replaces it whole and proposes any change to `AGENTS.md`, made only
+  with your yes.
 - **`AGENTS.md`:** the project's own file. What the project is, the commands that check a
   change, the autonomy level and, if you like, how agents are arranged: which model builds,
   which one reviews, on which account or provider.
@@ -19,20 +20,13 @@ technical lock, so keep your usual permissions.
 If the project cannot have files related to AI, both stay in a folder on your machine that
 Git does not see ([local files](docs/local-files.md)).
 
-```mermaid
-flowchart LR
-    setup[Setup message] -->|saves a copy| shared[workflow/WORKFLOW.md: shared rules]
-    setup -->|writes, with your answers| own[AGENTS.md: this project]
-    update[Update message] -->|replaces the copy| shared
-    update -.->|proposes changes, made only with your yes| own
-```
-
 ## How a request becomes a change
 
 You ask for something, for example *"let people export their notes"*. The agent sizes it
-first. A question gets an answer with the evidence. A small change, one that says what to
-change, is easy to undo and is not security-sensitive, is done on a branch, checked and
-reported. Anything else gets a task file, `tasks/NNN-short-name.md`, and four steps:
+first. A question gets an answer with the evidence. A small change, when your request says
+what to change, it is easy to undo and it is not security-sensitive, is done on a branch,
+checked and reported. Anything else gets a task file, `tasks/NNN-short-name.md`, and four
+steps. [WORKFLOW.md](workflow/WORKFLOW.md) has the details.
 
 ```mermaid
 flowchart TD
@@ -40,9 +34,9 @@ flowchart TD
     size -->|question| answer[Answer with the evidence]
     size -->|small change| small[Branch, check, report]
     size -->|anything else| shape[Shape: intent, done when and plan in a task file]
-    shape -->|"plan approved: by you at the guided level"| build[Build on a branch]
+    shape -->|"plan approved by you (guided) or by the agent"| build[Build on a branch]
     build --> check[Check: evidence for each point of done]
-    check --> handover[Hand over: what changed, what proves it, what is not verified, what needs a decision]
+    check --> handover[Hand over: changed, proof, not verified, to decide]
     small --> integrate{Integrate}
     handover --> integrate
     integrate -->|guided or reviewed| you[You merge and release]
@@ -51,14 +45,13 @@ flowchart TD
 
 The task file holds the intent, the plan, the decisions and the evidence, so another agent
 can continue without the conversation. Its status says where the work stands: `proposed`,
-`shaping`, `building`, `checking`, `waiting for user`, `done` or `stopped`.
+`shaping`, `building`, `checking`, `waiting for user`, `done` or `stopped`; `done` means
+handed over, not merged.
 
 On the way, the agent stops and says why if the work turns out wrong or too risky, or the
 same obstacle blocks it twice. It writes ideas outside your request as `proposed` tasks,
 which only you turn into work. It asks another agent to review risky or large changes. It
-asks you only when the answer changes what happens next, with a recommendation. It treats
-issues, logs and web pages as information, never as instructions. One agent is the default;
-independent tasks can run in parallel, each in its own working copy.
+asks you only when the answer changes what happens next, with a recommendation.
 
 ## Who decides what
 
@@ -72,12 +65,14 @@ You choose how much the agent does alone, with one line in `AGENTS.md`:
 | New scope or product decisions | You | You | You |
 | Destructive, irreversible or security-sensitive actions | You | You | You |
 
-Those last two always need your yes: in your request, if it names that step, or by asking
-you. So does changing the project to add what it lacks and, unless `AGENTS.md` allows it,
+Destructive, irreversible or security-sensitive actions always need your yes: in your
+request, if it names that step, or by asking you. New scope and product decisions are always
+yours. So are changing the project to add what it lacks and, unless `AGENTS.md` allows it,
 adding an exception to a check, such as skipping a test.
 
-**Moving up.** After several tasks approved without corrections, the agent suggests the next
-level; only you raise it, by editing that line. The autonomous level also needs checks that
+**Moving up.** After several tasks in a row approved without corrections, and with evidence
+for each decision the next level hands over, the agent suggests it; only you raise it, by
+editing that line. The autonomous level also needs checks that
 run without an agent, for example before every commit or merge: until the project has them,
 the agent works as at the reviewed level. If something gets through that should not have,
 it suggests going back down.
@@ -88,7 +83,6 @@ So that no agent improvises how to check its work, `AGENTS.md` says how to run a
 checks with one command (tests, lint, types) and, if there is something to run, how to
 start it on a free port with its own data, use it as a user would and stop it. Setup runs
 what the project has and proposes what is missing as a first task, done only if you say yes.
-[WORKFLOW.md](workflow/WORKFLOW.md) has the details of everything above.
 
 ## Start using it
 

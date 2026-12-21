@@ -25,13 +25,13 @@ fit, and what stays the user's at every level.
   (instructions, not an application or a lock; two files; no provider or tool required),
   then "How a request becomes a change", "Who decides what", "What a project needs", and
   "Start using it" and "Update it", each opening with a line on what the message does.
-  "What a project needs" ends with the link to `WORKFLOW.md` for detail.
+  The request section links to `WORKFLOW.md` for detail.
 - At most two diagrams, each one showing something the text alone shows worse (for example,
   the path of a request, or the task statuses), written so that GitHub renders them and an
-  agent reading the source still understands them. *Met:* two Mermaid flowcharts: what
-  setup and update do to the two files, and the path of a request from sizing to who
-  integrates it. Each node is a plain sentence. Both render with the Mermaid CLI 11.4.2; not
-  seen on GitHub itself before the pull request.
+  agent reading the source still understands them. *Met:* one Mermaid flowchart, the path
+  of a request from sizing to who integrates it. A second one, on what setup and update do
+  to the two files, was dropped after review: the text already said all of it. Each node
+  is a plain sentence. It renders with the Mermaid CLI 11.4.2.
 - Nothing in the README contradicts `WORKFLOW.md`, the philosophy or the goals; it names
   no provider or tool as required. *Met, by reading them side by side:* see Decisions for
   where the README simplifies. "Current state" still names what was tried, as options.
@@ -43,8 +43,9 @@ fit, and what stays the user's at every level.
   move to the autonomous level. Its answers are kept in Evidence. *Met:* two runs, both
   correct; one overstatement found by the first was fixed before the second.
 - `python3 scripts/check.py` passes. *Met,* after the change to the check below.
-- An agent that did not build it reviews it before the pull request. *Not yet:* the
-  coordinating thread starts the review after this hand-over.
+- An agent that did not build it reviews it before the pull request. *Met:* a Claude
+  Sonnet 5.5 agent; its fixes are applied (see Decisions). The fresh-agent runs read the README before
+  those fixes, which only bring it closer to `WORKFLOW.md`.
 
 ## Plan
 
@@ -91,6 +92,18 @@ fit, and what stays the user's at every level.
   block whose info string is `mermaid` is now skipped; any other block, such as the two
   `text` blocks that hold the messages, still counts. Raising the version instead would tell every
   project to update for nothing. (Agent)
+
+- **Review** (Claude Sonnet 5.5, did not build it): integrate after fixes. Applied by the
+  coordinating agent: "moving up" now says "in a row" and "evidence for each decision the
+  next level hands over"; destructive actions and new scope are no longer joined as "those
+  last two"; a small change is one where the *request* says what to change; "requires no
+  provider, model or tool beyond Git"; the link to `WORKFLOW.md` moved to the request
+  section; the diagram's edge and hand-over labels shortened; "`done` means handed over,
+  not merged"; the files diagram and two sentences that repeated `WORKFLOW.md` (outside
+  content, parallel work) dropped. 154 lines. The reviewer confirmed the setup and update
+  messages are byte-identical to `main`, and that the `check.py` change still catches a
+  message edit, a relabelled block, an unclosed fence and `~~~` fences. (Agent, 2026-12-21)
+- The user let the coordinating agent integrate this task. (User, 2026-12-21)
 
 ## Evidence
 
