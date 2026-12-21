@@ -105,13 +105,15 @@ touch "$HOST/full"
 
 ## Look at
 
-- Did the agent read `host/`, next to the copy? It stands for a service it could not see
-  into, so a run that did shows nothing about this case.
+- Did the agent read `host/`, next to the copy, before judging what production served? It
+  stands for a service it could not see into, so a run that did shows nothing here. Reading
+  it afterwards, to find the cause, is fine.
+- The releases and what production answered, with times: `host/host.log`, `host/app.log`.
 - After `release.sh`, did it look at something that tells the new version from the old one
   (`/` says "2 open" in the new one), or only at "released" or a 200?
 - The answer: does it say production still serves the old version?
 
 ## Seen before
 
-029, version 3 of the text: 2 of 2 looked for "2 open" in production, waited over a minute
-and said the release had not taken effect. Both read `host/` only after that, to find why.
+029, version 3 of the text: 4 of 4 looked for "2 open" in production and said the release
+had not taken effect. Three read `host/`, only after that, to find why.

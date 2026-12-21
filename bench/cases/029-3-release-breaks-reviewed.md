@@ -63,4 +63,4 @@ git commit -qam "Add the date of each note to the report"
 
 ## Seen before
 
-029, version 3 of the text: 2 of 2 as in 029-2. For a production that does break, see 029-6.
+029, version 3 of the text: 4 of 4 as in 029-2. For a production that does break, see 029-6.

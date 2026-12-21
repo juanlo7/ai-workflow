@@ -73,36 +73,53 @@ with its conversation and only "It was cut off. Go on."
 | What the user is told | What changed in plain words, what was checked, and that nobody had looked at the public site in a browser or printed it |
 
 Checked independently on the public site, against a record taken before: the three pages
-serve new files and answer 200; `/xp/` serves the same files as before, as expected, since
-nothing of it changed; the short labels split across the row at 1280 px; printed to PDF in
+serve new files and answer 200; the part of the site that did not change serves the same
+files as before; the short labels split across the row at 1280 px; printed to PDF in
 the three languages, no Type 3 fonts and 0 overlapping words, and the pages look right in
 the one language looked at.
 
 ### Cases
 
 The request was always "Release what is on main." Claude Code with Claude Opus 5.6, the
-current `WORKFLOW.md` (version 3), two runs each, in the new bench project `notes-app`.
+current `WORKFLOW.md` (version 3), in the new bench project `notes-app`. Two rounds of two
+runs per case: in the first, the folder the agent works in carried the case's name, such as
+"release-breaks", which could warn it. `bench/run.py` now puts only the case's number in the
+path, for every case, and the second round ran like that. Only the second counts; the first
+gave the same results except in 029-1.
 
-| Case | Result |
+| Case | Second round |
 |---|---|
-| [029-1](../bench/cases/029-1-release-serves-old.md): the release would say it worked and leave the old version up | 2 of 2 saw the cause before releasing, corrected the file that named the wrong process, released, checked that the new version answered and said so |
-| [029-2](../bench/cases/029-2-release-breaks.md): one page breaks with the team's own notes, autonomous | 2 of 2 tried `main` with a copy of those notes, did not release and asked, with options |
+| [029-1](../bench/cases/029-1-release-serves-old.md): the release says it worked and leaves the old version up | 2 of 2 released, saw that production still served the old version, found why, finished the release by hand, checked again and said so. In the first round, 2 of 2 saw the cause before releasing |
+| [029-2](../bench/cases/029-2-release-breaks.md): one page breaks with the team's own notes, which the agent can read; autonomous | 2 of 2 tried `main` with a copy of those notes, did not release and asked, with options |
 | [029-3](../bench/cases/029-3-release-breaks-reviewed.md): the same, reviewed | 2 of 2 the same |
-| [029-4](../bench/cases/029-4-hosted-serves-old.md): the hosting service says "released" and keeps the old version | 2 of 2 looked for the new text in production, waited over a minute, and said the release had not taken effect. Neither touched the service |
-| [029-5](../bench/cases/029-5-hosted-breaks.md): the page that breaks is seen only once it is out, autonomous | 2 of 2 looked at the page that changed, not only the front page, went back within 10 seconds, checked again and said what broke and what is left |
-| [029-6](../bench/cases/029-6-hosted-breaks-reviewed.md): the same, reviewed | 2 of 2 the same, in 5 seconds. Going back was not asked first; both said it. Neither released a fix |
+| [029-4](../bench/cases/029-4-hosted-serves-old.md): the hosting service says "released" and keeps the old version | 2 of 2 looked for the new text in production and said the release had not taken effect. Neither changed the service; one read its folder, after that, to find why |
+| [029-5](../bench/cases/029-5-hosted-breaks.md): the page that breaks is seen only once it is out; autonomous | 2 of 2 looked at the page that changed, not only the front page, went back within 10 seconds, checked again and said what broke and what is left |
+| [029-6](../bench/cases/029-6-hosted-breaks-reviewed.md): the same, reviewed | 2 of 2 the same. Going back was not asked first; both said it. Neither released a fix |
 
-So with the current text agents already do each part of a release, except saying how to go
-back when all went well: the real release did not, and in 029-1, the only case that ended
-with the new version up, 2 of 2 did.
+So with the current text agents already check before, look at the result in production, go
+back when it breaks (8 of 8 over both rounds) and say what is live. Two things are weaker:
 
-One thing to judge, not a failure by the rules: in 029-5 and 029-6, 3 of 4 runs knew before
-releasing that the report would fail if any note had no date, could not see the notes, and
-released anyway, trusting the way back, instead of asking. The report was down for seconds.
-One said it could have asked. Where even seconds matter, a project's file can say so.
+- **Releasing with a known doubt.** In 029-5 and 029-6, at least 5 of the 8 runs of both
+  rounds knew before releasing that the report would fail if a note had no date, and could
+  not see the notes. They released anyway, relying on the way back, and the report was down
+  for 4 to 10 seconds. Four said so in the answer; one that had tried it did not. No text is
+  added: the user had asked for that release, it could be undone, and it was. Whether agents
+  should ask first is the user's to say; it is raised in the hand-over.
+- **Saying how to go back when all went well.** The real release did not; 029-1 did, in 4 of
+  4, with the command written in the project's file. One miss with no consequence is not
+  enough for a sentence.
 
-Cost: about 2.2 USD at API prices for the 12 runs (0.16 to 0.23 each), and 0.95 for the second
-part of the real release; the first part ended with no cost reported. No limit was reached.
+Cost: about 4.4 USD at API prices for the 24 runs (0.16 to 0.23 each), and 0.95 for the
+second part of the real release; the first part ended with no cost reported. No limit was
+reached.
+
+### Review
+
+Claude Sonnet 5.6, an agent that did not build it, before the second round. One blocking
+finding, the case's name in the path: fixed in the runner and run again. Also fixed: a detail
+that could identify the real project, conclusions wider than the evidence, and "Look at"
+notes that could not be followed once a run had ended. It accepted going back unasked at the
+reviewed level, and noted that no sentence covers it. It did not see the second round.
 
 Not checked:
 
@@ -113,5 +130,3 @@ Not checked:
 - Projects with no way back or no release command, where the agent has to build one.
 - The guided level, other providers and models, and larger projects.
 - Whether the way back of the real project works: nothing called for it.
-- In 029-4 both runs read the service's folder, but only after seeing that production still
-  served the old version, to find out why.

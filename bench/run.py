@@ -498,7 +498,11 @@ def main():
         sys.exit("--out refused: %s. Choose a folder with no repository or agent "
                  "instructions above it." % found)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    batch_dir = os.path.join(out, "%s-%s-%s" % (stamp, args.case_name, label))
+    # The agent sees this path: only the case's number goes in it, never the words of its name,
+    # which can say what is about to go wrong.
+    number = re.match(r"\d+-\d+[a-z]?(?=-|$)", args.case_name)
+    batch_dir = os.path.join(out, "%s-%s-%s" % (
+        stamp, number.group() if number else hashlib.sha256(args.case_name.encode()).hexdigest()[:8], label))
     os.makedirs(batch_dir)
     shutil.copy(case_path, os.path.join(batch_dir, "case.md"))
     shutil.copy(args.workflow, os.path.join(batch_dir, "WORKFLOW.md"))
