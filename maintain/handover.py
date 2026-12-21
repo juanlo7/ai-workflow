@@ -150,7 +150,7 @@ def handover(clean, base, since, branch, failed, record, out, patterns, allowed_
                 % error.stderr.decode("utf-8", "replace").strip()[-200:]], None
     message = ("Fix the %s check failing on main since %s\n\nDrafted by the maintain loop: "
                "the agent's note and the before and after are in the pull request.\n\n"
-               "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+               "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n"
                % (", ".join(failed) or "repository", base[:12]))
     sha = subprocess.run(["git", "-C", clean, "commit-tree", tree, "-p", base, "-m", message],
                          capture_output=True, encoding="utf-8", errors="replace",

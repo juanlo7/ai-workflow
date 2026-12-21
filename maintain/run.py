@@ -136,7 +136,7 @@ def main():
     parser.add_argument("--state", default=common.default_state())
     parser.add_argument("--per-run-usd", type=float, default=2.0)
     parser.add_argument("--daily-usd", type=float, default=4.0)
-    parser.add_argument("--model", default="claude-opus-5-5")
+    parser.add_argument("--model", default="claude-opus-5-6")
     parser.add_argument("--timeout", type=int, default=1800, help="seconds for the agent")
     parser.add_argument("--max-lines", type=int, default=40)
     parser.add_argument("--stand-in", help="trials only: a script run instead of the agent")
