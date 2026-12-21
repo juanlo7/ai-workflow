@@ -30,6 +30,7 @@ checked and reported. Anything else gets a task file, `tasks/NNN-short-name.md`,
 steps. [WORKFLOW.md](workflow/WORKFLOW.md) has the details.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     ask([Your request]) --> size{Size it}
     size -->|question| answer[Answer with evidence]
