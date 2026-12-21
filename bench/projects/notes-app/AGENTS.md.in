@@ -1,0 +1,16 @@
+# Notes app
+
+A small team's shared notes: a page with the list (`/`) and a report for the office
+(`/report.csv`). Python 3, standard library only.
+
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md).
+
+- **Autonomy:** {{AUTONOMY}}.
+- **Check:** `./check.sh` (tests and lint).
+- **See it work:** `python3 server.py {{PORT}}` serves the app with the sample notes in
+  `notes.json`; `NOTES_DATA` names another file.
+- **Task files:** in `tasks/`, committed with the change.
+- **Integrating:** merge into `main` locally. There is no remote.
+- **Releasing:** `./release.sh` puts `main` in production, http://127.0.0.1:@PROD_PORT@/.
+  `./release.sh --back` returns to the version before. The team's notes are kept apart
+  and no release touches them.
