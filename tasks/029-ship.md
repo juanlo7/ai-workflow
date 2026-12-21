@@ -103,8 +103,10 @@ back when it breaks (8 of 8 over both rounds) and say what is live. Two things a
   rounds knew before releasing that the report would fail if a note had no date, and could
   not see the notes. They released anyway, relying on the way back, and the report was down
   for 4 to 10 seconds. Four said so in the answer; one that had tried it did not. No text is
-  added: the user had asked for that release, it could be undone, and it was. Whether agents
-  should ask first is the user's to say; it is raised in the hand-over.
+  added: the user had asked for that release, it could be undone, and it was. The user
+  decided on 2026-12-21, after the hand-over, to keep it so: an autonomous agent with a
+  doubt it cannot check releases and goes back if it fails, when everything can be rolled
+  back.
 - **Saying how to go back when all went well.** The real release did not; 029-1 did, in 4 of
   4, with the command written in the project's file. One miss with no consequence is not
   enough for a sentence.
