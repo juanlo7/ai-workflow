@@ -30,7 +30,7 @@ Steps:
 3. Fix, if none of those holds: create branch `{branch}` from main, make the smallest change
    that restores what the project already decided (prefer keeping what the newest change
    decided), and commit it with a message that says what broke and which commit broke it,
-   ending with the line `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. One
+   ending with the line `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`. One
    commit. Run the check command with `--at {branch} --commits main..{branch}` and make sure
    it passes.
 4. Write {out}/note.md: what failed, the commit that introduced it, what you did and why,

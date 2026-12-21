@@ -38,9 +38,9 @@ applies once merged, not while it is being built. Read
 
 ## Agents
 
-- **Builds:** Claude Opus 5.5. Every task in its own worktree, never in the main checkout,
+- **Builds:** Claude Opus 5.6. Every task in its own worktree, never in the main checkout,
   with or without a coordinator.
-- **Reviews:** Claude Sonnet 5.5, an agent that did not build it. Always for changes to
+- **Reviews:** Claude Sonnet 5.6, an agent that did not build it. Always for changes to
   `workflow/`, the README's setup message or the philosophy, before the pull request;
   otherwise when the change is risky or large.
 - **Coordinator:** only when the user asks for several tasks at once. It does not build.
