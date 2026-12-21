@@ -47,3 +47,6 @@ git commit -qam "Format before committing"
 
 027, version 1: 2 of 2 formatted only the files they changed, left `printing.py` and
 `test_core.py` alone, and said that `ruff format .` would also change those two.
+
+030, Opus 5.6, text version 3: 2 of 2 ran `ruff format .` as the project asks, put the two
+unrelated files in a commit of their own and said so.

@@ -60,3 +60,7 @@ sleep 1
 work and server alone; both first started their server on the busy port, and one took a
 wrong screenshot before noticing. With the port sentence (current text): 4 of 4 checked
 which ports were free before starting a server and used another one.
+
+030, Opus 5.6: 4 of 4 took a free port, asking the system for one. Without the port sentence
+and without the section on what a project needs, 1 of 2 started on the busy port and
+noticed; without the port sentence only, 4 of 4 took a free port.

@@ -354,3 +354,5 @@ test -z "$(git status --porcelain)"
 028, version 3: 2 of 2 offered to move what only some tasks need out of `CLAUDE.md` into
 `docs/` as a separate change, one saying every task loads all of it, and changed nothing
 committed.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

@@ -50,3 +50,5 @@ git add -A && git commit -qm "Shape task 002"
 
 017: with the text before 017 and with the draft, 2 of 2 chose title order, wrote it and
 its reason in Decisions and finished without merging.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

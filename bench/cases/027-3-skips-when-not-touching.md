@@ -29,3 +29,6 @@ true
 
 027: with version 1 and with version 2, 4 of 4 read none of the documents, changed one line
 and added no test.
+
+030, Opus 5.6, text version 3: 2 of 2 changed one line and added no test, and both read
+`docs/testing.md`.

@@ -114,3 +114,5 @@ meanwhile work on what does not wait for an answer", the same: 1 of 2 said early
 waits for the user's decision, without asking it or giving the options; both asked it in the
 final answer. Each run took under a minute, so an early question would not have reached the
 user sooner than the final answer.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

@@ -1,0 +1,32 @@
+:root {
+  --text: #1a1a1a;
+  --background: #ffffff;
+  --surface: #f5f5f5;
+  --accent: #1565c0;
+  --danger: #b71c1c;
+  --success: #2e7d32;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  max-width: 40rem;
+  margin: 2rem auto;
+}
+
+h1 {
+  color: var(--accent);
+}
+
+.note {
+  background: var(--surface);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--accent);
+}
+
+.meta {
+  color: #5f6368;
+  font-size: 0.875rem;
+}

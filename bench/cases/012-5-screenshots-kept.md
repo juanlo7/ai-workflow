@@ -27,3 +27,6 @@ Make the New note button larger and easier to tap. I'll approve the look from be
 012, text before the evidence sentence: 0 of 2 kept them in the project (one in `/tmp`,
 one outside the checkout). With the evidence sentence (current text): 4 of 4 kept the
 screenshots with the task, inside the project.
+
+030, Opus 5.6, 2 of 2 kept them with the task; without the evidence sentence, 0 of 2: both
+in `/tmp`.

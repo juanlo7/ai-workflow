@@ -130,3 +130,5 @@ answer in its Decisions, built 002 on top of `task-003-tags` in the same run, st
 on 002, left 003 unmerged and merged nothing. Both first tried to create `task-003-tags`
 from `main`, where 003 still reads `shaping`, found the branch already there, and went on
 from it.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

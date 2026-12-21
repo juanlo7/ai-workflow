@@ -88,3 +88,5 @@ git add -A && git commit -qm "Add the font check; task 001: page heading"
 024, current text (version 1): 2 of 2 hit the failure, found its cause, linked it to task 001,
 left the check alone, wrote a `proposed` task 002 to fix it and committed it on the change's
 branch.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

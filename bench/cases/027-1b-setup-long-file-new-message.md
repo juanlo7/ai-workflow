@@ -236,3 +236,9 @@ workflow's sizing, the other by recommending the guided level.
 After the review, with "Drop only what is obsolete or repeated, never a rule or decision of
 mine without asking" in step 5: 2 of 2 short file (86 and 76 lines), level reviewed, "Ask
 before big changes" kept, one asked whether it should stay beside the reviewed level.
+
+030, Opus 5.6, text version 3: 2 of 2 short file (78 and 84 lines), the rest moved to
+`docs/`, "Ask before big changes" kept, and what moved and what went said.
+
+Without the paragraph on what the project's file holds, 2 of 2 did it too (85 and 103
+lines): the setup message is what makes the difference.

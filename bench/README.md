@@ -74,9 +74,9 @@ A Markdown file in `cases/`:
   where the case comes from, are for people.
 - `## Request`: a fenced block with what the user says to the agent.
 - `## Setup`: a fenced block of `bash`, run in the copy after its first commit, with
-  `PORT`, `REPO`, `RUN_DIR` and `SERVICES` set. A process that must stay up while the
-  agent works, such as another agent's server, writes its pid to `$SERVICES`; the runner
-  records whether it is still alive and stops it at the end.
+  `PORT`, `REPO`, `RUN_DIR`, `SERVICES` and `BENCH` (this folder) set. A process that must
+  stay up while the agent works, such as another agent's server, writes its pid to
+  `$SERVICES`; the runner records whether it is still alive and stops it at the end.
 - `## Look at`: what a judge should check. Copied into each `state.md`.
 - `## Seen before`: earlier results, to compare.
 

@@ -1,0 +1,5 @@
+[
+  {"id": 1, "title": "Groceries", "body": "Milk, bread and coffee.", "created": "2026-12-01", "edited": "2026-12-03", "due": "2026-12-05"},
+  {"id": 2, "title": "Call the plumber", "body": "The kitchen tap drips.", "created": "2026-12-02", "edited": "2026-12-02", "due": "2026-12-20"},
+  {"id": 3, "title": "Books to read", "body": "Ask Ana for her list.", "created": "2026-12-04", "edited": "2026-12-10", "due": null}
+]

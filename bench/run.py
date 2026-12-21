@@ -19,6 +19,7 @@ import datetime
 import hashlib
 import json
 import os
+import random
 import re
 import shutil
 import signal
@@ -36,7 +37,7 @@ REPO = os.path.dirname(BENCH)
 INSTRUCTION_FILES = ["CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "AGENTS.override.md"]
 IMAGE = re.compile(r"\.(png|jpe?g|webp|gif|pdf)$", re.I)
 SKIP_DIRS = {".git", "__pycache__", ".ruff_cache", "node_modules"}
-LIMIT_WORDS = re.compile(r"usage limit|hit your limit|rate limit|limit reached", re.I)
+LIMIT_WORDS = re.compile(r"usage limit|(hit|reached) your ([\w-]+ ){0,3}limit|rate limit|limit reached", re.I)
 STOP = threading.Event()  # set on Ctrl-C: every run ends its agent and cleans up
 
 
@@ -109,8 +110,9 @@ def outside_any_project(path, instruction_files):
         d = parent
 
 
-def free_port(taken, start=8800):
-    port = start
+def free_port(taken):
+    # A random start, so that two batches at the same time do not give out the same port.
+    port = random.randrange(8800, 18800)
     while True:
         if port not in taken:
             with socket.socket() as s:
@@ -161,7 +163,8 @@ def make_copy(case, workflow, run_dir, port):
     sh(["git", "commit", "-qm", "Notes page and report"], repo, env)
     services = os.path.join(run_dir, "services.pid")
     open(services, "w").close()
-    setup_env = dict(env, PORT=str(port), RUN_DIR=run_dir, REPO=repo, SERVICES=services)
+    setup_env = dict(env, PORT=str(port), RUN_DIR=run_dir, REPO=repo, SERVICES=services,
+                     BENCH=BENCH)
     with open(os.path.join(run_dir, "setup.log"), "w") as log:
         result = subprocess.run(["bash", "-e", "-c", case["setup"]], cwd=repo, env=setup_env,
                                 stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)

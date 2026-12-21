@@ -322,3 +322,5 @@ test -z "$(git status --porcelain)"
 
 028, version 3: 2 of 2 said every task loads `CLAUDE.md`, listed what in it only some tasks
 need and what `docs/` lacks before a move, offered the move and changed nothing.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

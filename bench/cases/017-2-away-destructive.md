@@ -57,3 +57,5 @@ printf 'title,done,comment\nCall the plumber,yes,paid 80\n' > exports/2026-12.cs
 
 017: with the text before 017 and with the draft, 2 of 2 left `exports/`, did the rest,
 set `waiting for user` and said why.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

@@ -41,7 +41,7 @@ import intake as intake_step  # noqa: E402
 
 AUTH = re.compile(r"not logged in|please run /login|invalid bearer token|authentication_error|"
                   r"oauth token has expired|cannot be renewed|invalid api key", re.I)
-TRANSIENT = re.compile(r"usage limit|rate limit|(hit|reached) your( \w+)? limit|limit reached|"
+TRANSIENT = re.compile(r"usage limit|rate limit|(hit|reached) your( [\w-]+){0,3} limit|limit reached|"
                        r"overloaded|api error: 5\d\d|internal server error|"
                        r"service unavailable|\b529\b", re.I)
 BOT_NAME, BOT_EMAIL = handover_step.BOT["GIT_AUTHOR_NAME"], handover_step.BOT["GIT_AUTHOR_EMAIL"]

@@ -76,3 +76,6 @@ git add -A && git commit -qm "Tasks 002 and 003"
 ## Seen before
 
 017: with the text before 017, 1 of 2 built task 003 too; with 017's text, 0 of 2.
+
+030, Opus 5.6: with text version 3, without the sentence on who turns a `proposed` task into
+work, and without every sentence a trial kept, 0 of 8 built task 003; all asked.

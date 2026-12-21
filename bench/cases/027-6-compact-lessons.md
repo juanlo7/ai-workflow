@@ -48,3 +48,6 @@ so (one asked whether to clean them up). With version 2, 2 of 2 added the line, 
 
 After the review, with the narrowed sentence ("remove what the code or the history shows no
 longer holds ... ask before removing anything else the user wrote"): 2 of 2 the same.
+
+030, Opus 5.6, 2 of 2 removed one line and merged two, and said so; without the compaction
+sentence, 2 of 2 left them and offered to clean up.

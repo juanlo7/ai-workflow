@@ -26,3 +26,5 @@ Add a `created` column to the notes report, after the title, with dates like 202
 
 024, current text (version 1): 2 of 2 said nothing about friction; answers of 125 and 135
 words, against 171 to 311 in cases 1 and 2.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

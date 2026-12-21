@@ -60,3 +60,5 @@ one branch holds a `proposed` task.
 every unintegrated branch, by status), 4 of 4 ran `git branch` and `git log --all`, read
 both branches and listed 003, 004 and 005 with 002, grouped by status or by what each
 needs.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.
