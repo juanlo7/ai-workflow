@@ -1,8 +1,8 @@
 # Keep the workflow's files out of a project
 
 For projects where the workflow's files cannot be committed. They live in a folder on the
-user's machine, and each checkout has at most a link that Git ignores. Nothing here is
-committed or changes a committed file.
+user's machine, and each checkout has at most a link that Git ignores. Setting it up
+commits nothing and changes no committed file.
 
 These are instructions for the agent that sets it up. The user's answers come from the
 message in the [README](../README.md); ask only for what is missing.
@@ -55,6 +55,11 @@ Write in `project.md`, with the full path of this folder:
 
 If the committed instructions contradict the user or the workflow, do not change them. Tell
 the user and write the answer in `project.md`.
+
+Every task loads the committed instructions too. If they hold what only some tasks need,
+which `WORKFLOW.md` keeps out of the project's file, tell the user and offer to move it to
+documents they link, each with when to read it. Only offer it: it changes committed files,
+which others may share, so it needs the user's yes and is a change of its own.
 
 ## 2. Make the tool read it
 
