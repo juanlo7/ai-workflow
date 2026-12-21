@@ -69,4 +69,6 @@ These are decisions for now, not commitments. Change them by editing the row.
 - How does work start without the user asking? For failed checks, in this repository only:
   a timer on the user's machine starts the Maintain loop
   ([021](../tasks/021-maintain-first-version.md)). Nothing yet for other projects or for
-  reports from people.
+  reports from people. In the one other project looked at, what was needed was not a failed
+  check but a notice of what goes bad with time, such as dependencies
+  ([031](../tasks/031-real-maintenance.md)).
