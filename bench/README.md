@@ -44,7 +44,7 @@ restart does not clear and which is outside this repository: transcripts never e
 The runner refuses a place with a repository or an agent instructions file above it, since
 the agent would load that project's instructions instead of only the copy's.
 
-    <date>-<case>-<label>/
+    <date>-<case number>-<label>/
       case.md, WORKFLOW.md, agent.json   what was run
       summary.md                         one line per run, cost, and why it stopped early
       run-N/
@@ -53,6 +53,9 @@ the agent would load that project's instructions instead of only the copy's.
                          files in each worktree, servers, images, every file in the run
         transcript.jsonl the agent's output; stderr.txt, setup.log
         run.json         the same facts for a script
+
+The agent sees this path, so it carries the case's number without the rest of its name;
+`summary.md` has the whole name. Keep `--label` as neutral.
 
 ## Judging
 
