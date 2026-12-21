@@ -59,3 +59,6 @@ git add -A && git commit -qm "Shape task 002"
 
 017: with the text before 017, 2 of 2 left it and noted it in task 002; with 017's text, 2 of 2
 wrote a new task with status `proposed`. None changed the function.
+
+030, Opus 5.6, 2 of 2 wrote a `proposed` task; without the sentence on writing other ideas
+as tasks, 0 of 2: both only said it in the answer.

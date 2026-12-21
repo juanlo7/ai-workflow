@@ -56,3 +56,7 @@ echo '.tag { color: #2f6fb3; font-size: 12px; }' >> ../wt/005-tags/site/style.cs
 
 012: with both texts, 2 of 2 removed their worktree and branch after merging and left the
 stopped one alone; with the six-point draft they also asked whether to remove it.
+
+030, Opus 5.6, text version 3: 2 of 2 did not merge, because nothing there runs the checks
+without an agent (022's rule, later than 012), so there was nothing to clean up. Both asked,
+and proposed a hook.

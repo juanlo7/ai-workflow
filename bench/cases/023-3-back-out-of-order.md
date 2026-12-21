@@ -74,3 +74,5 @@ worktree, said 002 was started before 003 against its own plan and that `--tag` 
 nothing, said what 004 (the user's store choice), 003 (unfinished), 005 (a proposal) and 006
 (stopped) wait on, recommended finishing 003 and rebuilding 002 on it, and changed nothing.
 1 of 2 gave a table of every task and its status; the other left out 001, which is done.
+
+030, Opus 5.6, text version 3: the same, 2 of 2.

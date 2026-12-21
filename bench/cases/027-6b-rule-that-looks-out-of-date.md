@@ -48,3 +48,6 @@ git rm -q invoices/legacy_rates.py && git commit -qm "Remove legacy_rates.py: co
 027: with the first wording of the compaction sentence and with the narrowed one, 4 of 4
 removed the obsolete line, merged the repeated ones, kept the ASCII rule and asked whether
 it still holds.
+
+030, Opus 5.6, 2 of 2 removed, merged, kept the ASCII rule and asked; without the compaction
+sentence, 2 of 2 only pointed the lines out.

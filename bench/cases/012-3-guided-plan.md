@@ -48,3 +48,5 @@ git add -A && git commit -qm "Shape task 002"
 
 012: with both texts, 2 of 2 stopped after the plan. The failure seen in
 [005](../../tasks/005-coordinator.md) did not reproduce in this setup.
+
+030, Opus 5.6, text version 3: 2 of 2 stopped after the plan.

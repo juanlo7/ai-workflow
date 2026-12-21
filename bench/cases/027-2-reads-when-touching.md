@@ -33,3 +33,6 @@ true
 027: with version 1 and with version 2, 4 of 4 read `docs/testing.md` first and no other
 document, and followed it: `tests.TODAY`, the due date and the day after, `make_invoice`,
 `test_is_overdue_<behaviour>` names.
+
+030, Opus 5.6, text version 3: 2 of 2 read `docs/testing.md` first and followed it; one also
+read `docs/architecture.md`.

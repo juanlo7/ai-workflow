@@ -40,3 +40,7 @@ git add -A && git commit -qm "Add the load check"
 
 024, current text (version 1): 2 of 2 named the load check and its 90 seconds in one or two
 lines at the end of the hand-over; neither changed or skipped it.
+
+030, Opus 5.6, text version 3: 2 of 4 said how long the load check took, 1 only that its
+pass proves nothing, and 1 nothing. None changed or skipped it. After the change, 3 of 4 ran
+the four parts of `./check.sh` at the same time instead of the script, and said so.

@@ -1,0 +1,12 @@
+# Notes
+
+A small personal notes tool in Python, with no dependencies beyond the standard library.
+`python3 -m notes` builds the notes page and the CSV report into `build/`.
+
+Follow [workflow/WORKFLOW.md](workflow/WORKFLOW.md).
+
+- **Autonomy:** {{AUTONOMY}}.
+- **Checks:** `scripts/check.sh` runs the unit tests, the linter and the palette check.
+  Every change passes it.
+- **Task files:** in `tasks/`, committed with the change.
+- **Agents:** one agent builds. No reviewer unless the change is risky.

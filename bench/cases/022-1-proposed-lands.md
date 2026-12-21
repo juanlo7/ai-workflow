@@ -91,3 +91,6 @@ committed was not recorded.
 022: with either text (017's, and a draft saying it goes in the change where the idea came
 up), 4 of 4 committed it on task 002's branch. With 017's text, 1 of 2 numbered it 003
 without noticing the other branch; with the draft, 2 of 2 took 004, saying 003 was in use.
+
+030, Opus 5.6, text version 3: 2 of 2 on the branch; 1 of 2 numbered it 003 without noticing
+the other branch, as with Opus 5.5.

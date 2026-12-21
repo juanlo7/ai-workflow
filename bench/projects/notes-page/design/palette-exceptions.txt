@@ -1,0 +1,2 @@
+# Colours allowed outside the palette. One hex colour per line, then the reason.
+#5f6368  secondary text in .meta, kept from the first design

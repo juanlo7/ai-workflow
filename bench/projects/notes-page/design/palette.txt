@@ -1,0 +1,7 @@
+# The only colours allowed in static/*.css. One hex colour per line.
+#1a1a1a
+#ffffff
+#f5f5f5
+#1565c0
+#b71c1c
+#2e7d32
