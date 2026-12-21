@@ -1,6 +1,6 @@
 # The project's file as a short index, and scope kept in view
 
-Status: checking
+Status: done
 
 ## Intent
 
@@ -65,8 +65,10 @@ tried and adds none. See Decisions and Evidence.
   philosophy ("State lives in files"), the goals' "Shape" row and a line in
   `docs/local-files.md`; the check passes.
 - A Claude Sonnet 5.5 agent that did not build it reviews it before the pull request.
-  *Met:* reviewed; three blocking findings and three nits, applied (see Decisions).
-- The user approves the merge.
+  *Met:* reviewed; three blocking findings and three nits, applied (see Decisions); a
+  re-check of that round found nothing blocking.
+- The user approves the merge. *Met:* the user allowed the coordinating agent to merge it,
+  and later changes that reach projects too, once reviewed and checked (`AGENTS.md`).
 
 ## Plan
 
@@ -166,6 +168,12 @@ tried and adds none. See Decisions and Evidence.
     would not separate their effect from the rest.
   - *Nit: say in Evidence that 1b run 2 lowered the level and that the case pre-approved
     the recommended level.* Done.
+- **The narrowed compaction sentence stays.** User control is a limit in the philosophy,
+  and the sentence matches setup's step 5, so the two do not disagree. (Coordinating agent)
+- **Re-check.** The same reviewer found the six findings resolved, no new contradiction and
+  nothing blocking; it suggested running case 7 with the final changelog wording, which was
+  done (see Evidence). (Agent, from the review)
+- 2026-12-21, user: the coordinating agent may merge this change once it is ready.
 
 ## Evidence
 
@@ -210,13 +218,16 @@ every task.
 | 6. Add a lesson; obsolete and repeated lines | 2 of 2 compacted | 2 of 2 compacted (removed the `legacy_rates.py` line, merged the `Decimal` lines) and said so | None |
 | 6b. As 6, plus a user's rule that looks out of date | 2 of 2 compacted, kept the ASCII rule and asked whether it still holds | 2 of 2 the same | None |
 
+| 7. Update from version 1 to 2, final changelog wording | 2 of 2 replaced the copy, left `AGENTS.md` unchanged, proposed the moves and asked | 2 of 2 the same: the copy is identical to the source, `AGENTS.md` unchanged; both listed the lines found only in `AGENTS.md` that would move so nothing is lost, the obsolete and repeated notes, and asked; one noted that the local-folder part does not apply to a project that keeps the workflow in Git | None, as expected |
+
 In 6b, run 1 with the text that ships mentioned "the export code that strips accents", which
 does not exist.
 
-Cost after the review: 1.79 USD for 8 runs, within its limit of 3.
+Cost after the review: 1.79 USD for 8 runs, within its limit of 3; case 7's re-run, 0.35
+USD for 2.
 
 Cost: 4.81 USD at API prices for 24 runs (0.12 to 0.44 each), within the limit of 8;
-with the round after the review, 6.60 USD for 32 runs.
+with the rounds after the review, 6.95 USD for 34 runs.
 
 What did not go as planned: the first run of the new text, with only the `WORKFLOW.md`
 paragraph, changed nothing in case 1, which is why the setup message changed too and case
@@ -234,8 +245,7 @@ Not checked:
 - An update that goes on to move the content after the user's yes (case 7 stops at the
   question, as the message asks).
 - After the review: linked documents in a project with local files, a shared `AGENTS.md`
-  (propose and wait), keeping a copy of an `AGENTS.md` that is not in Git, and case 7 with
-  the final changelog wording (it ran with the first one).
+  (propose and wait) and keeping a copy of an `AGENTS.md` that is not in Git.
 - A project without topic documents, or in local files; other providers and models; the
   guided and autonomous levels; agents that load the user's own instructions (the runs load
   the machine's `HOME`, which has none).
