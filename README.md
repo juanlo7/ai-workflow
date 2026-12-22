@@ -151,6 +151,12 @@ An early version, tried only with Claude, in Claude Code and T3 Code, on this re
 a personal project and small test projects. Projects that use it have no automatic
 updates yet.
 
+## Feedback
+
+If you try it, tell us how it went: [open an issue](https://github.com/juanlo7/ai-workflow/issues/new/choose)
+for anything that went wrong, was confusing or could be better. Reports with other models
+and tools, or from a team, help most, because those are untested.
+
 ## Read more
 
 - [The workflow](workflow/WORKFLOW.md): the rules the agent follows.

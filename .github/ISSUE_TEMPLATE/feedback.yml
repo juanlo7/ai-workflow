@@ -1,0 +1,34 @@
+name: Feedback
+description: You tried the workflow and something went wrong, was confusing or could be better.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying it. Any language and any length is fine. Issues are public, so
+        leave out secrets, private code and names you would not want to share.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you asked the agent for, what it did and what you expected instead. If it is an idea, what it would solve for you.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code with Opus 5.6, for example
+  - type: input
+    id: version
+    attributes:
+      label: Workflow version
+      description: The "Version:" line at the top of your copy of WORKFLOW.md.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Autonomy level
+      options:
+        - Guided
+        - Reviewed
+        - Autonomous
+        - Not set up yet
