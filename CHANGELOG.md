@@ -23,13 +23,12 @@ project's checks still pass with the local files in place. `WORKFLOW.md` also dr
 sentence that only the user turns a `proposed` task into work, because agents did the same
 without it.
 
-In your project: find out whether its repository is public and, if it is not, ask whether
-it will be. If it is or will be and the project's own file names the user's accounts,
-propose moving them to a local file as "Only what is personal" in [local
-files](docs/local-files.md) describes, and say that what was already pushed stays in the
-history. If the project commits `AGENTS.md` and also has a local file, check that the tool
+In your project: if it keeps the workflow out of Git, nothing. Otherwise, find out whether
+its repository is public and, if it is not, ask whether it will be. If it is or will be and
+`AGENTS.md` names the user's accounts, propose moving them to a local file as "Only what is
+personal" in [local files](docs/local-files.md) describes, and say that what was already
+pushed stays in the history. If the project also has a local file, check that the tool
 loads both, as step 5 of that section says, and propose what it says if it does not.
-Otherwise, nothing.
 
 ## Version 3
 

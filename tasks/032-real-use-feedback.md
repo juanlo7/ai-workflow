@@ -147,5 +147,10 @@ raw runs. Nothing in the published text blocked; two rows here did, because they
 more than their runs showed (032-8 and 032-16), and both were run again. From it also: the
 check of the project's checks (3b), the wording on what moves when nobody shares the file, a
 check of the loaded files that opening them cannot pass, looking at the visibility when
-updating, and the counts corrected above. What came after that commit was not reviewed
-again, only tried: the runs with the final text are those of 032-2b, 2c, 4b, 15 and 16.
+updating, and the counts corrected above.
+
+Another one reviewed 43a29e9: nothing blocks. From it, three wordings that came after the
+last runs and were neither tried nor reviewed: the changelog's step no longer reaches
+projects that keep the workflow out of Git, and two sentences of `docs/local-files.md` say
+more plainly what to do. The rows of version 4 mix drafts. The runs with the text of 43a29e9
+are 2 of 032-2b, 1 of 2c, 1 of 4b, 2 of 15 and 2 of 16.

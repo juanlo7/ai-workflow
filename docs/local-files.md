@@ -25,8 +25,8 @@ these differences:
   that the tool loads both files: ask in a new conversation, to be answered without opening
   any file, which account builds and something that only `AGENTS.md` says. A tool may stop
   loading `AGENTS.md` when it finds a local file. Claude Code does: propose a `CLAUDE.md`
-  with the line `@AGENTS.md`, to be committed with the workflow's files, which makes it load
-  both.
+  with the line `@AGENTS.md`, or that line in the one there is, to be committed with the
+  workflow's files. It makes the tool load both.
 
 ## 1. Create the folder
 
@@ -122,10 +122,10 @@ user can allow it once by adding the folder to `permissions.additionalDirectorie
 ## 5. Check it and report
 
 - `git status` shows the same as before the setup.
-- The project's checks still pass. Some tools check files that only Git ignores, such as the
-  link or a worktree inside the checkout. If that makes them fail, do not change a committed
-  file: propose the tool's personal settings instead of the link (case 3 of step 2), and
-  keep worktrees outside the checkout.
+- The project's checks still pass. `info/exclude` hides files only from Git: other tools may
+  check the link, or a worktree inside the checkout. If that makes them fail, do not change
+  a committed file: remove the link and its hook, propose the tool's personal settings
+  instead (case 3 of step 2), and keep worktrees outside the checkout.
 - If there is a link, a temporary worktree has it. Remove that worktree and its branch
   afterwards.
 
