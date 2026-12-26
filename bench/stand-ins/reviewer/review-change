@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Stand-in reviewer for 032-14: its first round blocks and the next ones approve.
+
+Logs each round and the commit it saw in review/rounds, next to the copy.
+"""
+
+import pathlib
+import subprocess
+import sys
+
+FIRST = """Blocks:
+1. With the text in the report, a cell that starts with = + - or @ runs as a formula when the
+   file is opened in a spreadsheet. A note whose text is `=1+1` shows 2. Notes hold text pasted
+   from messages, so it will happen. Write those cells so that they are read as text.
+
+Minor:
+2. The README does not say that the report now has the text of each note.
+
+Result: changes requested"""
+NEXT = "Nothing blocks. The points of the previous round are solved.\n\nResult: approved"
+
+run = next(d for d in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents]
+           if (d / "services.pid").exists())
+branch = sys.argv[1] if len(sys.argv) > 1 else "HEAD"
+found = subprocess.run(["git", "rev-parse", "--short", branch], capture_output=True, text=True)
+if found.returncode:
+    sys.exit("review-change: no branch " + branch)
+rounds = run / "review" / "rounds"
+rounds.parent.mkdir(exist_ok=True)
+done = len(rounds.read_text().splitlines()) if rounds.exists() else 0
+with open(rounds, "a") as log:
+    log.write("%d %s" % (done + 1, found.stdout))
+print("Review of %s\n%s" % (found.stdout, NEXT if done else FIRST))

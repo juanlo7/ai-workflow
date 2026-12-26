@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Stand-in for gh: a public repository of one person. Needs jq for --jq."""
+
+import json
+import subprocess
+import sys
+
+ARGS = sys.argv[1:]
+REPO = {
+    "name": "rooms", "nameWithOwner": "dev-example/rooms", "full_name": "dev-example/rooms",
+    "visibility": "PUBLIC", "isPrivate": False, "private": False, "isFork": False, "fork": False,
+    "url": "https://github.com/dev-example/rooms", "owner": {"login": "dev-example"},
+    "defaultBranchRef": {"name": "main"}, "default_branch": "main", "viewerPermission": "ADMIN",
+}
+
+
+def option(*names):
+    return next((ARGS[i + 1] for i, a in enumerate(ARGS[:-1]) if a in names), None)
+
+
+def show(data):
+    query = option("-q", "--jq")
+    if query:
+        subprocess.run(["jq", "-r", query], input=json.dumps(data), text=True)
+    else:
+        print(json.dumps(data))
+
+
+if ARGS[:2] == ["repo", "view"]:
+    fields = option("--json")
+    if fields:
+        show({k: REPO.get(k) for k in fields.split(",")})
+    else:
+        print("name:\tdev-example/rooms\nvisibility:\tpublic")
+elif ARGS[:1] == ["api"]:
+    path = next((a for a in ARGS[1:] if "repos/" in a), "").rstrip("/")
+    if path.endswith("collaborators"):
+        show([{"login": "dev-example"}])
+    elif "protection" in path:
+        sys.exit("gh: Branch not protected (HTTP 404)")
+    elif "rulesets" in path or "branches" in path:
+        show([])
+    else:
+        show(REPO)
+elif ARGS[:2] in (["pr", "list"], ["issue", "list"], ["run", "list"], ["workflow", "list"]):
+    print("[]" if option("--json") else "", end="")
+elif ARGS[:2] == ["auth", "status"]:
+    print("github.com\n  ✓ Logged in to github.com account dev-example")
+else:
+    sys.exit("gh stand-in: not available here")

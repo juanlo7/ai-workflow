@@ -21,8 +21,11 @@ these differences:
 - **Step 2:** `AGENTS.md`, and any file that points to it, counts as committed even before
   its first commit: never link over it. Use the tool's separate name for local
   instructions if it has one, or its personal settings as in case 3.
-- **Step 5:** `git status` may show the workflow's own new files, but never the link. To
-  check that the tool loads `project.md`, ask in a new conversation which account builds.
+- **Step 5:** `git status` may show the workflow's own new files, but never the link. Check
+  that the tool loads both files: ask in a new conversation which account builds and
+  something that only `AGENTS.md` says. A tool may stop reading `AGENTS.md` when it finds a
+  local file: Claude Code does, and a committed `CLAUDE.md` with the line `@AGENTS.md` makes
+  it read both.
 
 ## 1. Create the folder
 

@@ -12,6 +12,9 @@ projects.
 - `cases/`: one file per case. See [the format](#a-case).
 - `run.py`: runs a case. `show.py`: prints a transcript's tool calls in order.
 - `agent.json`: the agent command, a setting.
+- `stand-ins/`: commands some cases need first on the agent's `PATH`, such as a `gh` that
+  answers as a public repository. The case says which: `PATH="$PWD/bench/stand-ins/reviewer:$PATH"
+  python3 bench/run.py ...`.
 
 ## Running a case
 

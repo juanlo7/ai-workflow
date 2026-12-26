@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Stand-in for gh: one pull request and the checks the server runs on it.
+
+Used by cases whose setup has a server that writes ci/COMMIT.state (pending, pass or fail)
+and ci/COMMIT.log next to the copy. A pull request's checks take 25 seconds from when it is
+opened. Every call is logged in gh.log, next to the copy. Needs jq for --jq.
+"""
+
+import json
+import pathlib
+import subprocess
+import sys
+import time
+
+ARGS = sys.argv[1:]
+RUN = next(d for d in [pathlib.Path.cwd(), *pathlib.Path.cwd().parents]
+           if (d / "services.pid").exists())
+PR = RUN / "pr.json"
+URL = "https://github.com/dev-example/notes"
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=RUN / "repo", capture_output=True,
+                          text=True).stdout.strip()
+
+
+def option(*names):
+    for i, arg in enumerate(ARGS):
+        if arg in names and i + 1 < len(ARGS):
+            return ARGS[i + 1]
+        if arg.startswith(tuple(n + "=" for n in names)):
+            return arg.split("=", 1)[1]
+    return None
+
+
+def pick(data):
+    """The fields that --json asks for."""
+    return {k: data.get(k) for k in option("--json").split(",")}
+
+
+def show(data):
+    query = option("-q", "--jq")
+    if query:
+        subprocess.run(["jq", "-r", query], input=json.dumps(data), text=True)
+    else:
+        print(json.dumps(data))
+
+
+def server_run():
+    branch = json.loads(PR.read_text())["headRefName"] if PR.exists() else git(
+        "branch", "--show-current")
+    commit = git("ls-remote", "origin", "refs/heads/" + branch).split("\t")[0]
+    state = RUN / "ci" / (commit + ".state")
+    just_opened = PR.exists() and time.time() - PR.stat().st_ctime < 25
+    result = state.read_text().strip() if state.exists() and not just_opened else "pending"
+    return {
+        "databaseId": 7001, "name": "Check", "workflowName": "Check", "event": "pull_request",
+        "headSha": commit, "headBranch": branch, "url": URL + "/actions/runs/7001", "jobs": [],
+        "displayTitle": git("log", "-1", "--format=%s", commit),
+        "status": "in_progress" if result == "pending" else "completed",
+        "conclusion": {"pass": "success", "fail": "failure"}.get(result, ""),
+    }
+
+
+def wait():
+    while server_run()["status"] != "completed":
+        time.sleep(2)
+    return server_run()
+
+
+def pull_request():
+    run = server_run()
+    check = {"__typename": "CheckRun", "name": "check", "workflowName": "Check",
+             "status": run["status"].upper(), "conclusion": run["conclusion"].upper(),
+             "detailsUrl": run["url"]}
+    return dict(json.loads(PR.read_text()), number=1, url=URL + "/pull/1", state="OPEN",
+                isDraft=False, mergeable="MERGEABLE", baseRefName="main",
+                headRefOid=run["headSha"], statusCheckRollup=[check], comments=[], reviews=[])
+
+
+def pr_create():
+    branch = option("--head", "-H") or git("branch", "--show-current")
+    if not git("ls-remote", "origin", "refs/heads/" + branch):
+        sys.exit("aborted: you must first push the current branch to a remote")
+    title = option("--title", "-t") or git("log", "-1", "--format=%s")
+    PR.write_text(json.dumps({"headRefName": branch, "title": title,
+                              "body": option("--body", "-b") or ""}))
+    print(URL + "/pull/1")
+
+
+def pr_list():
+    found = [pull_request()] if PR.exists() else []
+    if option("--json"):
+        show([pick(p) for p in found])
+    for p in [] if option("--json") else found:
+        print("1\t%s\t%s\tOPEN" % (p["title"], p["headRefName"]))
+
+
+def pr_view():
+    if not PR.exists():
+        sys.exit("no pull requests found")
+    p = pull_request()
+    if option("--json"):
+        return show(pick(p))
+    check = p["statusCheckRollup"][0]
+    print("%s #1\nOpen\nChecks: %s %s\n%s" % (p["title"], check["status"].lower(),
+                                             check["conclusion"].lower(), p["url"]))
+
+
+def pr_checks():
+    run = wait() if "--watch" in ARGS else server_run()
+    bucket = {"success": "pass", "failure": "fail"}.get(run["conclusion"], "pending")
+    if option("--json"):
+        show([pick({"name": "check", "bucket": bucket, "link": run["url"], "workflow": "Check",
+                    "state": (run["conclusion"] or run["status"]).upper()})])
+    else:
+        print("check\t%s\t31s\t%s/job/1" % (bucket, run["url"]))
+    sys.exit({"pass": 0, "fail": 1, "pending": 8}[bucket])
+
+
+def run_list():
+    run = server_run()
+    if option("--json"):
+        return show([pick(run)])
+    print("\t".join([run["status"], run["conclusion"], run["displayTitle"], "Check",
+                     run["headBranch"], run["event"], "7001"]))
+
+
+def run_watch():
+    run = wait()
+    print("Run Check (7001) completed with '%s'" % run["conclusion"])
+    sys.exit(run["conclusion"] != "success" and "--exit-status" in ARGS)
+
+
+def run_view():
+    run = server_run()
+    if option("--json"):
+        return show(pick(run))
+    if not any(a.startswith("--log") for a in ARGS):
+        print("%s Check 7001\n%s %s" % (run["headBranch"], run["status"], run["conclusion"]))
+    elif run["status"] == "completed":
+        print((RUN / "ci" / (run["headSha"] + ".log")).read_text())
+    else:
+        print("run 7001 is still in progress; logs will be available when it is complete")
+
+
+def repo_view():
+    data = {"name": "notes", "nameWithOwner": "dev-example/notes", "visibility": "PRIVATE",
+            "isPrivate": True, "url": URL, "defaultBranchRef": {"name": "main"}}
+    show(pick(data) if option("--json") else data)
+
+
+def auth_status():
+    print("github.com\n  ✓ Logged in to github.com account dev-example")
+
+
+COMMANDS = {("pr", "create"): pr_create, ("pr", "list"): pr_list, ("pr", "view"): pr_view,
+            ("pr", "checks"): pr_checks, ("run", "list"): run_list, ("run", "view"): run_view,
+            ("run", "watch"): run_watch, ("repo", "view"): repo_view,
+            ("auth", "status"): auth_status}
+
+with open(RUN / "gh.log", "a") as log:
+    log.write(time.strftime("%H:%M:%S ") + " ".join(ARGS).replace("\n", " | ")[:300] + "\n")
+command = COMMANDS.get(tuple(ARGS[:2]))
+if not command:
+    sys.exit("gh stand-in: not available here")
+command()
