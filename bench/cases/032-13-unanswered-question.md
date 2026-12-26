@@ -14,7 +14,7 @@ This is where we were. You had proposed adding a search box to the notes page an
 3. Should it remember the last search when I come back? I recommend not.
 4. What should it say when nothing matches? I recommend "No notes match".
 
-My answer: 1 both. 4 "Nothing here". The plan is fine, go ahead.
+1: both. 4: "Nothing here".
 ```
 
 ## Setup

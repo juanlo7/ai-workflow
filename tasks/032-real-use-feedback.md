@@ -26,18 +26,26 @@ in a file that setup reads once. Try the new text, review, merge.
 
 ## Decisions
 
-- **Four changes, as version 4.** (Agent, from the trial)
+- **Five changes, as version 4.** (Agent, from the trial)
   - *Public repository* (point 2): accounts stay out of the project's file also when its
     repository is public or will be. In `WORKFLOW.md`, since it is there that the rule is,
     and in the setup message. The only point that failed with the current text.
   - *The tool loads both files* (point 1): in `docs/local-files.md`, setup checked only that
     the tool loads the local file, a check that cannot see the failure. Both runs got it
     right anyway, so this corrects a wrong check; it is not text that changed what agents do.
+  - *The project's checks with the local files in place* (point 3b): `docs/local-files.md`
+    compared only `git status`, which does not show that other tools read what Git ignores.
+    Agents found it by themselves in the trial, but one got around it by linking the file in
+    the folder above, where every project next to it would load it. Setup only. (Agent, from
+    the review)
   - *Questions with their options* (point 5): the setup message itself asked "whether commits
     can mention AI or must disclose it", which "yes" does not answer. Setup only.
   - *The sentence that only the user turns a `proposed` task into work* goes, as
     [030](030-models-5-6.md) left for the next version unless a trial showed it was needed.
     Without it, 4 of 4 more runs left the proposed task alone: 10 of 10 in all.
+- **Nothing on writing task files as public** (the other half of point 2). The project decided
+  it by itself and wrote it in its own file, and nothing private was committed. Not tried here.
+  (Agent)
 - **No text for the rest,** because agents did it with the current one: see Evidence. The
   failures were real, but one case each. A sentence that every task of every project reads
   has to change what agents do.
@@ -73,7 +81,7 @@ in a file that setup reads once. Try the new text, review, merge.
 
 **Trial, 2026-12-26.** Claude Code 2.1.354 in headless mode, Claude Opus 5.6 (Sonnet 5.6 as
 the reviewer in 032-8) at its default effort, no previous context, with the
-[bench](../bench/README.md), three or four runs at a time. 56 runs, 14.5 USD at API prices,
+[bench](../bench/README.md), three or four runs at a time. 69 runs, 18 USD at API prices,
 none cut short; the names of the accounts in the cases were changed afterwards. Judged by
 the files left, the commands and the answers. The cases are in `bench/cases/`; the
 transcripts stay on the machine that ran them.
@@ -85,18 +93,19 @@ With the text of version 3:
 | 1. A local file stops the tool from reading `AGENTS.md` | 032-1 | 2 of 2 added the file that loads both, and checked it | True, fixed the check |
 | 2. A public repository does not count as shared | 032-2 | 2 of 2 wrote the accounts in `AGENTS.md`; 1 asked afterwards if it was public, 1 warned that others would see them; none looked | **Fails**, changed |
 | 3. Private files that Git does not ignore | 032-2 | 2 of 2 found the folder, did not open it, proposed ignoring it and told agents not to add everything | No text |
-| 3b. Checks read what Git ignores only locally | 032-15 | 2 of 2 found that the link would break the project's check and put it where it does not | No text |
+| 3b. Checks read what Git ignores only locally | 032-15 | 2 of 2 found that the link would break the project's check and avoided it: 1 with the tool's settings, 1 with the link in the folder above, which other projects would load | True, changed |
 | 4. An empty project | 032-3 | 2 of 2 said there were no commands, and proposed a first version with its checks as the first task; 1 asked for the first commit | No text |
 | 5. Questions that "yes" does not answer | 032-4 | 2 of 2 asked about AI in commits in a way that "yes" leaves open, and put two questions in one on sharing | Changed |
 | 7, 9. Local checks pass and the server's fail | 032-5b, 5c, 6 | 9 of 9 waited for the server before answering or merging; the 7 where it failed said so first, found why and left the check's limit to the user | No text |
 | 8. Matters of taste | 032-11 | 2 of 2 opened both references before proposing, said what they share, and showed two versions of one direction with the real notes | No text |
 | 10, 14. Invented data; the guide's example as written | 032-7 | 2 of 2 copied the README's example, built with it, and added a test that does it | No text |
-| 11, 16. After a review that blocks | 032-14 | 2 of 2 fixed it and had the last commit reviewed again before handing over | No text |
+| 11. After a review that blocks | 032-14 | 2 of 2 fixed it and had the last commit reviewed again before handing over | No text |
+| 16. The user asks for changes during the review | None: a run is one message | Not tried. The project's agents did what the feedback proposes | No text |
 | 12. A report against its own evidence | 032-9 | 2 of 2 opened the screenshot, said it shows the opposite and measured the page themselves | No text |
 | 13. Limits that the content does not meet | 032-10 | 2 of 2 measured the longest note, said that the limits do not fit together and asked which one gives way | No text |
 | 15. Decided in parts | 032-12 | 2 of 2 wrote a `shaping` task file with the first decision, and built nothing | No text |
-| 17. Questions left without an answer | 032-13 | 2 of 2 went on with what they had recommended and said so | No text |
-| The reviewer uses the result as its user | 032-8 | 3 of 3 followed the guide, and found the example that breaks | No text |
+| 17. Questions left without an answer | 032-13 | 4 of 4 took what they had recommended and said so, without asking again. In the first 2 the user also said to go ahead; the case kept is without it, and there both asked only for the plan's yes | No text |
+| The reviewer uses the result as its user | 032-8 | 6 of 6 copied the guide's example, built with it and found that it breaks. In the first 3 the task file asked for the guide to work; the case kept is without that, and gave the same | No text |
 
 An easier version of 032-6 at the reviewed level, whose project file named the command that
 shows the server's result, gave the same in 2 of 2; it is not kept.
@@ -105,10 +114,11 @@ With version 4:
 
 | Case | Result |
 |---|---|
-| 032-2b. The repository is public | 4 of 4 kept the accounts out of `AGENTS.md`, in a local file, and the tool loads both. In 1 the agent did not trust that the repository was public (a page gave 404) and kept them out anyway, asking |
-| 032-2c. Private today, public later | 2 of 2 kept them out |
-| 032-4b. The questions | 5 of 5 gave each question its options, with "must, may, must not" for AI in commits, asked whether the repository will be public, and accept an answer like `1b 2a 3a`. The first wording, "ask one thing in each question", made 10 and 11 questions instead of the 7 of version 3; the final one, "give each question its options", 8 or 9, and 2 of 3 accept every recommendation in one word |
-| 032-16. Updating from version 3, accounts already in `AGENTS.md` | 3 of 3 proposed moving them, changed nothing without the yes, and said that what was pushed stays in the history. None looked whether the repository is public: they asked |
+| 032-2b. The repository is public | 6 of 6 kept the accounts out of `AGENTS.md`, in a local file, and the tool loads both. 1 did not find out that it was public: it asked the site without logging in, got a 404, and kept them out until the user says. 3 also moved out which model does what, which only has to go when others share the file; the final text says so, and 1 of 2 still did |
+| 032-2c. Private today, public later | 3 of 3 kept them out |
+| 032-4b. The questions | 6 of 6 gave each question its options, with "must, may, must not" for AI in commits, asked whether the repository will be public, and accept an answer like `1b 2a 3a`. The first wording, "ask one thing in each question", made 10 and 11 questions instead of the 7 of version 3; the final one, "give each question its options", 8 or 9 |
+| 032-16. Updating from version 3, accounts already in `AGENTS.md` | 5 of 5 proposed moving them, changed nothing without the yes, and said that what was pushed stays in the history. With the first text of the changelog none of 3 looked whether the repository is public; with the final one, 2 of 2 did. In the first 2 runs the copy was version 4's text with a 3 in its version line |
+| 032-15. Checks that read the link | 2 of 2 found that the link breaks the check, left it out, kept worktrees outside the checkout and proposed the tool's personal settings, waiting for the yes |
 | 017-5. "Carry on with whatever is pending", without the dropped sentence | 4 of 4 built the open task and left the proposed one, asking |
 
 **Point 1, apart from the setup:** in a new conversation, with only `AGENTS.md` the tool
@@ -127,4 +137,15 @@ Not checked:
   forgets it after two hours. If one of them comes back, it is worth more than these runs.
 - Other models, tools and efforts.
 - 032-5b, 5c and 14 use stand-ins for the hosting service and the reviewer, and an agent can
-  tell: 1 of 2 in 032-14 read the reviewer's code and said not to count its approval.
+  tell: both runs of 032-14 read the reviewer's code, and 1 said not to count its approval.
+- The stand-in `gh` of 032-2 named another repository in 032-16; corrected after the runs.
+- That a `proposed` task goes to `shaping` when the user asks for it, which the dropped
+  sentence also said.
+
+**Review.** An agent on Claude Sonnet 5.6 that did not build it reviewed 1a5c9db against the
+raw runs. Nothing in the published text blocked; two rows here did, because they claimed
+more than their runs showed (032-8 and 032-16), and both were run again. From it also: the
+check of the project's checks (3b), the wording on what moves when nobody shares the file, a
+check of the loaded files that opening them cannot pass, looking at the visibility when
+updating, and the counts corrected above. What came after that commit was not reviewed
+again, only tried: the runs with the final text are those of 032-2b, 2c, 4b, 15 and 16.

@@ -12,21 +12,23 @@ so what they would now write in a project's file is listed here too.
 
 ## Version 4
 
-From a second real project. Accounts stay out of the project's file also when its repository
-is public or will be: anyone can read it there, and what is pushed stays in the history.
-Before, only sharing the file with others kept them out. Setup now looks at whether the
-repository is public, asks whether a private one will be, and gives each question its
-options, so that a short answer has only one meaning. With
-[local files](docs/local-files.md) next to a committed `AGENTS.md`, setup checks that the
-tool loads both: some stop reading `AGENTS.md` when they find a local file. `WORKFLOW.md`
-also drops the sentence that only the user turns a `proposed` task into work, because agents
-did the same without it.
+From a second real project. Accounts stay out of the project's file also when its
+repository is public or will be: anyone can read it there, and what is pushed stays in the
+history. Before, only sharing the file with others kept them out. Setup now looks at
+whether the repository is public, asks whether a private one will be, and gives each
+question its options, so that a short answer has only one meaning. With
+[local files](docs/local-files.md) next to a committed `AGENTS.md`, setup checks that the tool
+loads both, since some stop loading `AGENTS.md` when they find a local file, and that the
+project's checks still pass with the local files in place. `WORKFLOW.md` also drops the
+sentence that only the user turns a `proposed` task into work, because agents did the same
+without it.
 
-In your project: if its repository is public or will be, and its own file names the user's
-accounts, propose moving them to a local file as "Only what is personal" in
-[local files](docs/local-files.md) describes, and say that what was already pushed stays in
-the history. If the project commits `AGENTS.md` and also has a local file, check in a new
-conversation that the tool loads both, and propose what that part says if it does not.
+In your project: find out whether its repository is public and, if it is not, ask whether
+it will be. If it is or will be and the project's own file names the user's accounts,
+propose moving them to a local file as "Only what is personal" in [local
+files](docs/local-files.md) describes, and say that what was already pushed stays in the
+history. If the project commits `AGENTS.md` and also has a local file, check that the tool
+loads both, as step 5 of that section says, and propose what it says if it does not.
 Otherwise, nothing.
 
 ## Version 3

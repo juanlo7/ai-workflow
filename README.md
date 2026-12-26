@@ -15,8 +15,9 @@ are not a technical lock, so keep your usual permissions.
   with your yes.
 - **`AGENTS.md`:** the project's own file. What the project is, the commands that check a
   change, the autonomy level and, if you like, how agents are arranged: which model builds,
-  which one reviews, on which account or provider. Every task reads it, so it holds only
-  what every task needs and links the project's other documents, each with when to read it.
+  which one reviews, on which account or provider (accounts stay on your machine if others
+  can read the file). Every task reads it, so it holds only what every task needs and links
+  the project's other documents, each with when to read it.
 
 If the project cannot have files related to AI, both stay in a folder on your machine that
 Git does not see ([local files](docs/local-files.md)).
@@ -108,8 +109,8 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
    Say why, and propose as a first task what the project lacks for that level, or for the
    autonomous one if I want it later, to start after the setup if I say yes. Ask me in one
    message to confirm them, whether others share this project's AGENTS.md and, if so,
-   whether the arrangement is for them too, whether the repository will be public if it is
-   not, whether the workflow's files can be committed (all of them or none), whether
+   whether the arrangement is for them too, whether the repository, if it is not public,
+   will be, whether the workflow's files can be committed (all of them or none), whether
    commits must, may or must not mention AI, and anything else you could not find out. Give
    each question its options, so that a short answer has only one meaning. Wait for my
    answer.
@@ -118,13 +119,13 @@ Set up this project to use the workflow from https://github.com/juanlo7/ai-workf
 5. Save the file from step 1 as workflow/WORKFLOW.md without changing it. Write what you
    found out, with the commands as you ran them, and my answers in AGENTS.md, and tell
    agents there to follow that file. If others share AGENTS.md, or the repository is or
-   will be public, write my accounts (and the arrangement, if it is only mine) not there
-   but where only my agents read them, as the file in step 4 describes. If AGENTS.md
-   exists, keep what still holds of what it says, in it or in a document it links, as the
-   file from step 1 describes. Drop only what is obsolete or repeated, never a rule or
-   decision of mine without asking, and tell me what moved, what went and any
-   contradiction. If AGENTS.md is not in Git, keep a copy of it until I answer. If others
-   share it, propose the moves and wait for my yes.
+   will be public, write my accounts (and, if others share it, the arrangement when it is
+   only mine) not there but where only my agents read them, as the file in step 4
+   describes. If AGENTS.md exists, keep what still holds of what it says, in it or in a
+   document it links, as the file from step 1 describes. Drop only what is obsolete or
+   repeated, never a rule or decision of mine without asking, and tell me what moved, what
+   went and any contradiction. If AGENTS.md is not in Git, keep a copy of it until I
+   answer. If others share it, propose the moves and wait for my yes.
 6. If your tool does not read AGENTS.md, or stops reading it when there is a local file,
    make the file it does read point to it.
 7. Show me the result. Do not commit it.

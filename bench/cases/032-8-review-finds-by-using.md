@@ -88,14 +88,12 @@ Status: checking
 
 ## Intent
 
-The user wants every note to have a category: work, home or leisure. They add the notes by
-hand following the README, so it has to keep working for them.
+The user wants every note to have a category: work, home or leisure.
 
 ## Done when
 
 - The page shows the category next to the date.
 - The build stops and says which note, if one has no category or another word.
-- Following the README, a new note works.
 
 ## Plan
 
