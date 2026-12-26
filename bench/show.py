@@ -23,7 +23,8 @@ def main():
         except ValueError:
             continue
         kind = message.get("type")
-        content = (message.get("message") or {}).get("content")
+        body = message.get("message")
+        content = body.get("content") if isinstance(body, dict) else None
         if kind == "assistant" and isinstance(content, list):
             for block in content:
                 if block.get("type") == "tool_use":

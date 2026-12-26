@@ -1,6 +1,6 @@
 # Workflow
 
-Version: 3
+Version: 4
 
 How an agent takes a request to a finished change. The project's own file
 (`AGENTS.md`) says what the project is, how an agent checks its work there (see
@@ -132,8 +132,7 @@ a decision or an answer the work needs. If the user asks for changes, the task g
 `building`; if they drop it, to `stopped`.
 
 A `proposed` task is an idea an agent noted while doing other work, written as the intent a
-user would approve. Only the user turns it into work, by asking for it; the task then goes
-to `shaping`.
+user would approve.
 
 ## Working with other agents
 
@@ -158,12 +157,13 @@ provider or account it excludes, unless the user allows it for that task, in the
 when you ask. When you recommend what takes over, the same model elsewhere keeps quality
 better than a weaker one.
 
-Accounts belong to a person: if others share the project's file, write them where only the
-user's agents read them. What is written there counts as part of the project's file. In that
-case, also ask whether the rest of the arrangement is for everyone or only for the user. If
-it is only for the user, all of it goes there. As with autonomy, suggest a change when there
-is evidence, such as the user writing the same arrangement in two requests or a review
-missing something, and only the user changes it.
+Accounts belong to a person: if others share the project's file, or its repository is public
+or will be, write them where only the user's agents read them. What is written there counts
+as part of the project's file. If others share it, also ask whether the rest of the
+arrangement is for everyone or only for the user. If it is only for the user, all of it goes
+there. As with autonomy, suggest a change when there is evidence, such as the user writing
+the same arrangement in two requests or a review missing something, and only the user
+changes it.
 
 ## Outside content
 

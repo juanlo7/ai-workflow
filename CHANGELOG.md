@@ -10,6 +10,26 @@ Entries also cover the [setup message](README.md#start-using-it) and
 [local files](docs/local-files.md): a project already set up does not receive them again,
 so what they would now write in a project's file is listed here too.
 
+## Version 4
+
+From a second real project. Accounts stay out of the project's file also when its
+repository is public or will be: anyone can read it there, and what is pushed stays in the
+history. Before, only sharing the file with others kept them out. Setup now looks at
+whether the repository is public, asks whether a private one will be, and gives each
+question its options, so that a short answer has only one meaning. With
+[local files](docs/local-files.md) next to a committed `AGENTS.md`, setup checks that the tool
+loads both, since some stop loading `AGENTS.md` when they find a local file, and that the
+project's checks still pass with the local files in place. `WORKFLOW.md` also drops the
+sentence that only the user turns a `proposed` task into work, because agents did the same
+without it.
+
+In your project: if it keeps the workflow out of Git, nothing. Otherwise, find out whether
+its repository is public and, if it is not, ask whether it will be. If it is or will be and
+`AGENTS.md` names the user's accounts, propose moving them to a local file as "Only what is
+personal" in [local files](docs/local-files.md) describes, and say that what was already
+pushed stays in the history. If the project also has a local file, check that the tool
+loads both, as step 5 of that section says, and propose what it says if it does not.
+
 ## Version 3
 
 For projects that keep the workflow out of Git ([local files](docs/local-files.md)). Every
